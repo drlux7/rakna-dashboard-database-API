@@ -104,9 +104,9 @@ export class PushNotificationService {
           priority: 'high',
           collapseKey: payload.collapseKey || payload.data?.type || 'rakna_alerts',
           notification: {
-            channelId: 'rakna_alerts_channel',
+            channelId: 'rakna_alerts_channel_v2',
             priority: 'high',
-            defaultSound: true,
+            sound: 'rakna_notification',
             defaultVibrateTimings: true,
             tag: payload.tag || payload.data?.type || 'rakna_notif',
           },
@@ -118,7 +118,7 @@ export class PushNotificationService {
           },
           payload: {
             aps: {
-              sound: 'default',
+              sound: 'rakna_notification.wav',
               badge: 1,
             },
           },
