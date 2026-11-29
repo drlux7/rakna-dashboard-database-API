@@ -51,8 +51,14 @@ export class AuthController {
 
       // Generate 4-digit random OTP code (1000 - 9999)
       const isDev = process.env.NODE_ENV !== 'production';
-      const code = Math.floor(1000 + Math.random() * 9000).toString();
-      console.log(`[OTP] Generated 4-digit random OTP for ${phone}: ${code}`);
+      const reviewPhone = (process.env.REVIEW_TEST_PHONE || '').trim();
+      const reviewOtp = (process.env.REVIEW_TEST_OTP || '').trim();
+      const isReviewAccount = Boolean(reviewPhone && reviewOtp && phone === reviewPhone);
+
+      const code = isReviewAccount
+        ? reviewOtp
+        : Math.floor(1000 + Math.random() * 9000).toString();
+      console.log(`[OTP] Generated 4-digit OTP for ${phone}: ${isReviewAccount ? '[REVIEW_ACCOUNT]' : code}`);
 
       // Store OTP for 10 minutes
       otpStore.set(phone, {
@@ -60,8 +66,10 @@ export class AuthController {
         expiresAt: Date.now() + 10 * 60 * 1000,
       });
 
-      // Queue and prepare WhatsApp message
-      const waMsg = whatsAppService.queueOtpMessage(phone, code);
+      // Queue and prepare WhatsApp message (skipped for configured App Store / Play Store review account)
+      const waMsg = isReviewAccount
+        ? { whatsappUrl: undefined, whatsappWebUrl: undefined }
+        : whatsAppService.queueOtpMessage(phone, code);
 
       // Mask phone for response (e.g. +20 10 ••• •• 78)
       const masked = phone.length > 7
@@ -101,8 +109,11 @@ export class AuthController {
       }
 
       const stored = otpStore.get(phone);
-      // Validate against the randomly generated 4-digit OTP stored in memory
-      const isMatch = stored && stored.code === otp && stored.expiresAt > Date.now();
+      const reviewPhone = (process.env.REVIEW_TEST_PHONE || '').trim();
+      const reviewOtp = (process.env.REVIEW_TEST_OTP || '').trim();
+      const isReviewMatch = Boolean(reviewPhone && reviewOtp && phone === reviewPhone && otp === reviewOtp);
+      // Validate against the randomly generated 4-digit OTP stored in memory (or configured review credentials)
+      const isMatch = isReviewMatch || (stored && stored.code === otp && stored.expiresAt > Date.now());
 
       if (!isMatch) {
         res.status(400).json({ success: false, message: 'كود التحقق غير صحيح أو منتهي الصلاحية' });
@@ -318,6 +329,40 @@ export class AuthController {
       });
     } catch (error) {
       res.status(500).json({ success: false, message: 'تعذر حفظ إعدادات الخصوصية' });
+    }
+  }
+
+  /**
+   * حذف حساب المستخدم نهائياً وجميع بياناته المرتبطة (مطلوب لمتطلبات Apple App Store و Google Play)
+   */
+  static async deleteAccount(req: AuthRequest, res: Response): Promise<void> {
+    try {
+      const userId = req.user!.id;
+
+      await prisma.$transaction(async (tx) => {
+        // فك ارتباط ملصقات الـ Tags المملوكة لهذا المستخدم لتعود متاحة
+        await tx.tag.updateMany({
+          where: { userId },
+          data: {
+            userId: null,
+            carId: null,
+            status: 'UNASSIGNED',
+            activatedAt: null,
+          },
+        });
+
+        // حذف المستخدم (يقوم Prisma تلقائياً بحذف Cars, Notifications, SupportTickets, Chats المرتبطة)
+        await tx.user.delete({
+          where: { id: userId },
+        });
+      });
+
+      res.json({
+        success: true,
+        message: 'تم حذف حسابك وجميع بياناتك المرتبطة بنجاح',
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'تعذر حذف الحساب، يرجى المحاولة مرة أخرى' });
     }
   }
 }

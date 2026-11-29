@@ -381,3 +381,36 @@ model ErrorLog {
   @@map("error_logs")
 }
 
+model AppConfig {
+  id                  String   @id @default("default")
+  latestVersion       String   @default("1.0.0")
+  minSupportedVersion String   @default("1.0.0")
+  forceUpdate         Boolean  @default(false)
+  isUpdateActive      Boolean  @default(false)
+  updateTitle         String   @default("تحديث جديد متوفر")
+  updateNotes         String   @default("يتوفر إصدار جديد من تطبيق ركنة يتضمن تحسينات في الأداء والأمان.")
+  androidStoreUrl     String   @default("https://play.google.com/store/apps/details?id=tech.rakna.app")
+  iosStoreUrl         String   @default("https://apps.apple.com/app/rakna/id0000000000")
+  maintenanceMode     Boolean  @default(false)
+  maintenanceMessage  String   @default("التطبيق تحت الصيانة حالياً لتحسين الخدمة، سنعود خلال دقائق.")
+  updatedAt           DateTime @updatedAt
+
+  @@map("app_configs")
+}
+
+model AppFeatureFlag {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  titleAr     String
+  titleEn     String
+  description String   @default("")
+  category    String   @default("GENERAL") // CORE, STORE, COMMUNICATION, PRIVACY, GENERAL
+  isEnabled   Boolean  @default(true)
+  isSystem    Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("app_feature_flags")
+}
+

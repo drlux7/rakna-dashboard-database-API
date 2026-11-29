@@ -154,6 +154,92 @@ app.get('/.well-known/apple-app-site-association', (_req: Request, res: Response
 // Public Stranger Web Chat & Deep-link Page for QR/NFC Scans
 app.get('/t/:tagCode', WebChatController.renderTagPage);
 
+// Public Privacy Policy & Terms of Service (Required for Apple App Store & Google Play)
+app.get('/privacy', (_req: Request, res: Response) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية - ركنة Rakna</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 0 auto; padding: 28px 20px; line-height: 1.75; color: #111827; background: #f9fafb; }
+    .card { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    h1 { margin-top: 0; color: #111827; }
+    h2 { margin-top: 24px; color: #1f2937; font-size: 1.15rem; }
+    hr { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>سياسة الخصوصية — تطبيق ركنة (Rakna)</h1>
+    <p>يلتزم تطبيق <strong>ركنة (Rakna)</strong> بحماية خصوصية بيانات مالكي المركبات والمُبلّغين بالكامل.</p>
+    <h2>1. البيانات التي نجمعها</h2>
+    <ul>
+      <li>رقم الهاتف والاسم لإنشاء حساب مالك المركبة والتحقق منه.</li>
+      <li>بيانات المركبة غير الحساسة (الماركة، الموديل، اللون) وربطها بملصق QR/NFC.</li>
+      <li>رسائل التنبيه والصور الملتقطة عبر الكاميرا داخل التطبيق (تُعرض لمرة واحدة ولا تُحفظ على جهاز المالك).</li>
+      <li>رمز الإشعارات (FCM Token) لإرسال تنبيهات المركبة الفورية.</li>
+    </ul>
+    <h2>2. حماية الخصوصية وعدم مشاركة البيانات</h2>
+    <p>لا يتم عرض رقم هاتفك أو اسمك الحقيقي أو موقعك لأي مُبلّغ يقوم بمسح الملصق. ولا نبيع أو نشارك بيانات المستخدمين مع أي طرف ثالث.</p>
+    <h2>3. الصلاحيات المطلوبة</h2>
+    <ul>
+      <li><strong>الكاميرا:</strong> لمسح رموز QR والتقاط صورة تنبيه فورية.</li>
+      <li><strong>قارئ NFC:</strong> لقراءة ملصقات ركنة الذكية.</li>
+      <li><strong>الإشعارات:</strong> لاستلام بلاغات المركبة الفورية.</li>
+    </ul>
+    <h2>4. حذف الحساب والبيانات</h2>
+    <p>يمكنك حذف حسابك وجميع بياناتك المرتبطة نهائياً في أي وقت من داخل التطبيق عبر: <strong>الحساب &larr; حذف الحساب نهائياً</strong>.</p>
+    <h2>5. التواصل</h2>
+    <p>للاستفسارات أو طلبات الخصوصية: <strong>support@rakna.tech</strong></p>
+    <hr />
+    <div dir="ltr" lang="en">
+      <h1>Privacy Policy — Rakna</h1>
+      <p><strong>Rakna</strong> is committed to protecting the privacy of vehicle owners and reporters.</p>
+      <h2>1. Information We Collect</h2>
+      <p>Phone number and display name for account verification, vehicle brand/model/color, anonymous alert messages/one-time camera photos, and push notification tokens (FCM).</p>
+      <h2>2. Zero-Knowledge Protection</h2>
+      <p>Your phone number, real name, and location are never exposed to reporters scanning your QR/NFC tag. We do not sell user data to third parties.</p>
+      <h2>3. Account Deletion</h2>
+      <p>You can permanently delete your account and associated data anytime in-app via <strong>Account &rarr; Delete Account</strong>.</p>
+      <h2>4. Contact</h2>
+      <p>For privacy inquiries, contact: <strong>support@rakna.tech</strong></p>
+    </div>
+  </div>
+</body>
+</html>`);
+});
+
+app.get('/terms', (_req: Request, res: Response) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شروط الاستخدام - ركنة Rakna</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 0 auto; padding: 28px 20px; line-height: 1.75; color: #111827; background: #f9fafb; }
+    .card { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>شروط الاستخدام — تطبيق ركنة (Rakna)</h1>
+    <p>باستخدامك لتطبيق ركنة، فإنك توافق على استخدام خدمة التواصل الذكي لأغراض الإبلاغ المشروع عن المركبات فقط، مع الالتزام التام بعدم إرسال أي محتوى مسيء أو مضايقات.</p>
+    <p>يمنع منعاً باتاً إساءة استخدام المحادثات أو الكاميرا، ويحق للإدارة حظر أي حساب أو جلسة تخالف هذه الشروط فوراً.</p>
+    <hr />
+    <div dir="ltr" lang="en">
+      <h1>Terms of Use — Rakna</h1>
+      <p>By using Rakna, you agree to use anonymous vehicle alerts strictly for legitimate communication. There is zero tolerance for abusive content or harassment; violators may be blocked and reported.</p>
+    </div>
+  </div>
+</body>
+</html>`);
+});
+
 // 2. Setup Socket.io Gateway
 setupChatGateway(server, CORS_ORIGIN);
 
@@ -169,6 +255,9 @@ apiRouter.get('/health', (req: Request, res: Response) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// Public App Updates & Feature Flags Endpoint (Consumed by Flutter App)
+apiRouter.get('/app/config', AdminController.getPublicAppConfig);
 
 // ──────────────── Auth Routes ────────────────
 const authRouter = express.Router();
@@ -191,6 +280,7 @@ authRouter.post('/verify-otp', authLimiter, AuthController.verifyOtp);
 authRouter.post('/phone/verify-otp', authLimiter, AuthController.verifyOtp);
 authRouter.get('/me', authenticateOwner, AuthController.getMe);
 authRouter.patch('/me', authenticateOwner, AuthController.updateMe);
+authRouter.delete('/me', authenticateOwner, AuthController.deleteAccount);
 authRouter.get('/privacy-settings', authenticateOwner, AuthController.getPrivacySettings);
 authRouter.patch('/privacy-settings', authenticateOwner, AuthController.updatePrivacySettings);
 apiRouter.use('/auth', authRouter);
@@ -349,6 +439,14 @@ adminRouter.delete('/error-logs/:id', authenticateAdmin, AdminController.deleteE
 
 // Broadcast Notification to all app users
 adminRouter.post('/notifications/broadcast', authenticateAdmin, AdminController.broadcastNotification);
+
+// App Updates & Feature Flags Management
+adminRouter.get('/app-config', authenticateAdmin, AdminController.getAdminAppConfig);
+adminRouter.put('/app-config', authenticateAdmin, AdminController.updateAdminAppConfig);
+adminRouter.post('/features', authenticateAdmin, AdminController.createFeatureFlag);
+adminRouter.put('/features/:id', authenticateAdmin, AdminController.updateFeatureFlag);
+adminRouter.patch('/features/:id/toggle', authenticateAdmin, AdminController.toggleFeatureFlag);
+adminRouter.delete('/features/:id', authenticateAdmin, AdminController.deleteFeatureFlag);
 
 apiRouter.use('/admin', adminRouter);
 

@@ -253,6 +253,34 @@ export default function App() {
   const [isShippingSlipOpen, setIsShippingSlipOpen] = useState(false);
   const [selectedOrderForShipping, setSelectedOrderForShipping] = useState(null);
 
+  // App Updates & Feature Flags State
+  const [appConfig, setAppConfig] = useState({
+    latestVersion: '1.0.0',
+    minSupportedVersion: '1.0.0',
+    forceUpdate: false,
+    isUpdateActive: false,
+    updateTitle: 'تحديث جديد متوفر',
+    updateNotes: 'يتوفر إصدار جديد من تطبيق ركنة يتضمن تحسينات في الأداء والأمان.',
+    androidStoreUrl: 'https://play.google.com/store/apps/details?id=tech.rakna.app',
+    iosStoreUrl: 'https://apps.apple.com/app/rakna/id0000000000',
+    maintenanceMode: false,
+    maintenanceMessage: 'التطبيق تحت الصيانة حالياً لتحسين الخدمة، سنعود خلال دقائق.',
+  });
+  const [appFeatures, setAppFeatures] = useState([]);
+  const [isSavingAppConfig, setIsSavingAppConfig] = useState(false);
+  const [showAddFeatureForm, setShowAddFeatureForm] = useState(false);
+  const [isCreatingFeature, setIsCreatingFeature] = useState(false);
+  const [featureFilterCat, setFeatureFilterCat] = useState('ALL');
+  const [featureSearch, setFeatureSearch] = useState('');
+  const [newFeatureForm, setNewFeatureForm] = useState({
+    key: '',
+    titleAr: '',
+    titleEn: '',
+    description: '',
+    category: 'GENERAL',
+    isEnabled: true,
+  });
+
   const [waConfig, setWaConfig] = useState({
     provider: 'BAILEYS',
     isAutoSendEnabled: true,
@@ -574,7 +602,7 @@ export default function App() {
     if (!token) return;
     setIsLoading(true);
     try {
-      const [statsRes, tagsRes, batchesRes, ordersRes, usersRes, waRes, govsRes, waConfRes, supportRes, abuseRes, quickRes, prodRes, banRes, actRes] = await Promise.all([
+      const [statsRes, tagsRes, batchesRes, ordersRes, usersRes, waRes, govsRes, waConfRes, supportRes, abuseRes, quickRes, prodRes, banRes, actRes, appConfRes] = await Promise.all([
         api.getStats().catch(() => null),
         api.listTags().catch(() => null),
         api.listBatches().catch(() => null),
@@ -589,6 +617,7 @@ export default function App() {
         api.getProducts().catch(() => null),
         api.getBanners().catch(() => null),
         api.listActivationCodes().catch(() => null),
+        api.getAppConfig().catch(() => null),
       ]);
 
       if (statsRes && statsRes.stats) setStats(statsRes.stats);
@@ -662,6 +691,12 @@ export default function App() {
       }
       if (banRes && banRes.banners) {
         setBannersList(banRes.banners);
+      }
+      if (appConfRes && appConfRes.config) {
+        setAppConfig((prev) => ({ ...prev, ...appConfRes.config }));
+      }
+      if (appConfRes && Array.isArray(appConfRes.features)) {
+        setAppFeatures(appConfRes.features);
       }
     } catch (err) {
       console.error('Data load error:', err);
@@ -787,6 +822,81 @@ export default function App() {
       setLoginError(err.message || 'بيانات الدخول غير صحيحة');
     } finally {
       setLoginLoading(false);
+    }
+  };
+
+  const handleSaveAppConfig = async (e) => {
+    e.preventDefault();
+    setIsSavingAppConfig(true);
+    try {
+      const res = await api.updateAppConfig(appConfig);
+      if (res.success && res.config) {
+        setAppConfig((prev) => ({ ...prev, ...res.config }));
+        showToast(res.message || 'تم حفظ إعدادات التحديث والصيانة بنجاح ✅');
+      }
+    } catch (err) {
+      alert(err.message || 'تعذر حفظ إعدادات التحديث');
+    } finally {
+      setIsSavingAppConfig(false);
+    }
+  };
+
+  const handleToggleFeatureFlag = async (feature) => {
+    setAppFeatures((prev) =>
+      prev.map((f) => (f.id === feature.id ? { ...f, isEnabled: !f.isEnabled } : f))
+    );
+    try {
+      const res = await api.toggleFeatureFlag(feature.id);
+      if (res.success && res.feature) {
+        setAppFeatures((prev) =>
+          prev.map((f) => (f.id === feature.id ? res.feature : f))
+        );
+        showToast(res.message || 'تم تحديث حالة الخاصية ✅');
+      }
+    } catch (err) {
+      setAppFeatures((prev) =>
+        prev.map((f) => (f.id === feature.id ? { ...f, isEnabled: feature.isEnabled } : f))
+      );
+      alert(err.message || 'تعذر تحديث حالة الخاصية');
+    }
+  };
+
+  const handleCreateFeatureFlag = async (e) => {
+    e.preventDefault();
+    if (!newFeatureForm.key.trim() || !newFeatureForm.titleAr.trim()) return;
+    setIsCreatingFeature(true);
+    try {
+      const res = await api.createFeatureFlag(newFeatureForm);
+      if (res.success && res.feature) {
+        setAppFeatures((prev) => [...prev, res.feature]);
+        setNewFeatureForm({
+          key: '',
+          titleAr: '',
+          titleEn: '',
+          description: '',
+          category: 'GENERAL',
+          isEnabled: true,
+        });
+        setShowAddFeatureForm(false);
+        showToast(res.message || 'تمت إضافة الخاصية بنجاح ✅');
+      }
+    } catch (err) {
+      alert(err.message || 'تعذر إضافة الخاصية');
+    } finally {
+      setIsCreatingFeature(false);
+    }
+  };
+
+  const handleDeleteFeatureFlag = async (feature) => {
+    if (!window.confirm(`هل تريد حذف الخاصية "${feature.titleAr}"؟`)) return;
+    try {
+      const res = await api.deleteFeatureFlag(feature.id);
+      if (res.success) {
+        setAppFeatures((prev) => prev.filter((f) => f.id !== feature.id));
+        showToast('تم حذف الخاصية بنجاح');
+      }
+    } catch (err) {
+      alert(err.message || 'تعذر حذف الخاصية');
     }
   };
 
@@ -2423,6 +2533,41 @@ export default function App() {
           </button>
 
           <button
+            onClick={() => setCurrentTab('updates_features')}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              padding: '11px 14px',
+              borderRadius: '10px',
+              border: 'none',
+              background: currentTab === 'updates_features' ? 'rgba(245, 190, 24, 0.15)' : 'transparent',
+              color: currentTab === 'updates_features' ? 'var(--gold-primary)' : 'var(--text-secondary)',
+              fontWeight: 700,
+              fontSize: '0.92rem',
+              cursor: 'pointer',
+              textAlign: 'right',
+              transition: 'all 0.18s ease',
+            }}
+          >
+            <Sparkles size={20} color={currentTab === 'updates_features' ? 'var(--gold-primary)' : 'currentColor'} />
+            <span>التحديثات والخصائص</span>
+            {appFeatures.length > 0 && (
+              <span style={{
+                marginRight: 'auto',
+                background: 'rgba(16, 185, 129, 0.18)',
+                color: '#34d399',
+                fontSize: '0.72rem',
+                fontWeight: 800,
+                padding: '2px 8px',
+                borderRadius: '12px',
+              }}>
+                {appFeatures.filter((f) => f.isEnabled).length}/{appFeatures.length}
+              </span>
+            )}
+          </button>
+
+          <button
             onClick={() => {
               setCurrentTab('error_logs');
               loadErrorLogs();
@@ -2549,6 +2694,7 @@ export default function App() {
               {currentTab === 'quick_messages' && 'إدارة أسباب التواصل والرسائل السريعة للمُبلّغين'}
               {currentTab === 'store' && 'إدارة متجر ركنة والمنتجات والعروض'}
               {currentTab === 'shipping_govs' && 'إدارة محافظات التوصيل وأسعار الشحن ومدد التسليم'}
+              {currentTab === 'updates_features' && 'إدارة تحديثات التطبيق وتفعيل الخصائص عن بُعد (Updates & Features)'}
               {currentTab === 'error_logs' && 'مركز مراقبة وتتبع أخطاء النظام (System Error Tracking)'}
             </h2>
             <span className="badge badge-active">
@@ -9741,6 +9887,625 @@ export default function App() {
               </div>
             </div>
           )}
+
+          {/* ════════════════ TAB: APP UPDATES & FEATURE FLAGS ════════════════ */}
+          {currentTab === 'updates_features' && (() => {
+            const enabledFeaturesCount = appFeatures.filter((f) => f.isEnabled).length;
+            const filteredFeatures = appFeatures.filter((f) => {
+              if (featureFilterCat !== 'ALL' && f.category !== featureFilterCat) return false;
+              if (featureSearch.trim()) {
+                const q = featureSearch.trim().toLowerCase();
+                return (
+                  (f.titleAr || '').toLowerCase().includes(q) ||
+                  (f.titleEn || '').toLowerCase().includes(q) ||
+                  (f.key || '').toLowerCase().includes(q) ||
+                  (f.description || '').toLowerCase().includes(q)
+                );
+              }
+              return true;
+            });
+
+            return (
+              <div className="fade-in">
+                {/* Summary KPIs */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+                  <div className="glass-panel" style={{ padding: '18px 20px' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>أحدث إصدار للتطبيق</div>
+                    <div style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--gold-primary)', marginTop: '4px' }} className="number-latin">
+                      v{appConfig.latestVersion || '1.0.0'}
+                    </div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                      الحد الأدنى المدعوم: v{appConfig.minSupportedVersion || '1.0.0'}
+                    </div>
+                  </div>
+
+                  <div className="glass-panel" style={{ padding: '18px 20px', borderColor: appConfig.isUpdateActive ? 'rgba(245, 190, 24, 0.35)' : undefined }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>حالة إشعار التحديث</div>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 900, color: appConfig.isUpdateActive ? '#fbbf24' : '#9ca3af', marginTop: '8px' }}>
+                      {appConfig.isUpdateActive ? (appConfig.forceUpdate ? 'إجباري ومفعّل 🔒' : 'اختياري ومفعّل 🔔') : 'غير مفعّل ⚪'}
+                    </div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                      {appConfig.isUpdateActive ? 'يظهر للمستخدمين ذوي الإصدار الأقدم' : 'لا تظهر نافذة التحديث حالياً'}
+                    </div>
+                  </div>
+
+                  <div className="glass-panel" style={{ padding: '18px 20px', borderColor: appConfig.maintenanceMode ? 'rgba(239, 68, 68, 0.45)' : 'rgba(16, 185, 129, 0.3)' }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>حالة تشغيل التطبيق</div>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 900, color: appConfig.maintenanceMode ? '#f87171' : '#34d399', marginTop: '8px' }}>
+                      {appConfig.maintenanceMode ? 'وضع الصيانة مفعّل 🛠️' : 'يعمل بشكل طبيعي 🟢'}
+                    </div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                      {appConfig.maintenanceMode ? 'جميع الشاشات متوقفة مؤقتاً للصيانة' : 'متاح لجميع المستخدمين'}
+                    </div>
+                  </div>
+
+                  <div className="glass-panel" style={{ padding: '18px 20px', borderColor: 'rgba(16, 185, 129, 0.3)' }}>
+                    <div style={{ fontSize: '0.8rem', color: '#34d399', fontWeight: 700 }}>الخصائص المفعّلة (Features)</div>
+                    <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#34d399', marginTop: '4px' }} className="number-latin">
+                      {enabledFeaturesCount} / {appFeatures.length}
+                    </div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>يتم تطبيقها فوراً داخل التطبيق</div>
+                  </div>
+                </div>
+
+                {/* SECTION 1: APP UPDATES & MAINTENANCE */}
+                <div className="glass-panel" style={{ padding: '28px', marginBottom: '28px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
+                    <div>
+                      <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <Smartphone size={22} color="var(--gold-primary)" />
+                        <span>إدارة تحديثات التطبيق ووضع الصيانة (Updates & Maintenance)</span>
+                      </h3>
+                      <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', marginTop: '4px' }}>
+                        تحكم في رقم الإصدار الأخير، وإشعار التحديث الإجباري أو الاختياري، ووضع الصيانة لمستخدمي Android و iOS.
+                      </p>
+                    </div>
+                  </div>
+
+                  <form onSubmit={handleSaveAppConfig}>
+                    {/* Quick Mode Switches */}
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px', marginBottom: '22px' }}>
+                      <label style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        padding: '14px 16px',
+                        borderRadius: '12px',
+                        background: appConfig.isUpdateActive ? 'rgba(245, 190, 24, 0.1)' : 'var(--bg-input)',
+                        border: appConfig.isUpdateActive ? '1px solid rgba(245, 190, 24, 0.4)' : '1px solid var(--border-subtle)',
+                        cursor: 'pointer',
+                      }}>
+                        <div>
+                          <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#fff' }}>تفعيل تنبيه التحديث</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>إظهار نافذة التحديث للإصدارات الأقدم</div>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={Boolean(appConfig.isUpdateActive)}
+                          onChange={(e) => setAppConfig({ ...appConfig, isUpdateActive: e.target.checked })}
+                          style={{ width: '20px', height: '20px', accentColor: 'var(--gold-primary)', cursor: 'pointer' }}
+                        />
+                      </label>
+
+                      <label style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        padding: '14px 16px',
+                        borderRadius: '12px',
+                        background: appConfig.forceUpdate ? 'rgba(245, 158, 11, 0.12)' : 'var(--bg-input)',
+                        border: appConfig.forceUpdate ? '1px solid rgba(245, 158, 11, 0.45)' : '1px solid var(--border-subtle)',
+                        cursor: 'pointer',
+                      }}>
+                        <div>
+                          <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#fff' }}>تحديث إجباري (Force Update)</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>منع استخدام التطبيق قبل التحديث</div>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={Boolean(appConfig.forceUpdate)}
+                          onChange={(e) => setAppConfig({ ...appConfig, forceUpdate: e.target.checked })}
+                          style={{ width: '20px', height: '20px', accentColor: '#f59e0b', cursor: 'pointer' }}
+                        />
+                      </label>
+
+                      <label style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        padding: '14px 16px',
+                        borderRadius: '12px',
+                        background: appConfig.maintenanceMode ? 'rgba(239, 68, 68, 0.12)' : 'var(--bg-input)',
+                        border: appConfig.maintenanceMode ? '1px solid rgba(239, 68, 68, 0.45)' : '1px solid var(--border-subtle)',
+                        cursor: 'pointer',
+                      }}>
+                        <div>
+                          <div style={{ fontWeight: 800, fontSize: '0.9rem', color: appConfig.maintenanceMode ? '#fca5a5' : '#fff' }}>وضع الصيانة (Maintenance)</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>إيقاف التطبيق مؤقتاً برسالة للعملاء</div>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={Boolean(appConfig.maintenanceMode)}
+                          onChange={(e) => setAppConfig({ ...appConfig, maintenanceMode: e.target.checked })}
+                          style={{ width: '20px', height: '20px', accentColor: '#ef4444', cursor: 'pointer' }}
+                        />
+                      </label>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '16px' }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                          أحدث إصدار (Latest Version)
+                        </label>
+                        <input
+                          type="text"
+                          value={appConfig.latestVersion || ''}
+                          onChange={(e) => setAppConfig({ ...appConfig, latestVersion: e.target.value })}
+                          placeholder="1.0.0"
+                          style={{
+                            width: '100%',
+                            padding: '10px 12px',
+                            background: 'var(--bg-input)',
+                            color: '#fff',
+                            border: '1px solid var(--border-subtle)',
+                            borderRadius: '10px',
+                            fontFamily: 'var(--font-mono)',
+                            direction: 'ltr',
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                          أقل إصدار مدعوم (Min Version)
+                        </label>
+                        <input
+                          type="text"
+                          value={appConfig.minSupportedVersion || ''}
+                          onChange={(e) => setAppConfig({ ...appConfig, minSupportedVersion: e.target.value })}
+                          placeholder="1.0.0"
+                          style={{
+                            width: '100%',
+                            padding: '10px 12px',
+                            background: 'var(--bg-input)',
+                            color: '#fff',
+                            border: '1px solid var(--border-subtle)',
+                            borderRadius: '10px',
+                            fontFamily: 'var(--font-mono)',
+                            direction: 'ltr',
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                          عنوان التحديث (Update Title)
+                        </label>
+                        <input
+                          type="text"
+                          value={appConfig.updateTitle || ''}
+                          onChange={(e) => setAppConfig({ ...appConfig, updateTitle: e.target.value })}
+                          style={{
+                            width: '100%',
+                            padding: '10px 12px',
+                            background: 'var(--bg-input)',
+                            color: '#fff',
+                            border: '1px solid var(--border-subtle)',
+                            borderRadius: '10px',
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px', marginBottom: '16px' }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                          رابط Google Play (Android)
+                        </label>
+                        <input
+                          type="url"
+                          value={appConfig.androidStoreUrl || ''}
+                          onChange={(e) => setAppConfig({ ...appConfig, androidStoreUrl: e.target.value })}
+                          style={{
+                            width: '100%',
+                            padding: '10px 12px',
+                            background: 'var(--bg-input)',
+                            color: '#fff',
+                            border: '1px solid var(--border-subtle)',
+                            borderRadius: '10px',
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.82rem',
+                            direction: 'ltr',
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                          رابط App Store (iOS)
+                        </label>
+                        <input
+                          type="url"
+                          value={appConfig.iosStoreUrl || ''}
+                          onChange={(e) => setAppConfig({ ...appConfig, iosStoreUrl: e.target.value })}
+                          style={{
+                            width: '100%',
+                            padding: '10px 12px',
+                            background: 'var(--bg-input)',
+                            color: '#fff',
+                            border: '1px solid var(--border-subtle)',
+                            borderRadius: '10px',
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.82rem',
+                            direction: 'ltr',
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px', marginBottom: '20px' }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                          ملاحظات التحديث (Release Notes)
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={appConfig.updateNotes || ''}
+                          onChange={(e) => setAppConfig({ ...appConfig, updateNotes: e.target.value })}
+                          style={{
+                            width: '100%',
+                            padding: '10px 12px',
+                            background: 'var(--bg-input)',
+                            color: '#fff',
+                            border: '1px solid var(--border-subtle)',
+                            borderRadius: '10px',
+                            resize: 'vertical',
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                          رسالة وضع الصيانة
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={appConfig.maintenanceMessage || ''}
+                          onChange={(e) => setAppConfig({ ...appConfig, maintenanceMessage: e.target.value })}
+                          style={{
+                            width: '100%',
+                            padding: '10px 12px',
+                            background: 'var(--bg-input)',
+                            color: '#fff',
+                            border: '1px solid var(--border-subtle)',
+                            borderRadius: '10px',
+                            resize: 'vertical',
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isSavingAppConfig}
+                      className="btn-gold"
+                      style={{ padding: '11px 24px', fontSize: '0.92rem' }}
+                    >
+                      <CheckCircle2 size={18} />
+                      <span>{isSavingAppConfig ? 'جاري الحفظ...' : 'حفظ إعدادات التحديث والصيانة'}</span>
+                    </button>
+                  </form>
+                </div>
+
+                {/* SECTION 2: FEATURE FLAGS CONTROL */}
+                <div className="glass-panel" style={{ padding: '28px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', marginBottom: '20px' }}>
+                    <div>
+                      <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <Zap size={22} color="var(--gold-primary)" />
+                        <span>التحكم في خصائص التطبيق (Feature Flags)</span>
+                      </h3>
+                      <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', marginTop: '4px' }}>
+                        فعّل أو عطّل أي خاصية داخل التطبيق لحظياً، أو أضف خصائص جديدة (Feature Flags) للتحكم فيها عن بُعد.
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowAddFeatureForm(!showAddFeatureForm)}
+                      className="btn-gold"
+                      style={{ fontSize: '0.88rem', padding: '9px 18px' }}
+                    >
+                      <PlusCircle size={17} />
+                      <span>{showAddFeatureForm ? 'إخفاء النموذج' : 'إضافة خاصية جديدة'}</span>
+                    </button>
+                  </div>
+
+                  {/* Add Custom Feature Form */}
+                  {showAddFeatureForm && (
+                    <form
+                      onSubmit={handleCreateFeatureFlag}
+                      style={{
+                        background: 'rgba(245, 190, 24, 0.06)',
+                        border: '1px solid rgba(245, 190, 24, 0.3)',
+                        borderRadius: '14px',
+                        padding: '20px',
+                        marginBottom: '22px',
+                      }}
+                    >
+                      <div style={{ fontWeight: 800, color: 'var(--gold-primary)', marginBottom: '14px', fontSize: '0.95rem' }}>
+                        إضافة خاصية جديدة (New Feature Flag)
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px', marginBottom: '14px' }}>
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                            مفتاح الخاصية (Key بالإنجليزية) *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="promo_banner_enabled"
+                            value={newFeatureForm.key}
+                            onChange={(e) => setNewFeatureForm({ ...newFeatureForm, key: e.target.value })}
+                            style={{
+                              width: '100%',
+                              padding: '10px 12px',
+                              background: 'var(--bg-input)',
+                              color: '#fff',
+                              border: '1px solid var(--border-subtle)',
+                              borderRadius: '8px',
+                              fontFamily: 'var(--font-mono)',
+                              direction: 'ltr',
+                            }}
+                          />
+                        </div>
+
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                            اسم الخاصية بالعربية *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="مثال: عروض الصيف بالمتجر"
+                            value={newFeatureForm.titleAr}
+                            onChange={(e) => setNewFeatureForm({ ...newFeatureForm, titleAr: e.target.value })}
+                            style={{
+                              width: '100%',
+                              padding: '10px 12px',
+                              background: 'var(--bg-input)',
+                              color: '#fff',
+                              border: '1px solid var(--border-subtle)',
+                              borderRadius: '8px',
+                            }}
+                          />
+                        </div>
+
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                            اسم الخاصية بالإنجليزية
+                          </label>
+                          <input
+                            type="text"
+                            placeholder="Summer Promo Banner"
+                            value={newFeatureForm.titleEn}
+                            onChange={(e) => setNewFeatureForm({ ...newFeatureForm, titleEn: e.target.value })}
+                            style={{
+                              width: '100%',
+                              padding: '10px 12px',
+                              background: 'var(--bg-input)',
+                              color: '#fff',
+                              border: '1px solid var(--border-subtle)',
+                              borderRadius: '8px',
+                              direction: 'ltr',
+                            }}
+                          />
+                        </div>
+
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                            التصنيف
+                          </label>
+                          <select
+                            value={newFeatureForm.category}
+                            onChange={(e) => setNewFeatureForm({ ...newFeatureForm, category: e.target.value })}
+                            style={{
+                              width: '100%',
+                              padding: '10px 12px',
+                              background: 'var(--bg-input)',
+                              color: '#fff',
+                              border: '1px solid var(--border-subtle)',
+                              borderRadius: '8px',
+                            }}
+                          >
+                            <option value="CORE">الأساسية (CORE)</option>
+                            <option value="STORE">المتجر (STORE)</option>
+                            <option value="COMMUNICATION">التواصل (COMMUNICATION)</option>
+                            <option value="GENERAL">عام (GENERAL)</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div style={{ display: 'flex', gap: '14px', alignItems: 'end', flexWrap: 'wrap' }}>
+                        <div style={{ flex: 1, minWidth: '240px' }}>
+                          <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                            وصف الخاصية
+                          </label>
+                          <input
+                            type="text"
+                            placeholder="توضيح ما تقوم به هذه الخاصية داخل التطبيق..."
+                            value={newFeatureForm.description}
+                            onChange={(e) => setNewFeatureForm({ ...newFeatureForm, description: e.target.value })}
+                            style={{
+                              width: '100%',
+                              padding: '10px 12px',
+                              background: 'var(--bg-input)',
+                              color: '#fff',
+                              border: '1px solid var(--border-subtle)',
+                              borderRadius: '8px',
+                            }}
+                          />
+                        </div>
+
+                        <button
+                          type="submit"
+                          disabled={isCreatingFeature}
+                          className="btn-gold"
+                          style={{ padding: '10px 22px', fontSize: '0.88rem' }}
+                        >
+                          <PlusCircle size={16} />
+                          <span>{isCreatingFeature ? 'جاري الإضافة...' : 'إضافة الخاصية'}</span>
+                        </button>
+                      </div>
+                    </form>
+                  )}
+
+                  {/* Filter & Search Bar */}
+                  <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                      {[
+                        { key: 'ALL', label: `الكل (${appFeatures.length})` },
+                        { key: 'CORE', label: 'الأساسية' },
+                        { key: 'STORE', label: 'المتجر' },
+                        { key: 'COMMUNICATION', label: 'التواصل' },
+                        { key: 'GENERAL', label: 'عام' },
+                      ].map((cat) => (
+                        <button
+                          key={cat.key}
+                          type="button"
+                          onClick={() => setFeatureFilterCat(cat.key)}
+                          className={featureFilterCat === cat.key ? 'btn-gold' : 'btn-ghost'}
+                          style={{ fontSize: '0.8rem', padding: '6px 14px', borderRadius: '8px' }}
+                        >
+                          {cat.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div style={{ position: 'relative', minWidth: '240px' }}>
+                      <Search size={16} color="var(--text-muted)" style={{ position: 'absolute', right: '12px', top: '11px' }} />
+                      <input
+                        type="text"
+                        placeholder="ابحث باسم الخاصية أو المفتاح..."
+                        value={featureSearch}
+                        onChange={(e) => setFeatureSearch(e.target.value)}
+                        style={{
+                          width: '100%',
+                          padding: '9px 36px 9px 14px',
+                          background: 'var(--bg-input)',
+                          border: '1px solid var(--border-subtle)',
+                          borderRadius: '8px',
+                          color: '#fff',
+                          fontSize: '0.84rem',
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Features Grid */}
+                  {filteredFeatures.length === 0 ? (
+                    <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-muted)' }}>
+                      لا توجد خصائص مطابقة للبحث أو التصنيف المحدد.
+                    </div>
+                  ) : (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px' }}>
+                      {filteredFeatures.map((f) => (
+                        <div
+                          key={f.id}
+                          style={{
+                            background: 'var(--bg-card)',
+                            border: f.isEnabled ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid var(--border-subtle)',
+                            borderRadius: '14px',
+                            padding: '18px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            gap: '12px',
+                          }}
+                        >
+                          <div>
+                            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px', marginBottom: '8px' }}>
+                              <div>
+                                <div style={{ fontWeight: 800, fontSize: '1rem', color: '#fff' }}>{f.titleAr}</div>
+                                <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>{f.titleEn}</div>
+                              </div>
+                              <span className={f.isEnabled ? 'badge badge-active' : 'badge badge-paused'} style={{ fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
+                                {f.isEnabled ? 'مفعّل ✅' : 'معطّل ⏸️'}
+                              </span>
+                            </div>
+
+                            {f.description && (
+                              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '10px' }}>
+                                {f.description}
+                              </p>
+                            )}
+
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                              <span style={{
+                                fontFamily: 'var(--font-mono)',
+                                fontSize: '0.72rem',
+                                background: 'rgba(255,255,255,0.06)',
+                                color: 'var(--gold-primary)',
+                                padding: '2px 8px',
+                                borderRadius: '6px',
+                                direction: 'ltr',
+                              }}>
+                                {f.key}
+                              </span>
+                              <span style={{
+                                fontSize: '0.7rem',
+                                background: 'rgba(56, 189, 248, 0.12)',
+                                color: '#38bdf8',
+                                padding: '2px 8px',
+                                borderRadius: '6px',
+                                fontWeight: 700,
+                              }}>
+                                {f.category}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', paddingTop: '10px', borderTop: '1px solid var(--border-subtle)' }}>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleFeatureFlag(f)}
+                              className={f.isEnabled ? 'btn-ghost' : 'btn-gold'}
+                              style={{
+                                flex: 1,
+                                justifyContent: 'center',
+                                fontSize: '0.82rem',
+                                padding: '8px 12px',
+                                borderRadius: '9px',
+                                color: f.isEnabled ? '#f87171' : '#000',
+                                borderColor: f.isEnabled ? 'rgba(239, 68, 68, 0.35)' : undefined,
+                              }}
+                            >
+                              {f.isEnabled ? 'تعطيل الخاصية' : 'تفعيل الخاصية الآن'}
+                            </button>
+
+                            {!f.isSystem && (
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteFeatureFlag(f)}
+                                className="btn-ghost"
+                                title="حذف الخاصية"
+                                style={{ padding: '8px 10px', color: '#f87171', borderColor: 'rgba(239, 68, 68, 0.3)' }}
+                              >
+                                <Trash2 size={15} />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </main>
 

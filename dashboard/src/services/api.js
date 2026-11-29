@@ -412,6 +412,44 @@ class AdminApiService {
       body: JSON.stringify({ title, message }),
     });
   }
+
+  // App Updates & Feature Flags Management
+  async getAppConfig() {
+    return this.request('/admin/app-config');
+  }
+
+  async updateAppConfig(data) {
+    return this.request('/admin/app-config', {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async createFeatureFlag(data) {
+    return this.request('/admin/features', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async updateFeatureFlag(id, data) {
+    return this.request(`/admin/features/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async toggleFeatureFlag(id) {
+    return this.request(`/admin/features/${id}/toggle`, {
+      method: 'PATCH',
+    });
+  }
+
+  async deleteFeatureFlag(id) {
+    return this.request(`/admin/features/${id}`, {
+      method: 'DELETE',
+    });
+  }
 }
 
 export const api = new AdminApiService();

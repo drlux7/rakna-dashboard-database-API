@@ -2342,5 +2342,309 @@ export class AdminController {
       res.status(500).json({ success: false, message: 'تعذر إرسال الإشعار العام' });
     }
   }
+
+  private static async ensureAppConfigAndFeatures() {
+    const config = await prisma.appConfig.upsert({
+      where: { id: 'default' },
+      create: { id: 'default' },
+      update: {},
+    });
+
+    const defaultFeatures = [
+      {
+        key: 'store_enabled',
+        titleAr: 'متجر ركنة (Store)',
+        titleEn: 'Rakna Store',
+        description: 'إظهار أو إخفاء تبويب المتجر وشراء الملصقات داخل التطبيق.',
+        category: 'STORE',
+        isEnabled: true,
+        isSystem: true,
+        sortOrder: 1,
+      },
+      {
+        key: 'qr_scanner_enabled',
+        titleAr: 'ماسح الـ QR السريع',
+        titleEn: 'QR Scanner Button',
+        description: 'تفعيل زر المسح الضوئي المركزي في شريط التنقل السفلي.',
+        category: 'CORE',
+        isEnabled: true,
+        isSystem: true,
+        sortOrder: 2,
+      },
+      {
+        key: 'nfc_scan_enabled',
+        titleAr: 'قراءة شرائح NFC',
+        titleEn: 'NFC Tag Reading',
+        description: 'تفعيل استشعار وقراءة ملصقات NFC داخل التطبيق.',
+        category: 'CORE',
+        isEnabled: true,
+        isSystem: true,
+        sortOrder: 3,
+      },
+      {
+        key: 'reporter_photos_enabled',
+        titleAr: 'صور الكاميرا في البلاغات',
+        titleEn: 'Reporter Camera Photos',
+        description: 'السماح للمُبلّغين بالتقاط وإرسال صور فورية عند الإبلاغ.',
+        category: 'COMMUNICATION',
+        isEnabled: true,
+        isSystem: true,
+        sortOrder: 4,
+      },
+      {
+        key: 'car_maintenance_enabled',
+        titleAr: 'دفتر صيانة السيارة',
+        titleEn: 'Car Maintenance Tracker',
+        description: 'تفعيل متابعة الصيانة الدورية وتذكيراتها داخل شاشة مركباتي.',
+        category: 'CORE',
+        isEnabled: false,
+        isSystem: true,
+        sortOrder: 5,
+      },
+      {
+        key: 'live_support_enabled',
+        titleAr: 'خدمة العملاء والدعم المباشر',
+        titleEn: 'Help & Live Support',
+        description: 'إتاحة قسم المساعدة والتواصل مع الدعم الفني من صفحة الحساب.',
+        category: 'COMMUNICATION',
+        isEnabled: true,
+        isSystem: true,
+        sortOrder: 6,
+      },
+      {
+        key: 'dark_mode_enabled',
+        titleAr: 'الوضع الليلي (Dark Mode)',
+        titleEn: 'Dark Mode Toggle',
+        description: 'إتاحة خيار التبديل إلى الوضع الداكن في إعدادات الحساب.',
+        category: 'GENERAL',
+        isEnabled: true,
+        isSystem: true,
+        sortOrder: 7,
+      },
+      {
+        key: 'english_language_enabled',
+        titleAr: 'تبديل اللغة (عربي / English)',
+        titleEn: 'English Language Switch',
+        description: 'إتاحة زر تغيير لغة التطبيق بين العربية والإنجليزية.',
+        category: 'GENERAL',
+        isEnabled: true,
+        isSystem: true,
+        sortOrder: 8,
+      },
+    ];
+
+    for (const f of defaultFeatures) {
+      await prisma.appFeatureFlag.upsert({
+        where: { key: f.key },
+        create: f,
+        update: {},
+      });
+    }
+
+    const features = await prisma.appFeatureFlag.findMany({
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+    });
+
+    return { config, features };
+  }
+
+  /**
+   * نقطة نهاية عامة لتطبيق الموبايل لجلب إعدادات التحديث وخصائص التطبيق
+   */
+  static async getPublicAppConfig(_req: Request, res: Response): Promise<void> {
+    try {
+      const { config, features } = await AdminController.ensureAppConfigAndFeatures();
+      const featuresMap: Record<string, boolean> = {};
+      for (const f of features) {
+        featuresMap[f.key] = Boolean(f.isEnabled);
+      }
+
+      res.json({
+        success: true,
+        config,
+        features: featuresMap,
+        featuresList: features,
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'تعذر جلب إعدادات التطبيق' });
+    }
+  }
+
+  /**
+   * استعراض إعدادات التحديث والخصائص في لوحة التحكم
+   */
+  static async getAdminAppConfig(_req: AuthRequest, res: Response): Promise<void> {
+    try {
+      const { config, features } = await AdminController.ensureAppConfigAndFeatures();
+      res.json({ success: true, config, features });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'تعذر جلب إعدادات التحديث والخصائص' });
+    }
+  }
+
+  /**
+   * تحديث إعدادات إصدار التطبيق ووضع الصيانة
+   */
+  static async updateAdminAppConfig(req: AuthRequest, res: Response): Promise<void> {
+    try {
+      const {
+        latestVersion,
+        minSupportedVersion,
+        forceUpdate,
+        isUpdateActive,
+        updateTitle,
+        updateNotes,
+        androidStoreUrl,
+        iosStoreUrl,
+        maintenanceMode,
+        maintenanceMessage,
+      } = req.body || {};
+
+      const data: any = {};
+      if (typeof latestVersion === 'string' && latestVersion.trim()) data.latestVersion = latestVersion.trim();
+      if (typeof minSupportedVersion === 'string' && minSupportedVersion.trim()) data.minSupportedVersion = minSupportedVersion.trim();
+      if (forceUpdate !== undefined) data.forceUpdate = Boolean(forceUpdate);
+      if (isUpdateActive !== undefined) data.isUpdateActive = Boolean(isUpdateActive);
+      if (typeof updateTitle === 'string') data.updateTitle = updateTitle.trim();
+      if (typeof updateNotes === 'string') data.updateNotes = updateNotes.trim();
+      if (typeof androidStoreUrl === 'string') data.androidStoreUrl = androidStoreUrl.trim();
+      if (typeof iosStoreUrl === 'string') data.iosStoreUrl = iosStoreUrl.trim();
+      if (maintenanceMode !== undefined) data.maintenanceMode = Boolean(maintenanceMode);
+      if (typeof maintenanceMessage === 'string') data.maintenanceMessage = maintenanceMessage.trim();
+
+      const config = await prisma.appConfig.upsert({
+        where: { id: 'default' },
+        create: { id: 'default', ...data },
+        update: data,
+      });
+
+      res.json({
+        success: true,
+        message: 'تم حفظ إعدادات التحديث والصيانة بنجاح ✅',
+        config,
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'تعذر حفظ إعدادات التحديث' });
+    }
+  }
+
+  /**
+   * إضافة خاصية (Feature Flag) جديدة للتطبيق
+   */
+  static async createFeatureFlag(req: AuthRequest, res: Response): Promise<void> {
+    try {
+      const { key, titleAr, titleEn, description, category, isEnabled } = req.body || {};
+      const cleanKey = (key || '').toString().trim().toLowerCase().replace(/[^a-z0-9_]/g, '_');
+      if (!cleanKey || !titleAr) {
+        res.status(400).json({ success: false, message: 'مفتاح الخاصية والاسم العربي مطلوبان' });
+        return;
+      }
+
+      const existing = await prisma.appFeatureFlag.findUnique({ where: { key: cleanKey } });
+      if (existing) {
+        res.status(400).json({ success: false, message: 'مفتاح الخاصية مستخدم مسبقاً' });
+        return;
+      }
+
+      const count = await prisma.appFeatureFlag.count();
+      const feature = await prisma.appFeatureFlag.create({
+        data: {
+          key: cleanKey,
+          titleAr: titleAr.toString().trim(),
+          titleEn: (titleEn || titleAr).toString().trim(),
+          description: (description || '').toString().trim(),
+          category: (category || 'GENERAL').toString().trim().toUpperCase(),
+          isEnabled: isEnabled !== false,
+          isSystem: false,
+          sortOrder: count + 1,
+        },
+      });
+
+      res.status(201).json({
+        success: true,
+        message: `تمت إضافة الخاصية (${feature.titleAr}) بنجاح`,
+        feature,
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'تعذر إضافة الخاصية الجديدة' });
+    }
+  }
+
+  /**
+   * تعديل بيانات خاصية
+   */
+  static async updateFeatureFlag(req: AuthRequest, res: Response): Promise<void> {
+    try {
+      const id = req.params.id as string;
+      const { titleAr, titleEn, description, category, isEnabled } = req.body || {};
+      const data: any = {};
+      if (typeof titleAr === 'string' && titleAr.trim()) data.titleAr = titleAr.trim();
+      if (typeof titleEn === 'string' && titleEn.trim()) data.titleEn = titleEn.trim();
+      if (typeof description === 'string') data.description = description.trim();
+      if (typeof category === 'string' && category.trim()) data.category = category.trim().toUpperCase();
+      if (isEnabled !== undefined) data.isEnabled = Boolean(isEnabled);
+
+      const feature = await prisma.appFeatureFlag.update({
+        where: { id },
+        data,
+      });
+
+      res.json({ success: true, feature });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'تعذر تحديث الخاصية' });
+    }
+  }
+
+  /**
+   * تبديل تفعيل/تعطيل خاصية بضغطة واحدة
+   */
+  static async toggleFeatureFlag(req: AuthRequest, res: Response): Promise<void> {
+    try {
+      const id = req.params.id as string;
+      const existing = await prisma.appFeatureFlag.findUnique({ where: { id } });
+      if (!existing) {
+        res.status(404).json({ success: false, message: 'الخاصية غير موجودة' });
+        return;
+      }
+
+      const feature = await prisma.appFeatureFlag.update({
+        where: { id },
+        data: { isEnabled: !existing.isEnabled },
+      });
+
+      res.json({
+        success: true,
+        message: feature.isEnabled
+          ? `تم تفعيل "${feature.titleAr}" بنجاح ✅`
+          : `تم تعطيل "${feature.titleAr}"`,
+        feature,
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'تعذر تغيير حالة الخاصية' });
+    }
+  }
+
+  /**
+   * حذف خاصية مخصصة
+   */
+  static async deleteFeatureFlag(req: AuthRequest, res: Response): Promise<void> {
+    try {
+      const id = req.params.id as string;
+      const existing = await prisma.appFeatureFlag.findUnique({ where: { id } });
+      if (!existing) {
+        res.status(404).json({ success: false, message: 'الخاصية غير موجودة' });
+        return;
+      }
+      if (existing.isSystem) {
+        res.status(400).json({ success: false, message: 'لا يمكن حذف خاصية أساسية — يمكنك تعطيلها فقط' });
+        return;
+      }
+
+      await prisma.appFeatureFlag.delete({ where: { id } });
+      res.json({ success: true, message: 'تم حذف الخاصية بنجاح' });
+    } catch (error) {
+      res.status(500).json({ success: false, message: 'تعذر حذف الخاصية' });
+    }
+  }
 }
 
