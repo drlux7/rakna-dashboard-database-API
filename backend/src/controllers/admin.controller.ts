@@ -1,4 +1,7 @@
 import { Request, Response } from 'express';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import QRCode from 'qrcode';
@@ -2644,6 +2647,135 @@ export class AdminController {
       res.json({ success: true, message: 'تم حذف الخاصية بنجاح' });
     } catch (error) {
       res.status(500).json({ success: false, message: 'تعذر حذف الخاصية' });
+    }
+  }
+
+  /**
+   * تحميل نسخة احتياطية كاملة من قاعدة البيانات (SQLite .db أو JSON)
+   */
+  static async downloadDatabaseBackup(req: AuthRequest, res: Response): Promise<void> {
+    try {
+      const format = req.query.format === 'json' ? 'json' : 'db';
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+
+      if (format === 'json') {
+        const [
+          users,
+          cars,
+          tags,
+          tagBatches,
+          activationCodes,
+          chats,
+          messages,
+          products,
+          orders,
+          orderItems,
+          notifications,
+          tagScanLogs,
+          chatReports,
+          supportTickets,
+          supportMessages,
+          quickMessages,
+          storeBanners,
+          governorates,
+          errorLogs,
+          appConfigs,
+          appFeatureFlags,
+        ] = await Promise.all([
+          prisma.user.findMany(),
+          prisma.car.findMany(),
+          prisma.tag.findMany(),
+          prisma.tagBatch.findMany(),
+          prisma.activationCode.findMany(),
+          prisma.chat.findMany(),
+          prisma.message.findMany(),
+          prisma.product.findMany(),
+          prisma.order.findMany(),
+          prisma.orderItem.findMany(),
+          prisma.notification.findMany(),
+          prisma.tagScanLog.findMany(),
+          prisma.chatReport.findMany(),
+          prisma.supportTicket.findMany(),
+          prisma.supportMessage.findMany(),
+          prisma.quickMessage.findMany(),
+          prisma.storeBanner.findMany(),
+          prisma.governorate.findMany(),
+          prisma.errorLog.findMany(),
+          prisma.appConfig.findMany(),
+          prisma.appFeatureFlag.findMany(),
+        ]);
+
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          version: '1.0',
+          tables: {
+            users,
+            cars,
+            tags,
+            tagBatches,
+            activationCodes,
+            chats,
+            messages,
+            products,
+            orders,
+            orderItems,
+            notifications,
+            tagScanLogs,
+            chatReports,
+            supportTickets,
+            supportMessages,
+            quickMessages,
+            storeBanners,
+            governorates,
+            errorLogs,
+            appConfigs,
+            appFeatureFlags,
+          },
+        };
+
+        const jsonContent = JSON.stringify(payload, null, 2);
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('Content-Disposition', `attachment; filename="rakna-backup-${stamp}.json"`);
+        res.send(jsonContent);
+        return;
+      }
+
+      const tmpPath = path.join(os.tmpdir(), `rakna-backup-${stamp}-${uuidv4().slice(0, 6)}.db`);
+
+      try {
+        await prisma.$executeRawUnsafe(`VACUUM INTO '${tmpPath.replace(/'/g, "''")}'`);
+      } catch (vacuumErr) {
+        try {
+          await prisma.$executeRawUnsafe('PRAGMA wal_checkpoint(TRUNCATE)');
+        } catch {}
+
+        const dbUrl = process.env.DATABASE_URL || 'file:../data/rakna.db';
+        const raw = dbUrl.startsWith('file:') ? dbUrl.slice(5) : dbUrl;
+        const candidates = [
+          path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), 'prisma', raw),
+          path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw),
+          path.join(process.env.DATA_DIR || path.join(process.cwd(), 'data'), 'rakna.db'),
+        ];
+        const found = candidates.find((p) => fs.existsSync(p));
+        if (!found) {
+          console.error('[Backup] VACUUM failed and source DB not found:', vacuumErr);
+          res.status(500).json({ success: false, message: 'تعذر إنشاء نسخة قاعدة البيانات على الخادم' });
+          return;
+        }
+        fs.copyFileSync(found, tmpPath);
+      }
+
+      res.download(tmpPath, `rakna-backup-${stamp}.db`, (err) => {
+        fs.unlink(tmpPath, () => {});
+        if (err && !res.headersSent) {
+          res.status(500).json({ success: false, message: 'تعذر إرسال ملف النسخة الاحتياطية' });
+        }
+      });
+    } catch (error) {
+      console.error('[AdminController.downloadDatabaseBackup]', error);
+      if (!res.headersSent) {
+        res.status(500).json({ success: false, message: 'حدث خطأ أثناء تجهيز النسخة الاحتياطية' });
+      }
     }
   }
 }

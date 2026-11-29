@@ -448,6 +448,9 @@ adminRouter.put('/features/:id', authenticateAdmin, AdminController.updateFeatur
 adminRouter.patch('/features/:id/toggle', authenticateAdmin, AdminController.toggleFeatureFlag);
 adminRouter.delete('/features/:id', authenticateAdmin, AdminController.deleteFeatureFlag);
 
+// Database Backup Download
+adminRouter.get('/database/backup', authenticateAdmin, AdminController.downloadDatabaseBackup);
+
 apiRouter.use('/admin', adminRouter);
 
 // Mount API Prefix (/api/v1)

@@ -450,6 +450,41 @@ class AdminApiService {
       method: 'DELETE',
     });
   }
+
+  // Database Backup Download (.db SQLite snapshot or .json export)
+  async downloadDatabaseBackup(format = 'db') {
+    const response = await fetch(`${API_BASE}/admin/database/backup?format=${encodeURIComponent(format)}`, {
+      method: 'GET',
+      headers: {
+        ...(this.token ? { Authorization: `Bearer ${this.token}` } : {}),
+      },
+    });
+
+    if (!response.ok) {
+      let msg = 'تعذر تحميل النسخة الاحتياطية من قاعدة البيانات';
+      try {
+        const errData = await response.json();
+        if (errData?.message) msg = errData.message;
+      } catch {}
+      throw new Error(msg);
+    }
+
+    const blob = await response.blob();
+    const disposition = response.headers.get('Content-Disposition') || '';
+    const match = disposition.match(/filename\*?=(?:UTF-8'')?["']?([^"';\n]+)["']?/i);
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    const filename = match?.[1] || `rakna-backup-${stamp}.${format}`;
+
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.URL.revokeObjectURL(url);
+    return { filename };
+  }
 }
 
 export const api = new AdminApiService();

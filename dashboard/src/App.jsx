@@ -60,6 +60,7 @@ import {
   Mail,
   Bell,
   Megaphone,
+  Database,
 } from 'lucide-react';
 import { api } from './services/api';
 import StickerTemplateVisual from './components/StickerTemplateVisual';
@@ -268,6 +269,7 @@ export default function App() {
   });
   const [appFeatures, setAppFeatures] = useState([]);
   const [isSavingAppConfig, setIsSavingAppConfig] = useState(false);
+  const [isDownloadingBackup, setIsDownloadingBackup] = useState(false);
   const [showAddFeatureForm, setShowAddFeatureForm] = useState(false);
   const [isCreatingFeature, setIsCreatingFeature] = useState(false);
   const [featureFilterCat, setFeatureFilterCat] = useState('ALL');
@@ -838,6 +840,19 @@ export default function App() {
       alert(err.message || 'تعذر حفظ إعدادات التحديث');
     } finally {
       setIsSavingAppConfig(false);
+    }
+  };
+
+  const handleDownloadBackup = async (format = 'db') => {
+    if (isDownloadingBackup) return;
+    setIsDownloadingBackup(true);
+    try {
+      const res = await api.downloadDatabaseBackup(format);
+      showToast(`تم تحميل النسخة الاحتياطية (${res.filename}) بنجاح 💾✅`);
+    } catch (err) {
+      alert(err.message || 'تعذر تحميل النسخة الاحتياطية من قاعدة البيانات');
+    } finally {
+      setIsDownloadingBackup(false);
     }
   };
 
@@ -2703,7 +2718,31 @@ export default function App() {
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <button
+              onClick={() => handleDownloadBackup('db')}
+              disabled={isDownloadingBackup}
+              title="تحميل نسخة احتياطية كاملة من قاعدة بيانات السيرفر بصيغة SQLite (.db)"
+              className="btn-ghost"
+              style={{
+                fontSize: '0.85rem',
+                borderColor: 'rgba(16, 185, 129, 0.35)',
+                color: '#34d399',
+              }}
+            >
+              <Database size={16} />
+              <span>{isDownloadingBackup ? 'جاري التجهيز...' : 'نسخة احتياطية (.db)'}</span>
+            </button>
+            <button
+              onClick={() => handleDownloadBackup('json')}
+              disabled={isDownloadingBackup}
+              title="تصدير جميع الجداول بصيغة JSON"
+              className="btn-ghost"
+              style={{ fontSize: '0.82rem' }}
+            >
+              <Download size={15} />
+              <span>JSON</span>
+            </button>
             <button
               onClick={loadAllData}
               disabled={isLoading}
