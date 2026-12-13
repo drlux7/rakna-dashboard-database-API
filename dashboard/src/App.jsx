@@ -750,6 +750,8 @@ export default function App() {
             setInstanceState(res.state.stateInstance);
             if (res.state.stateInstance === 'authorized') {
               setQrImage(null);
+            } else {
+              await loadQrAndState();
             }
           }
         } catch (_) { }

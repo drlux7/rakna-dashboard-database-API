@@ -84,6 +84,15 @@ class WhatsAppService {
   private baileysPhone: string | null = null;
   private readonly baileysAuthDir: string;
   private isBaileysInitializing = false;
+  private baileysReconnectTimer: NodeJS.Timeout | null = null;
+  private baileysRetryCount = 0;
+
+  private clearReconnectTimer(): void {
+    if (this.baileysReconnectTimer) {
+      clearTimeout(this.baileysReconnectTimer);
+      this.baileysReconnectTimer = null;
+    }
+  }
 
   constructor() {
     const dataDir = process.env.DATA_DIR || path.join(process.cwd(), 'data');
@@ -107,6 +116,7 @@ class WhatsAppService {
    */
   public async initBaileys(): Promise<void> {
     if (this.isBaileysInitializing) return;
+    this.clearReconnectTimer();
     this.isBaileysInitializing = true;
     this.baileysState = 'connecting';
 
@@ -115,19 +125,58 @@ class WhatsAppService {
         fs.mkdirSync(this.baileysAuthDir, { recursive: true });
       }
 
+      if (this.baileysSocket) {
+        try {
+          this.baileysSocket.ev?.removeAllListeners?.('connection.update');
+          this.baileysSocket.ev?.removeAllListeners?.('creds.update');
+          this.baileysSocket.end(undefined);
+        } catch (_) {}
+        this.baileysSocket = null;
+      }
+
       const baileysMod = await importDynamic('@whiskeysockets/baileys');
       const makeWASocket = baileysMod.default || baileysMod;
-      const { DisconnectReason, useMultiFileAuthState } = baileysMod;
+      const {
+        DisconnectReason,
+        useMultiFileAuthState,
+        fetchLatestWaWebVersion,
+        fetchLatestBaileysVersion,
+        Browsers,
+      } = baileysMod;
+
+      let waVersion: [number, number, number] | undefined;
+      try {
+        if (typeof fetchLatestWaWebVersion === 'function') {
+          const waRes = await fetchLatestWaWebVersion({});
+          if (waRes?.version) waVersion = waRes.version;
+        }
+      } catch (verErr: any) {
+        console.warn('[WHATSAPP-BAILEYS] fetchLatestWaWebVersion warning:', verErr?.message || verErr);
+      }
+
+      if (!waVersion) {
+        try {
+          if (typeof fetchLatestBaileysVersion === 'function') {
+            const bRes = await fetchLatestBaileysVersion({});
+            if (bRes?.version) waVersion = bRes.version;
+          }
+        } catch (_) {}
+      }
 
       const { state, saveCreds } = await useMultiFileAuthState(this.baileysAuthDir);
 
       this.baileysSocket = makeWASocket({
         auth: state,
+        ...(waVersion ? { version: waVersion } : {}),
         logger: pino({ level: 'silent' }),
         printQRInTerminal: false,
-        browser: ['Rakna Admin Dashboard', 'Chrome', '1.0.0'],
+        browser: typeof Browsers?.macOS === 'function'
+          ? Browsers.macOS('Chrome')
+          : ['Mac OS', 'Chrome', '14.4.1'],
         connectTimeoutMs: 60000,
         keepAliveIntervalMs: 25000,
+        markOnlineOnConnect: false,
+        syncFullHistory: false,
       });
 
       this.baileysSocket.ev.on('creds.update', saveCreds);
@@ -137,6 +186,7 @@ class WhatsAppService {
 
         if (qr) {
           try {
+            this.baileysRetryCount = 0;
             this.baileysQr = await QRCode.toDataURL(qr, { margin: 2, scale: 7 });
             this.baileysState = 'notAuthorized';
             console.log('[WHATSAPP-BAILEYS] New QR Code generated for pairing.');
@@ -146,6 +196,7 @@ class WhatsAppService {
         }
 
         if (connection === 'open') {
+          this.baileysRetryCount = 0;
           this.baileysQr = null;
           this.baileysState = 'authorized';
           const rawId = this.baileysSocket?.user?.id || '';
@@ -155,24 +206,29 @@ class WhatsAppService {
 
         if (connection === 'close') {
           const statusCode = (lastDisconnect?.error as any)?.output?.statusCode;
-          const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
+          const shouldReconnect =
+            statusCode !== DisconnectReason.loggedOut && statusCode !== 401;
           console.log(`[WHATSAPP-BAILEYS] Connection closed (code: ${statusCode}). Reconnect: ${shouldReconnect}`);
+
+          this.isBaileysInitializing = false;
+          this.clearReconnectTimer();
 
           if (shouldReconnect) {
             this.baileysState = 'connecting';
-            setTimeout(() => {
-              this.isBaileysInitializing = false;
+            const delayMs = Math.min(4000 * Math.pow(2, this.baileysRetryCount), 60000);
+            this.baileysRetryCount = Math.min(this.baileysRetryCount + 1, 5);
+            this.baileysReconnectTimer = setTimeout(() => {
               this.initBaileys();
-            }, 4000);
+            }, delayMs);
           } else {
+            this.baileysRetryCount = 0;
             this.baileysState = 'notAuthorized';
             this.baileysPhone = null;
             this.baileysQr = null;
             try {
               fs.rmSync(this.baileysAuthDir, { recursive: true, force: true });
             } catch (_) {}
-            setTimeout(() => {
-              this.isBaileysInitializing = false;
+            this.baileysReconnectTimer = setTimeout(() => {
               this.initBaileys();
             }, 2000);
           }
@@ -630,13 +686,20 @@ class WhatsAppService {
   public async logoutInstance(): Promise<{ isLogout: boolean; error?: string }> {
     try {
       if (this.config.provider === 'BAILEYS') {
+        this.clearReconnectTimer();
         if (this.baileysSocket) {
           try {
+            this.baileysSocket.ev?.removeAllListeners?.('connection.update');
+            this.baileysSocket.ev?.removeAllListeners?.('creds.update');
             await this.baileysSocket.logout();
           } catch (_) {}
-          this.baileysSocket.end(undefined);
+          try {
+            this.baileysSocket.end(undefined);
+          } catch (_) {}
           this.baileysSocket = null;
         }
+        this.baileysRetryCount = 0;
+        this.isBaileysInitializing = false;
         this.baileysState = 'notAuthorized';
         this.baileysPhone = null;
         this.baileysQr = null;
@@ -645,7 +708,7 @@ class WhatsAppService {
           fs.rmSync(this.baileysAuthDir, { recursive: true, force: true });
         } catch (_) {}
 
-        setTimeout(() => this.initBaileys(), 1500);
+        this.baileysReconnectTimer = setTimeout(() => this.initBaileys(), 1000);
         return { isLogout: true };
       }
 
@@ -665,15 +728,20 @@ class WhatsAppService {
   public async rebootInstance(): Promise<{ isReboot: boolean; error?: string }> {
     try {
       if (this.config.provider === 'BAILEYS') {
+        this.clearReconnectTimer();
         if (this.baileysSocket) {
           try {
+            this.baileysSocket.ev?.removeAllListeners?.('connection.update');
+            this.baileysSocket.ev?.removeAllListeners?.('creds.update');
             this.baileysSocket.end(undefined);
           } catch (_) {}
           this.baileysSocket = null;
         }
+        this.baileysRetryCount = 0;
+        this.baileysQr = null;
         this.baileysState = 'connecting';
         this.isBaileysInitializing = false;
-        setTimeout(() => this.initBaileys(), 1500);
+        this.baileysReconnectTimer = setTimeout(() => this.initBaileys(), 1000);
         return { isReboot: true };
       }
 
