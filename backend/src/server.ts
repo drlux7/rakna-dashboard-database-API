@@ -193,7 +193,7 @@ app.get('/privacy', (_req: Request, res: Response) => {
     <h2>4. حذف الحساب والبيانات</h2>
     <p>يمكنك حذف حسابك وجميع بياناتك المرتبطة نهائياً في أي وقت من داخل التطبيق عبر: <strong>الحساب &larr; حذف الحساب نهائياً</strong>.</p>
     <h2>5. التواصل</h2>
-    <p>للاستفسارات أو طلبات الخصوصية: <strong>support@rakna.tech</strong></p>
+    <p>للاستفسارات أو طلبات الخصوصية: <strong>raknaofficial@gmail.com</strong></p>
     <hr />
     <div dir="ltr" lang="en">
       <h1>Privacy Policy — Rakna</h1>
@@ -205,7 +205,7 @@ app.get('/privacy', (_req: Request, res: Response) => {
       <h2>3. Account Deletion</h2>
       <p>You can permanently delete your account and associated data anytime in-app via <strong>Account &rarr; Delete Account</strong>.</p>
       <h2>4. Contact</h2>
-      <p>For privacy inquiries, contact: <strong>support@rakna.tech</strong></p>
+      <p>For privacy inquiries, contact: <strong>raknaofficial@gmail.com</strong></p>
     </div>
   </div>
 </body>
