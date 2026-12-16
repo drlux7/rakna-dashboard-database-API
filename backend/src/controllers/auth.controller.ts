@@ -12,6 +12,41 @@ const getJwtSecret = () => process.env.JWT_SECRET || 'rakna_super_secret_jwt_key
 // Mock OTP store for dev/testing (in production, use Redis with expiration)
 const otpStore = new Map<string, { code: string; expiresAt: number }>();
 
+function normalizeEgyptianPhone(raw: string): string {
+  let p = raw.replace(/\s+/g, '').trim();
+  if (!p.startsWith('+20')) {
+    if (p.startsWith('20') && p.length >= 12) {
+      p = '+' + p;
+    } else if (p.startsWith('0')) {
+      p = '+20' + p.substring(1);
+    } else {
+      p = '+20' + p;
+    }
+  }
+  return p;
+}
+
+function resolveReviewAccount(normalizedPhone: string): { isReview: boolean; otp: string } {
+  const envPhone = (process.env.REVIEW_TEST_PHONE || '').trim();
+  const reviewOtp = (process.env.REVIEW_TEST_OTP || '5924').trim();
+
+  if (envPhone) {
+    const normalizedEnvPhone = normalizeEgyptianPhone(envPhone);
+    return {
+      isReview: normalizedPhone === normalizedEnvPhone,
+      otp: reviewOtp,
+    };
+  }
+
+  // Default all-9s App Store / Google Play review number (never hits a real 010/011/012/015 number)
+  const isAllNinesDemo =
+    normalizedPhone === '+2099999999999' || normalizedPhone === '+209999999999';
+  return {
+    isReview: isAllNinesDemo,
+    otp: reviewOtp,
+  };
+}
+
 export class AuthController {
   /**
    * إرسال كود التحقق لرقم الهاتف المصري (+20)
@@ -24,17 +59,12 @@ export class AuthController {
         return;
       }
 
-      phone = phone.trim();
-      if (!phone.startsWith('+20')) {
-        if (phone.startsWith('01')) {
-          phone = '+20' + phone.substring(1);
-        } else if (phone.startsWith('1')) {
-          phone = '+20' + phone;
-        }
-      }
+      phone = normalizeEgyptianPhone(phone);
 
-      // في حالة تسجيل الدخول، التحقق من أن الرقم مسجل مسبقاً في قاعدة البيانات
-      if (isLogin === true || isLogin === 'true') {
+      const { isReview: isReviewAccount, otp: reviewOtp } = resolveReviewAccount(phone);
+
+      // في حالة تسجيل الدخول، التحقق من أن الرقم مسجل مسبقاً في قاعدة البيانات (ما عدا حساب المراجعة التجريبي)
+      if ((isLogin === true || isLogin === 'true') && !isReviewAccount) {
         const existingUser = await prisma.user.findUnique({
           where: { phone },
         });
@@ -51,9 +81,6 @@ export class AuthController {
 
       // Generate 4-digit random OTP code (1000 - 9999)
       const isDev = process.env.NODE_ENV !== 'production';
-      const reviewPhone = (process.env.REVIEW_TEST_PHONE || '').trim();
-      const reviewOtp = (process.env.REVIEW_TEST_OTP || '').trim();
-      const isReviewAccount = Boolean(reviewPhone && reviewOtp && phone === reviewPhone);
 
       const code = isReviewAccount
         ? reviewOtp
@@ -66,8 +93,9 @@ export class AuthController {
         expiresAt: Date.now() + 10 * 60 * 1000,
       });
 
-      // Queue and prepare WhatsApp message (skipped for configured App Store / Play Store review account)
-      const waMsg = isReviewAccount
+      // Queue and prepare WhatsApp message (skipped for review account or non-real +209 numbers)
+      const shouldSkipWhatsApp = isReviewAccount || phone.startsWith('+209');
+      const waMsg = shouldSkipWhatsApp
         ? { whatsappUrl: undefined, whatsappWebUrl: undefined }
         : whatsAppService.queueOtpMessage(phone, code);
 
@@ -101,17 +129,11 @@ export class AuthController {
         return;
       }
 
-      phone = phone.trim();
-      if (!phone.startsWith('+20')) {
-        if (phone.startsWith('01')) {
-          phone = '+20' + phone.substring(1);
-        }
-      }
+      phone = normalizeEgyptianPhone(String(phone));
 
       const stored = otpStore.get(phone);
-      const reviewPhone = (process.env.REVIEW_TEST_PHONE || '').trim();
-      const reviewOtp = (process.env.REVIEW_TEST_OTP || '').trim();
-      const isReviewMatch = Boolean(reviewPhone && reviewOtp && phone === reviewPhone && otp === reviewOtp);
+      const { isReview, otp: reviewOtp } = resolveReviewAccount(phone);
+      const isReviewMatch = Boolean(isReview && reviewOtp && otp === reviewOtp);
       // Validate against the randomly generated 4-digit OTP stored in memory (or configured review credentials)
       const isMatch = isReviewMatch || (stored && stored.code === otp && stored.expiresAt > Date.now());
 
@@ -124,7 +146,7 @@ export class AuthController {
 
       const resolvedName = (name && typeof name === 'string' && name.trim().length > 0)
         ? name.trim()
-        : 'صاحب المركبة';
+        : (isReviewMatch ? 'Rakna Demo Account' : 'صاحب المركبة');
 
       // Find or create user
       let user = await prisma.user.findUnique({ where: { phone } });
