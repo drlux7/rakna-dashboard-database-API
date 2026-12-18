@@ -340,7 +340,9 @@ export default function App() {
   const [editingQuickMsg, setEditingQuickMsg] = useState(null);
   const [quickForm, setQuickForm] = useState({
     title: '',
+    titleEn: '',
     text: '',
+    textEn: '',
     category: 'BLOCKING',
     icon: 'car',
     isActive: true,
@@ -1738,7 +1740,9 @@ export default function App() {
     setEditingQuickMsg(null);
     setQuickForm({
       title: '',
+      titleEn: '',
       text: '',
+      textEn: '',
       category: 'BLOCKING',
       icon: 'car',
       isActive: true,
@@ -1751,7 +1755,9 @@ export default function App() {
     setEditingQuickMsg(msg);
     setQuickForm({
       title: msg.title || '',
+      titleEn: msg.titleEn || '',
       text: msg.text || '',
+      textEn: msg.textEn || '',
       category: msg.category || 'GENERAL',
       icon: msg.icon || 'message',
       isActive: msg.isActive !== false,
@@ -7280,12 +7286,15 @@ export default function App() {
                           </button>
                         </div>
 
-                        {/* Title */}
-                        <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--gold-primary)', margin: '0 0 10px 0' }}>
+                        {/* Title (Arabic & English) */}
+                        <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--gold-primary)', margin: '0 0 4px 0' }}>
                           {msg.title}
                         </h4>
+                        <div dir="ltr" style={{ fontSize: '0.82rem', fontWeight: 700, color: msg.titleEn ? '#38bdf8' : 'var(--text-muted)', marginBottom: '10px', textAlign: 'left' }}>
+                          {msg.titleEn || 'No English title set yet'}
+                        </div>
 
-                        {/* Text Content */}
+                        {/* Text Content (Arabic & English) */}
                         <div style={{
                           background: 'rgba(0, 0, 0, 0.25)',
                           padding: '12px 14px',
@@ -7296,7 +7305,19 @@ export default function App() {
                           lineHeight: '1.6',
                           minHeight: '64px',
                         }}>
-                          "{msg.text}"
+                          <div>"{msg.text}"</div>
+                          {msg.textEn && (
+                            <div dir="ltr" style={{
+                              marginTop: '8px',
+                              paddingTop: '8px',
+                              borderTop: '1px dashed rgba(255, 255, 255, 0.08)',
+                              color: '#94a3b8',
+                              fontSize: '0.82rem',
+                              textAlign: 'left',
+                            }}>
+                              "{msg.textEn}"
+                            </div>
+                          )}
                         </div>
                       </div>
 
@@ -7400,7 +7421,9 @@ export default function App() {
                 }}>
                   <div className="kpi-card gold-glow-border fade-in" style={{
                     width: '100%',
-                    maxWidth: '560px',
+                    maxWidth: '680px',
+                    maxHeight: '90vh',
+                    overflowY: 'auto',
                     padding: '28px',
                     background: '#0d131f',
                   }}>
@@ -7432,34 +7455,68 @@ export default function App() {
                     </div>
 
                     <form onSubmit={handleSaveQuickMsg} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                      <div>
-                        <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                          عنوان سبب التواصل (يظهر كخيار للمُبلّغ):
-                        </label>
-                        <input
-                          type="text"
-                          className="input-field"
-                          placeholder="مثال: السيارة تعيقني، الأنوار تعمل، حدث شيء..."
-                          value={quickForm.title}
-                          onChange={(e) => setQuickForm({ ...quickForm, title: e.target.value })}
-                          required
-                          style={{ width: '100%' }}
-                        />
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                            عنوان سبب التواصل (بالعربي):
+                          </label>
+                          <input
+                            type="text"
+                            className="input-field"
+                            placeholder="مثال: السيارة تعيقني، الأنوار تعمل..."
+                            value={quickForm.title}
+                            onChange={(e) => setQuickForm({ ...quickForm, title: e.target.value })}
+                            required
+                            style={{ width: '100%' }}
+                          />
+                        </div>
+
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: '#38bdf8', marginBottom: '6px' }}>
+                            عنوان سبب التواصل (English):
+                          </label>
+                          <input
+                            type="text"
+                            dir="ltr"
+                            className="input-field"
+                            placeholder="e.g. Lights Left On, Car Blocking..."
+                            value={quickForm.titleEn}
+                            onChange={(e) => setQuickForm({ ...quickForm, titleEn: e.target.value })}
+                            style={{ width: '100%', textAlign: 'left' }}
+                          />
+                        </div>
                       </div>
 
-                      <div>
-                        <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                          النص الافتراضي للرسالة (يتم إدراجه في المحادثة):
-                        </label>
-                        <textarea
-                          className="input-field"
-                          rows={4}
-                          placeholder="مثال: مرحباً! سيارتك تعيق حركتي في الوقت الحالي، أرجو تحريكها لطفاً."
-                          value={quickForm.text}
-                          onChange={(e) => setQuickForm({ ...quickForm, text: e.target.value })}
-                          required
-                          style={{ width: '100%', resize: 'vertical' }}
-                        />
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                            النص الافتراضي للرسالة (بالعربي):
+                          </label>
+                          <textarea
+                            className="input-field"
+                            rows={4}
+                            placeholder="مثال: مرحباً! سيارتك تعيق حركتي في الوقت الحالي، أرجو تحريكها لطفاً."
+                            value={quickForm.text}
+                            onChange={(e) => setQuickForm({ ...quickForm, text: e.target.value })}
+                            required
+                            style={{ width: '100%', resize: 'vertical' }}
+                          />
+                        </div>
+
+                        <div>
+                          <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: '#38bdf8', marginBottom: '6px' }}>
+                            النص الافتراضي للرسالة (English):
+                          </label>
+                          <textarea
+                            dir="ltr"
+                            className="input-field"
+                            rows={4}
+                            placeholder="e.g. Hello! Your car headlights are still on..."
+                            value={quickForm.textEn}
+                            onChange={(e) => setQuickForm({ ...quickForm, textEn: e.target.value })}
+                            style={{ width: '100%', resize: 'vertical', textAlign: 'left' }}
+                          />
+                        </div>
                       </div>
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>

@@ -496,7 +496,9 @@ async function seedDefaultContactReasonsIfEmpty() {
       const defaultReasons = [
         {
           title: 'السيارة تعيقني',
+          titleEn: 'Vehicle Blocking Me',
           text: 'مرحباً! سيارتك تعيق حركتي في الوقت الحالي، أرجو تحريكها لطفاً.',
+          textEn: 'Hello! Your car is currently blocking my way, please move it kindly.',
           icon: 'car',
           category: 'BLOCKING',
           displayOrder: 1,
@@ -504,7 +506,9 @@ async function seedDefaultContactReasonsIfEmpty() {
         },
         {
           title: 'الأنوار تعمل',
+          titleEn: 'Headlights Left On',
           text: 'مرحباً! أردت فقط تنبيهك بأن مصابيح سيارتك الأمامية لا تزال مضاءة؛ أردت إعلامك بذلك قبل أن تنفد طاقة البطارية.',
+          textEn: 'Hello! Just alerting you that your headlights are still on before the battery drains.',
           icon: 'light',
           category: 'LIGHTS',
           displayOrder: 2,
@@ -512,7 +516,9 @@ async function seedDefaultContactReasonsIfEmpty() {
         },
         {
           title: 'حدث شيء للسيارة',
+          titleEn: 'Something Happened to Vehicle',
           text: 'مرحباً! لاحظت أمراً يستدعي انتباهك بخصوص سيارتك، أردت إبلاغك للتحقق منها.',
+          textEn: 'Hello! I noticed something requiring your attention regarding your vehicle, please check it.',
           icon: 'warning',
           category: 'EMERGENCY',
           displayOrder: 3,
@@ -520,7 +526,9 @@ async function seedDefaultContactReasonsIfEmpty() {
         },
         {
           title: 'أعمال أو إنشاءات',
+          titleEn: 'Roadwork or Construction',
           text: 'تنبيه: ستبدأ أعمال الطريق هنا غداً في الساعة السابعة صباحاً، وقد يتم سحب السيارات المتوقفة.',
+          textEn: 'Notice: Roadwork will start here tomorrow at 7:00 AM, and parked cars may be towed.',
           icon: 'construction',
           category: 'GENERAL',
           displayOrder: 4,
@@ -528,7 +536,9 @@ async function seedDefaultContactReasonsIfEmpty() {
         },
         {
           title: 'سبب آخر',
+          titleEn: 'Other Reason',
           text: 'مرحباً! أتواصل معك بخصوص سيارتك المتوقفة.',
+          textEn: 'Hello! I am reaching out regarding your parked vehicle.',
           icon: 'more',
           category: 'GENERAL',
           displayOrder: 5,
@@ -540,6 +550,42 @@ async function seedDefaultContactReasonsIfEmpty() {
         await prisma.quickMessage.create({ data: r });
       }
       console.log('✅ Default contact reasons seeded successfully!');
+    } else {
+      // Backfill English fields once for existing rows that don't have titleEn/textEn yet
+      const existing = await prisma.quickMessage.findMany();
+      for (const msg of existing) {
+        if (msg.titleEn && msg.textEn) continue;
+        const t = (msg.title || '').trim();
+        let fallbackTitleEn = msg.titleEn;
+        let fallbackTextEn = msg.textEn;
+
+        if (msg.category === 'LIGHTS' || t.includes('نور') || t.includes('أنوار')) {
+          fallbackTitleEn = fallbackTitleEn || 'Headlights Left On';
+          fallbackTextEn = fallbackTextEn || 'Hello! Just alerting you that your headlights are still on before the battery drains.';
+        } else if (msg.category === 'BLOCKING' || t.includes('تعيق') || t.includes('قفل') || t.includes('عربيه')) {
+          fallbackTitleEn = fallbackTitleEn || 'Vehicle Blocking Me';
+          fallbackTextEn = fallbackTextEn || 'Hello! Your car is currently blocking my way, please move it kindly.';
+        } else if (msg.category === 'EMERGENCY' || t.includes('حدث') || t.includes('طارئ')) {
+          fallbackTitleEn = fallbackTitleEn || 'Something Happened to Vehicle';
+          fallbackTextEn = fallbackTextEn || 'Hello! I noticed something requiring your attention regarding your vehicle, please check it.';
+        } else if (msg.icon === 'construction' || t.includes('أعمال') || t.includes('إنشاء')) {
+          fallbackTitleEn = fallbackTitleEn || 'Roadwork or Construction';
+          fallbackTextEn = fallbackTextEn || 'Notice: Roadwork will start here soon, and parked cars may be towed.';
+        } else if (msg.icon === 'more' || t.includes('آخر')) {
+          fallbackTitleEn = fallbackTitleEn || 'Other Reason';
+          fallbackTextEn = fallbackTextEn || 'Hello! I am reaching out regarding your parked vehicle.';
+        }
+
+        if (fallbackTitleEn !== msg.titleEn || fallbackTextEn !== msg.textEn) {
+          await prisma.quickMessage.update({
+            where: { id: msg.id },
+            data: {
+              ...(fallbackTitleEn ? { titleEn: fallbackTitleEn } : {}),
+              ...(fallbackTextEn ? { textEn: fallbackTextEn } : {}),
+            },
+          });
+        }
+      }
     }
   } catch (err: any) {
     console.warn('[QUICK-MESSAGES] Seeding error:', err?.message || err);

@@ -325,7 +325,9 @@ model SupportMessage {
 model QuickMessage {
   id                    String            @id @default(uuid())
   title                 String            // e.g. "السيارة تعيق الحركة"
+  titleEn               String?           // e.g. "Vehicle Blocking"
   text                  String            // e.g. "مرحباً، سيارتك تعيق حركتي في الوقت الحالي، أرجو تحريكها لطفاً."
+  textEn                String?           // e.g. "Hello! Your car is blocking my way."
   icon                  String            @default("car") // car, light, warning, road, info, parking
   category              String            @default("GENERAL") // URGENT, NOTICE, PARKING, GENERAL
   isActive              Boolean           @default(true)

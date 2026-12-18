@@ -1742,7 +1742,7 @@ export class AdminController {
    */
   static async createQuickMessage(req: AuthRequest, res: Response): Promise<void> {
     try {
-      const { title, text, icon, category, isActive, displayOrder } = req.body;
+      const { title, titleEn, text, textEn, icon, category, isActive, displayOrder } = req.body;
       if (!title || !text) {
         res.status(400).json({ success: false, message: 'عنوان ونص الرسالة مطلوبان' });
         return;
@@ -1751,7 +1751,9 @@ export class AdminController {
       const message = await prisma.quickMessage.create({
         data: {
           title: title.trim(),
+          titleEn: typeof titleEn === 'string' && titleEn.trim() ? titleEn.trim() : null,
           text: text.trim(),
+          textEn: typeof textEn === 'string' && textEn.trim() ? textEn.trim() : null,
           icon: icon || 'car',
           category: category || 'GENERAL',
           isActive: isActive !== false,
@@ -1775,13 +1777,19 @@ export class AdminController {
   static async updateQuickMessage(req: AuthRequest, res: Response): Promise<void> {
     try {
       const id = req.params.id as string;
-      const { title, text, icon, category, isActive, displayOrder } = req.body;
+      const { title, titleEn, text, textEn, icon, category, isActive, displayOrder } = req.body;
 
       const message = await prisma.quickMessage.update({
         where: { id },
         data: {
           ...(title !== undefined && { title: title.trim() }),
+          ...(titleEn !== undefined && {
+            titleEn: typeof titleEn === 'string' && titleEn.trim() ? titleEn.trim() : null,
+          }),
           ...(text !== undefined && { text: text.trim() }),
+          ...(textEn !== undefined && {
+            textEn: typeof textEn === 'string' && textEn.trim() ? textEn.trim() : null,
+          }),
           ...(icon !== undefined && { icon }),
           ...(category !== undefined && { category }),
           ...(isActive !== undefined && { isActive: Boolean(isActive) }),
