@@ -1,1818 +1,1421 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ركنة | Rakna - المنظومة الذكية الأولى لمواقف وركنات السيارات</title>
-  <meta name="description"
-    content="تطبيق ركنة وملصقات الـ QR والـ NFC الذكية لحل أزمة الركنات في مصر والوطن العربي بخصوصية تامة ودون كشف رقم هاتفك.">
-  <meta name="keywords" content="ركنة, rakna, باركينج, ركنة سيارات, qr code, ملصق سيارة, خصوصية, nfc, مصر">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="rakna_applogo.png">
-
-  <!-- Open Graph / Meta -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://rakna.tech/">
-  <meta property="og:title" content="ركنة | Rakna - ركنتك بأمان وتواصلك في ثوانٍ">
-  <meta property="og:description" content="حل أزمة ركنات السيارات بذكاء وخصوصية 100% بدون إظهار رقمك.">
-  <meta property="og:image" content="https://rakna.tech/rakna_applogo.png">
-
-  <!-- Google Font: Cairo -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ركنة | Rakna — تواصل ذكي لحماية سيارتك بخصوصية 100%</title>
+  <meta name="description" content="تطبيق ركنة وملصقات QR وNFC الذكية لحماية سيارتك والتواصل الفوري معك دون كشف رقم هاتفك أو هويتك." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rakna.tech/" />
+  <meta property="og:title" content="ركنة | Rakna — ركنتك بأمان وتواصلك في ثوانٍ" />
+  <meta property="og:description" content="ملصقات QR وNFC الذكية للتواصل الفوري مع مالك السيارة بخصوصية تامة." />
+  <meta property="og:image" content="https://rakna.tech/rakna_applogo.png" />
+  <link rel="icon" type="image/png" href="/rakna_applogo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --primary-gold: #FFB800;
-      --primary-gold-hover: #E5A600;
-      --primary-gold-dark: #B28000;
-      --gold-glow: rgba(255, 184, 0, 0.25);
-      --accent-green: #10B981;
-      --accent-green-glow: rgba(16, 185, 129, 0.25);
-      --dark-bg: #0C0D12;
-      --dark-surface: #14161F;
-      --dark-card: rgba(20, 22, 31, 0.78);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --gold-border: rgba(255, 184, 0, 0.22);
-      --text-main: #FFFFFF;
-      --text-muted: #9CA3AF;
-      --text-secondary: #CBD5E1;
+      --bg: #FFFFFF;
+      --surface: #F6F7FA;
+      --surface-2: #EEF0F5;
+      --ink: #111115;
+      --ink-muted: #5C606B;
+      --ink-soft: #8A8F9B;
+      --gold: #F5BE18;
+      --gold-dark: #D9A408;
+      --gold-soft: rgba(245, 190, 24, 0.14);
+      --border: rgba(17, 17, 21, 0.08);
+      --dark-bg: #111115;
+      --dark-card: #1A1B22;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --shadow-sm: 0 8px 24px rgba(17, 17, 21, 0.05);
+      --shadow-lg: 0 24px 60px rgba(17, 17, 21, 0.10);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
       font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
-      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
-    html,
-    body {
-      overflow-x: hidden !important;
-      width: 100% !important;
-      max-width: 100vw !important;
-      position: relative;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
 
-    body {
-      background-color: var(--dark-bg);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    /* Ambient Gold & Dark Atmosphere */
-    .ambient-glow {
-      position: absolute;
-      width: 550px;
-      height: 550px;
-      border-radius: 50%;
-      filter: blur(140px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.18;
-      max-width: 100vw;
-    }
-
-    .glow-1 {
-      top: -100px;
-      right: -100px;
-      background: var(--primary-gold);
-    }
-
-    .glow-2 {
-      top: 450px;
-      left: -150px;
-      background: #E5A600;
-      opacity: 0.12;
-    }
-
-    .glow-3 {
-      bottom: 300px;
-      right: 5%;
-      background: var(--primary-gold);
-      opacity: 0.15;
-    }
-
-    /* Container */
     .container {
-      max-width: 1200px;
+      width: 100%;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
-      position: relative;
-      z-index: 1;
     }
 
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      max-width: 100vw;
-      box-sizing: border-box;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: rgba(12, 13, 18, 0.94);
-      border-bottom: 1px solid var(--card-border);
-      z-index: 200;
-      padding: 14px 5%;
+    /* ── Top Floating Pill Navbar ── */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .navbar {
+      pointer-events: auto;
+      max-width: 1140px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(17, 17, 21, 0.06);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-pill:hover { transform: translateY(-2px); }
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(17, 17, 21, 0.16);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      box-shadow: 0 10px 24px rgba(245, 190, 24, 0.30);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    /* ── Store Download Badges ── */
+    .store-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 20px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 26px rgba(17, 17, 21, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      text-align: right;
+    }
+    .store-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(17, 17, 21, 0.22);
+    }
+    .store-btn.coming-soon {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .store-btn svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .store-btn-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .store-btn-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0.75;
+    }
+    .store-btn-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    /* ── Hero Section (Video-Inspired Clean Showcase) ── */
+    .hero {
+      padding: 58px 0 80px;
+      position: relative;
+      text-align: center;
+      background:
+        radial-gradient(600px 300px at 50% 10%, rgba(245, 190, 24, 0.12), transparent 70%),
+        #FFFFFF;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(245, 190, 24, 0.25);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, #D9A408, #F5BE18);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 620px;
+      margin: 0 auto 28px;
+      font-weight: 500;
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    /* Centered Phone Stage + Floating Cards (from reference video) */
+    .hero-stage {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 296px;
+      background: #111115;
+      border-radius: 44px;
+      padding: 11px;
+      box-shadow: 0 32px 70px rgba(17, 17, 21, 0.22);
+      border: 2px solid #2A2C36;
+      position: relative;
+      z-index: 2;
+    }
+    .phone-screen {
+      background: #15161C;
+      color: #fff;
+      border-radius: 34px;
+      padding: 18px 16px 16px;
+      text-align: right;
+      overflow: hidden;
+    }
+    .phone-notch {
+      width: 90px;
+      height: 20px;
+      background: #0A0A0D;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+    .phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+    .phone-car-card {
+      background: #1F212B;
+      border: 1px solid rgba(245, 190, 24, 0.25);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .phone-car-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: all 0.3s;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
     }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: #fff;
-    }
-
-    .brand-logo img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      object-fit: contain;
-      box-shadow: 0 4px 16px rgba(255, 184, 0, 0.3);
-      border: 1px solid rgba(255, 184, 0, 0.25);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: -0.3px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brand-name span {
-      color: var(--primary-gold);
-    }
-
-    .brand-tagline {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-top: -3px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .mobile-menu-cta {
-      display: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary-gold);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .nav-cta {
-      background: linear-gradient(135deg, var(--primary-gold), #FF9900);
-      color: #141416;
-      padding: 10px 22px;
+    .status-pill {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34D399;
+      padding: 3px 10px;
       border-radius: 999px;
-      text-decoration: none;
+      font-size: 0.72rem;
       font-weight: 800;
-      font-size: 14px;
-      box-shadow: 0 4px 16px rgba(255, 184, 0, 0.35);
-      transition: all 0.25s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      cursor: pointer;
     }
-
-    .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 22px rgba(255, 184, 0, 0.5);
-      background: linear-gradient(135deg, #FFC425, #FF9900);
+    .phone-car-img {
+      width: 100%;
+      height: 112px;
+      object-fit: contain;
+      margin: 4px 0 8px;
     }
-
-    /* Mobile Menu Toggle */
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 26px;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 150px 0 90px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 50px;
-      min-height: 88vh;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 18px;
-      background: rgba(255, 184, 0, 0.12);
-      border: 1px solid var(--gold-border);
-      border-radius: 999px;
-      color: var(--primary-gold);
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-bottom: 22px;
-    }
-
-    .hero-title {
-      font-size: 48px;
-      font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 22px;
-      letter-spacing: -0.5px;
-    }
-
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #FFF, var(--primary-gold) 60%, #FFA500);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: inline-block;
-    }
-
-    .hero-desc {
-      font-size: 17.5px;
-      color: var(--text-muted);
-      line-height: 1.8;
-      margin-bottom: 34px;
-      max-width: 580px;
-    }
-
-    /* Store Buttons Group */
-    .store-buttons-wrap {
-      margin-bottom: 32px;
-    }
-
-    .store-buttons-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+    .phone-tag-bar {
+      background: #15161C;
+      border-radius: 12px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #CBD5E1;
     }
-
-    .store-buttons {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn-store {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(24, 26, 36, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 12px 20px;
+    .phone-alert-mini {
+      background: rgba(245, 190, 24, 0.14);
+      border: 1px solid rgba(245, 190, 24, 0.3);
       border-radius: 16px;
-      text-decoration: none;
-      color: #fff;
-      transition: all 0.25s ease;
-      min-width: 200px;
-      position: relative;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
     }
-
-    .btn-store:hover {
-      background: rgba(32, 35, 48, 0.95);
-      border-color: var(--primary-gold);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px -5px rgba(255, 184, 0, 0.25);
-    }
-
-    .btn-store svg {
-      width: 32px;
-      height: 32px;
+    .phone-alert-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
       flex-shrink: 0;
     }
 
-    .btn-store .btn-text {
-      display: flex;
-      flex-direction: column;
-      text-align: right;
-    }
-
-    .btn-store .btn-subtitle {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .btn-store .btn-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-
-    .btn-store .coming-soon-badge {
+    .float-card {
       position: absolute;
-      top: -8px;
-      left: 12px;
-      background: linear-gradient(135deg, var(--primary-gold), #FF8A00);
-      color: #141416;
-      font-size: 10px;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(255, 184, 0, 0.4);
-    }
-
-    /* Trust Badges */
-    .trust-badges {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .trust-item span.icon {
-      color: var(--primary-gold);
-      font-size: 15px;
-    }
-
-    /* Phone Mockup */
-    .mockup-wrapper {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .phone-card {
-      width: 325px;
-      height: 650px;
-      background: #111217;
-      border: 9px solid #222530;
-      border-radius: 46px;
-      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 45px rgba(255, 184, 0, 0.15);
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .phone-notch {
-      width: 120px;
-      height: 22px;
-      background: #222530;
-      border-bottom-left-radius: 14px;
-      border-bottom-right-radius: 14px;
-      margin: 0 auto;
-      z-index: 10;
-    }
-
-    .phone-screen {
-      padding: 16px 14px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: #0E0F14;
-      overflow-y: auto;
-    }
-
-    .phone-screen::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* App Internal Header */
-    .mock-app-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .mock-user-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mock-avatar {
-      width: 32px;
-      height: 32px;
-      background: #2A2D3A;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      color: #FFF;
-      font-weight: 800;
-    }
-
-    .mock-user-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: #FFF;
-    }
-
-    .mock-status-pill {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #10B981;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* Car Card inside Phone */
-    .mock-car-card {
-      background: #171821;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #fff;
+      border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 14px;
-      position: relative;
-    }
-
-    .mock-car-title {
-      font-size: 15px;
-      font-weight: 800;
-      font-style: italic;
-      color: #FFF;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .mock-tag-connected {
-      font-size: 10.5px;
-      color: #10B981;
-      font-weight: 700;
-      background: rgba(16, 185, 129, 0.12);
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
-    .mock-car-img-wrap {
-      text-align: center;
-      margin: 8px 0;
-    }
-
-    .mock-car-img-wrap img {
-      width: 175px;
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.6));
-    }
-
-    .mock-car-tag-badge {
-      background: #20222D;
-      padding: 6px 10px;
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: #CBD5E1;
-      margin-bottom: 8px;
-    }
-
-    .mock-btn-action {
-      background: rgba(255, 184, 0, 0.08);
-      border: 1px solid var(--gold-border);
-      color: var(--primary-gold);
-      padding: 8px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* Live Alert Card */
-    .mock-alert-card {
-      background: rgba(255, 184, 0, 0.12);
-      border: 1px solid rgba(255, 184, 0, 0.3);
-      padding: 12px;
-      border-radius: 16px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      animation: pulseAlert 2.5s infinite;
-    }
-
-    @keyframes pulseAlert {
-
-      0%,
-      100% {
-        box-shadow: 0 0 0 0 rgba(255, 184, 0, 0.35);
-      }
-
-      50% {
-        box-shadow: 0 0 0 8px rgba(255, 184, 0, 0);
-      }
-    }
-
-    .mock-alert-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--primary-gold);
-    }
-
-    .mock-alert-sub {
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    /* Bottom Nav Inside Phone */
-    .mock-bottom-nav {
-      margin-top: auto;
-      background: #171821;
-      border-radius: 18px;
-      padding: 8px 14px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-    }
-
-    .mock-nav-item {
-      font-size: 16px;
-      color: #64748B;
-      text-align: center;
-    }
-
-    .mock-nav-center {
-      width: 36px;
-      height: 36px;
-      background: var(--primary-gold);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(255, 184, 0, 0.45);
-      color: #141416;
-      font-size: 18px;
-    }
-
-    /* Floating Badges */
-    .floating-pill {
-      position: absolute;
-      background: rgba(20, 22, 31, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 184, 0, 0.25);
-      padding: 12px 18px;
-      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-lg);
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 184, 0, 0.15);
-      animation: floatPill 4s ease-in-out infinite;
-      z-index: 20;
+      text-align: right;
+      max-width: 245px;
+      z-index: 3;
+      animation: floatY 5s ease-in-out infinite;
+    }
+    .float-card.f1 { top: 44px; right: 20px; }
+    .float-card.f2 { bottom: 54px; right: 32px; animation-delay: 1.2s; }
+    .float-card.f3 { top: 56px; left: 20px; animation-delay: 0.6s; }
+    .float-card.f4 { bottom: 48px; left: 32px; animation-delay: 1.8s; }
+    .float-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .float-title { font-size: 0.88rem; font-weight: 800; color: var(--ink); }
+    .float-desc { font-size: 0.76rem; color: var(--ink-muted); }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
 
-    @keyframes floatPill {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-8px);
-      }
-    }
-
-    .pill-1 {
-      top: 60px;
-      right: -30px;
-      animation-delay: 0s;
-    }
-
-    .pill-2 {
-      bottom: 80px;
-      left: -35px;
-      animation-delay: 2s;
-    }
-
-    .pill-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: rgba(255, 184, 0, 0.15);
-      color: var(--primary-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-
-    .pill-title {
-      font-weight: 800;
-      font-size: 13.5px;
-      color: #FFF;
-    }
-
-    .pill-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    /* Sections Shared */
-    section {
-      padding: 90px 0;
-      position: relative;
-    }
-
-    .section-header {
+    /* ── Split Feature Sections ── */
+    section.block { padding: 84px 0; }
+    .section-head {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 55px;
+      margin: 0 auto 48px;
     }
-
-    .section-badge {
-      display: inline-block;
-      color: var(--primary-gold);
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-      background: rgba(255, 184, 0, 0.1);
-      padding: 4px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-border);
-    }
-
-    .section-title {
-      font-size: 38px;
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
       font-weight: 900;
-      line-height: 1.3;
-      margin-bottom: 16px;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 17px;
-    }
-
-    /* How It Works (Steps) */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .step-card {
-      background: var(--dark-card);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 36px 28px;
-      position: relative;
-      transition: all 0.3s;
-      backdrop-filter: blur(10px);
-    }
-
-    .step-card:hover {
-      border-color: var(--primary-gold);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px -10px rgba(255, 184, 0, 0.2);
-    }
-
-    .step-number {
-      width: 50px;
-      height: 50px;
-      background: linear-gradient(135deg, var(--primary-gold), #FF8A00);
-      color: #141416;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 18px rgba(255, 184, 0, 0.35);
-    }
-
-    .step-title {
-      font-size: 21px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      color: #FFF;
-    }
-
-    .step-desc {
-      color: var(--text-muted);
-      font-size: 15.5px;
-      line-height: 1.7;
-    }
-
-    /* Features Grid */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-    }
-
-    .feature-card {
-      background: var(--dark-card);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 32px 26px;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
-    }
-
-    .feature-card:hover {
-      border-color: var(--gold-border);
-      transform: translateY(-4px);
-      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6);
-    }
-
-    .feature-icon-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: rgba(255, 184, 0, 0.1);
-      border: 1px solid var(--gold-border);
-      color: var(--primary-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      margin-bottom: 20px;
-    }
-
-    .feature-title {
-      font-size: 19px;
-      font-weight: 800;
       margin-bottom: 10px;
-      color: #FFF;
+      line-height: 1.3;
+    }
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 1rem;
     }
 
-    .feature-desc {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.65;
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
     }
-
-    /* CTA Banner */
-    .cta-banner {
-      background: radial-gradient(circle at top right, rgba(255, 184, 0, 0.25) 0%, rgba(20, 22, 31, 0.95) 60%), #14161F;
-      border: 1px solid var(--gold-border);
-      border-radius: 32px;
-      padding: 65px 40px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 25px 60px -12px rgba(255, 184, 0, 0.2);
-    }
-
-    .cta-title {
-      font-size: 40px;
-      font-weight: 900;
-      margin-bottom: 16px;
-    }
-
-    .cta-desc {
-      font-size: 18px;
-      color: var(--text-secondary);
-      max-width: 620px;
-      margin: 0 auto 34px;
-    }
-
-    .cta-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* FAQ */
-    .faq-grid {
-      max-width: 820px;
-      margin: 0 auto;
+    .feature-list {
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
+    .feature-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feature-item:hover {
+      transform: translateY(-3px);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--gold);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .feature-item h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+    .feature-item p { font-size: 0.9rem; color: var(--ink-muted); }
 
-    .faq-card {
-      background: var(--dark-card);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 22px 26px;
-      transition: all 0.25s;
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .faq-card:hover {
-      border-color: var(--gold-border);
+    /* ── Tag Store & Comparison Section (QR Only vs QR + NFC) ── */
+    .store-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
-
-    .faq-q {
-      font-size: 18px;
+    .tag-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .tag-option-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .tag-option-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .tag-option-card.active {
+      border-color: var(--gold);
+      box-shadow: 0 20px 50px rgba(245, 190, 24, 0.18);
+    }
+    .tag-badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 800;
-      color: #FFF;
-      margin-bottom: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      width: fit-content;
+    }
+    .tag-option-card.active .tag-badge-top {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    /* Visual Mockup for Physical Tag Shapes (QR Only vs QR + NFC) */
+    .tag-visual-stage {
+      background: linear-gradient(145deg, #16171E, #232530);
+      border-radius: 20px;
+      padding: 22px;
+      min-height: 210px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .tag-visual-stage img.db-prod-img {
+      max-height: 175px;
+      max-width: 100%;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+    .sticker-mockup {
+      width: 240px;
+      background: linear-gradient(135deg, #F5BE18, #FFD95A);
+      color: #111115;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+    .sticker-mockup.nfc-edition {
+      background: linear-gradient(135deg, #181920, #2A2C38);
+      color: #fff;
+      border: 2px solid #F5BE18;
+    }
+    .sticker-info { text-align: right; }
+    .sticker-brand { font-size: 0.72rem; font-weight: 800; opacity: 0.8; }
+    .sticker-title { font-size: 1rem; font-weight: 900; line-height: 1.2; margin: 2px 0 6px; }
+    .sticker-tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(17, 17, 21, 0.12);
+    }
+    .sticker-mockup.nfc-edition .sticker-tech-pill {
+      background: rgba(245, 190, 24, 0.18);
+      color: #F5BE18;
+    }
+    .sticker-qr-box {
+      width: 68px;
+      height: 68px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .tag-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tag-price {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .tag-old-price {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      text-decoration: line-through;
+      margin-right: 8px;
+    }
+    .tag-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .tag-features li::before {
+      content: "✓ ";
+      color: #10B981;
+      font-weight: 900;
+      margin-left: 6px;
     }
 
-    .faq-q span {
-      color: var(--primary-gold);
+    /* Checkout Box Connected to Dashboard */
+    .order-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.86rem; font-weight: 800; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+      background: #fff;
     }
 
-    .faq-a {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.7;
+    .summary-card {
+      background: var(--dark-bg);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 24px;
     }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--card-border);
-      background: #090A0E;
-      padding: 60px 0 30px;
-      margin-top: 60px;
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
     }
-
-    .footer-content {
+    .qty-ctrl { display: flex; align-items: center; gap: 12px; }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .summary-line {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 28px;
-      padding-bottom: 35px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 14.5px;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover {
-      color: var(--primary-gold);
-    }
-
-    .footer-copy {
-      text-align: center;
-      padding-top: 25px;
-      color: #64748B;
-      font-size: 13.5px;
-    }
-
-    /* Modal / Toast Notification for Coming Soon */
-    .toast-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 20px;
-    }
-
-    .toast-overlay.active {
-      display: flex;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .toast-modal {
-      background: #151722;
-      border: 1px solid var(--primary-gold);
-      border-radius: 24px;
-      padding: 32px 28px;
-      max-width: 440px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 184, 0, 0.25);
-      position: relative;
-    }
-
-    .toast-icon {
-      width: 60px;
-      height: 60px;
-      background: rgba(255, 184, 0, 0.15);
-      border: 1px solid var(--gold-border);
-      border-radius: 50%;
-      margin: 0 auto 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      color: var(--primary-gold);
-    }
-
-    .toast-title {
-      font-size: 21px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: #FFF;
-    }
-
-    .toast-desc {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 24px;
-    }
-
-    .toast-btn {
-      background: linear-gradient(135deg, var(--primary-gold), #FF9900);
-      color: #141416;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      width: 100%;
+      font-size: 0.92rem;
+      color: #CBD5E1;
       margin-bottom: 10px;
     }
-
-    .toast-btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFF;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 10px 24px;
-      border-radius: 999px;
+    .summary-total {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 14px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .order-feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.9rem;
       font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      width: 100%;
+      display: none;
+    }
+    .order-feedback.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      color: #065F46;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .order-feedback.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      color: #991B1B;
+      border: 1px solid rgba(239, 68, 68, 0.3);
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: scale(0.95);
-      }
-
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
+    /* ── Dark Modern Footer (Video Ending Style) ── */
+    footer {
+      background: var(--dark-bg);
+      color: #fff;
+      padding: 72px 0 36px;
+      margin-top: 40px;
+    }
+    .footer-marquee {
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-marquee span { color: var(--gold); }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+    .footer-col h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #9CA3AF;
+      font-size: 0.9rem;
+    }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #9CA3AF;
     }
 
-    /* ═══════════════════════════════════════════════════════
-       RESPONSIVE DESIGN (Mobile & Tablet Optimization)
-       ═══════════════════════════════════════════════════════ */
-    @media (max-width: 1024px) {
-      .hero {
+    @media (max-width: 960px) {
+      .float-card { display: none; }
+      .split-grid, .tag-compare-grid, .order-grid, .footer-grid {
         grid-template-columns: 1fr;
-        text-align: center;
-        padding-top: 120px;
-        gap: 50px;
       }
-
-      .hero-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .hero-desc {
-        margin: 0 auto 30px;
-      }
-
-      .store-buttons-title {
-        justify-content: center;
-      }
-
-      .store-buttons {
-        justify-content: center;
-      }
-
-      .trust-badges {
-        justify-content: center;
-      }
-
-      .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .pill-1 {
-        right: 10px;
-      }
-
-      .pill-2 {
-        left: 10px;
-      }
+      .nav-links { display: none; }
     }
-
-    @media (max-width: 768px) {
-      .container {
-        padding: 0 16px;
-      }
-
-      nav {
-        padding: 10px 14px;
-      }
-
-      .brand-logo {
-        gap: 8px;
-        flex-shrink: 0;
-      }
-
-      .brand-logo img {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-      }
-
-      .brand-name {
-        font-size: 17px;
-      }
-
-      .brand-tagline {
-        font-size: 10px;
-        margin-top: -2px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .nav-links.mobile-active {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        width: 100%;
-        background: rgba(12, 13, 18, 0.98);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--card-border);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-        padding: 20px;
-        gap: 16px;
-        text-align: center;
-        box-sizing: border-box;
-      }
-
-      .mobile-menu-cta {
-        display: block;
-        width: 100%;
-        margin-top: 6px;
-      }
-
-      .nav-actions {
-        gap: 8px;
-        flex-shrink: 0;
-      }
-
-      .nav-cta {
-        padding: 7px 12px;
-        font-size: 12px;
-        white-space: nowrap;
-        gap: 4px;
-      }
-
-      .menu-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 38px;
-        height: 38px;
-        font-size: 20px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid var(--card-border);
-        border-radius: 10px;
-        color: #fff;
-        cursor: pointer;
-      }
-
-      /* Hero Section on Mobile */
-      .hero {
-        padding: 85px 0 40px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 28px;
-        min-height: auto;
-      }
-
-      .hero-content {
-        width: 100%;
-        max-width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .hero-badge {
-        font-size: 11.5px;
-        padding: 6px 14px;
-        margin: 0 auto 16px;
-        max-width: 95%;
-        text-align: center;
-        line-height: 1.45;
-        white-space: normal;
-        border-radius: 999px;
-        display: inline-flex;
-        justify-content: center;
-      }
-
-      .hero-title {
-        font-size: 26px;
-        line-height: 1.35;
-        margin-bottom: 14px;
-        text-align: center;
-        letter-spacing: normal;
-      }
-
-      .hero-title br {
-        display: none;
-      }
-
-      .hero-desc {
-        font-size: 14px;
-        line-height: 1.7;
-        margin: 0 auto 22px;
-        padding: 0 4px;
-        max-width: 100%;
-        text-align: center;
-        color: var(--text-muted);
-      }
-
-      .store-buttons-wrap {
-        width: 100%;
-        max-width: 330px;
-        margin: 0 auto 22px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .store-buttons-title {
-        font-size: 12.5px;
-        justify-content: center;
-        margin-bottom: 12px;
-      }
-
-      .store-buttons {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        width: 100%;
-        align-items: center;
-      }
-
-      .btn-store {
-        width: 100%;
-        max-width: 310px;
-        min-width: unset;
-        padding: 11px 18px;
-        justify-content: center;
-        border-radius: 14px;
-        box-sizing: border-box;
-      }
-
-      .btn-store .coming-soon-badge {
-        top: -7px;
-        left: 14px;
-        font-size: 9.5px;
-      }
-
-      .trust-badges {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 8px 14px;
-        font-size: 12.5px;
-        max-width: 330px;
-        margin: 0 auto;
-        text-align: center;
-      }
-
-      .trust-item {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      /* Mockup */
-      .mockup-wrapper {
-        width: 100%;
-        max-width: 100%;
-        display: flex;
-        justify-content: center;
-        overflow: hidden;
-        margin-top: 6px;
-      }
-
-      .phone-card {
-        width: 285px;
-        max-width: calc(100vw - 32px);
-        height: 560px;
-        border-width: 7px;
-        border-radius: 36px;
-        margin: 0 auto;
-        box-sizing: border-box;
-      }
-
-      .floating-pill {
-        display: none !important;
-      }
-
-      /* Sections Shared */
-      section {
-        padding: 55px 0;
-      }
-
-      .section-header {
-        margin-bottom: 35px;
-      }
-
-      .section-title {
-        font-size: 24px;
-        line-height: 1.35;
-      }
-
-      .section-desc {
-        font-size: 14px;
-        line-height: 1.6;
-      }
-
-      .steps-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .step-card {
-        padding: 24px 20px;
-        border-radius: 18px;
-      }
-
-      .step-number {
-        width: 42px;
-        height: 42px;
-        font-size: 18px;
-        border-radius: 12px;
-        margin-bottom: 14px;
-      }
-
-      .step-title {
-        font-size: 18px;
-      }
-
-      .step-desc {
-        font-size: 14px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .feature-card {
-        padding: 22px 18px;
-        border-radius: 18px;
-      }
-
-      .feature-title {
-        font-size: 17px;
-      }
-
-      .feature-desc {
-        font-size: 13.5px;
-      }
-
-      .cta-banner {
-        padding: 32px 18px;
-        border-radius: 20px;
-        text-align: center;
-      }
-
-      .cta-title {
-        font-size: 22px;
-        line-height: 1.35;
-      }
-
-      .cta-desc {
-        font-size: 14px;
-        line-height: 1.6;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        text-align: center;
-        gap: 20px;
-      }
-
-      .footer-links {
-        justify-content: center;
-        gap: 16px;
-        font-size: 13.5px;
-      }
-    }
-
-    @media (max-width: 440px) {
-      .brand-name {
-        font-size: 15px;
-      }
-
-      .brand-tagline {
-        display: none;
-      }
-
-      .nav-cta {
-        padding: 6px 10px;
-        font-size: 11.5px;
-      }
-
-      .hero-title {
-        font-size: 23px;
-      }
-
-      .phone-card {
-        width: 270px;
-        height: 530px;
-      }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .order-box { padding: 20px; }
+      .navbar { padding: 8px 14px; }
+      .btn-pill { padding: 8px 14px; font-size: 0.82rem; }
     }
   </style>
 </head>
-
 <body>
 
-  <!-- Ambient Golden Glow -->
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
-  <div class="ambient-glow glow-3"></div>
-
-  <!-- Navbar -->
-  <nav>
-    <a href="/" class="brand-logo">
-      <img src="rakna_applogo.png" alt="Rakna ركنة" />
-      <div class="brand-text">
-        <div class="brand-name">ركنة <span>Rakna</span></div>
-        <div class="brand-tagline">المنظومة الذكية الأولى للركنات</div>
+  <!-- Floating Pill Navbar (No Admin Dashboard link) -->
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <a href="#" class="brand">
+        <img src="/rakna_applogo.png" alt="شعار ركنة" />
+        <span>ركنة <small style="color:var(--ink-soft);font-weight:700;">Rakna</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#how-it-works">كيف يعمل</a>
+        <a href="#order-tag">اطلب التاج</a>
+        <a href="#download">حمل التطبيق</a>
       </div>
-    </a>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#how-it-works">كيف يعمل؟</a></li>
-      <li><a href="#features">المميزات</a></li>
-      <li><a href="#faq">الأسئلة الشائعة</a></li>
-      <li><a href="https://admin.rakna.tech" target="_blank">لوحة الإدارة</a></li>
-      <li class="mobile-menu-cta">
-        <button onclick="openComingSoonModal('nav'); toggleMobileMenu();" class="nav-cta"
-          style="width: 100%; justify-content: center; padding: 12px;">
-          <span>احصل على ملصقك الذكي</span> 🏷️
-        </button>
-      </li>
-    </ul>
-
-    <div class="nav-actions">
-      <button onclick="openComingSoonModal('nav')" class="nav-cta">
-        <span>احصل على ملصقك</span> 🏷️
-      </button>
-      <button class="menu-toggle" id="menuToggle" aria-label="قائمة التصفح" onclick="toggleMobileMenu()">
-        ☰
-      </button>
-    </div>
-  </nav>
+      <div class="nav-cta">
+        <a href="#order-tag" class="btn-pill btn-gold">اطلب التاج الآن</a>
+      </div>
+    </nav>
+  </div>
 
   <!-- Hero Section -->
-  <section class="hero container">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span>✨</span> أول منظومة ذكية لحل أزمة الركنات في مصر والشرق الأوسط
+  <header class="hero" id="download">
+    <div class="container">
+      <div class="eyebrow-pill">
+        <span class="eyebrow-dot"></span>
+        تواصل فوري لحماية سيارتك • خصوصية 100%
       </div>
-      <h1 class="hero-title">
-        ركنتك بأمان كامل..<br>
-        وتواصلك في ثوانٍ <span class="gold-gradient-text">دون كشف رقمك</span>
-      </h1>
-      <p class="hero-desc">
-        ملصق ذكي بتقنية QR Code و NFC تضعه على سيارتك. إذا اضطررت للركن في مكان مزدحم أو طارئ، يستطيع أي شخص التواصل معك
-        فوراً عبر التطبيق والواتساب لحل الركنة بدون أي إزعاج وبخصوصية 100%.
+      <h1>اركن سيارتك بأمان، وتواصل معك في ثوانٍ <span>دون كشف رقمك</span></h1>
+      <p class="hero-sub">
+        ملصقات <strong>ركنة الذكية (QR و NFC)</strong> تتيح لأي شخص تنبيهك فوراً عند وجود مشكلة في الركنة أو الأنوار أو الطوارئ عبر إشعار فوري وصورة تُعرض لمرة واحدة، مع إخفاء هويتك ورقم هاتفك تماماً.
       </p>
 
-      <!-- App Store & Google Play Buttons (Placeholder / Coming Soon) -->
-      <div class="store-buttons-wrap">
-        <div class="store-buttons-title">
-          <span>🚀 متوفر قريباً على المتاجر الرسمية:</span>
-        </div>
-        <div class="store-buttons" id="download">
-          <!-- Google Play Button -->
-          <div class="btn-store" onclick="openComingSoonModal('Google Play')">
-            <span class="coming-soon-badge">قريباً</span>
-            <svg viewBox="0 0 512 512" fill="currentColor">
-              <path
-                d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"
-                fill="#00D2FF" />
-              <path d="M385.4 174.2L104.6 13C88.6 3.8 69.5 0 52.3 0L303.6 251.3l81.8-77.1z" fill="#00F076" />
-              <path d="M104.6 499l280.8-161.2-81.8-77.1L52.3 512c17.2 0 36.3-3.8 52.3-13z" fill="#FF3A44" />
-              <path
-                d="M470.9 225.6l-85.5-49.4-81.8 75.1 81.8 75.1 85.5-49.4c17.2-9.9 27.1-26.6 27.1-45.7s-9.9-35.8-27.1-45.7z"
-                fill="#FFB800" />
+      <div class="hero-actions">
+        <div class="store-badges">
+          <!-- Official Apple App Store Link -->
+          <a class="store-btn" href="https://apps.apple.com/app/id6849314316" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.53 2.83-1.34Z"/>
             </svg>
-            <div class="btn-text">
-              <span class="btn-subtitle">احصل عليه قريباً من</span>
-              <span class="btn-title">Google Play</span>
+            <div class="store-btn-text">
+              <span class="store-btn-sub">حمّل التطبيق الآن على</span>
+              <span class="store-btn-title">App Store</span>
             </div>
-          </div>
+          </a>
 
-          <!-- Apple App Store Button -->
-          <div class="btn-store" onclick="openComingSoonModal('App Store')">
-            <span class="coming-soon-badge">قريباً</span>
-            <svg viewBox="0 0 170 170" fill="currentColor">
-              <path
-                d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-7.51-11.33-13.43-23.77-17.76-37.33-4.33-13.56-6.5-26.25-6.5-38.08 0-14.62 3.69-26.79 11.07-36.5 7.38-9.71 16.74-14.72 28.08-15.02 5.03 0 10.45 1.34 16.27 4.02 5.82 2.68 9.68 4.09 11.58 4.23 2.34-.35 6.47-1.87 12.39-4.56 5.92-2.69 11.09-3.96 15.52-3.81 12.16.63 21.98 5.17 29.46 13.62-10.43 6.3-15.54 15.11-15.34 26.43.2 9.07 3.69 16.63 10.46 22.68 6.77 6.05 14.88 9.53 24.33 10.43-2.12 6.53-4.73 13.1-7.83 19.72zM119.22 31.84c0-7.39 2.66-14.28 7.97-20.67 5.31-6.39 12-10.45 20.08-12.17.65 2.5 1 4.9 1.04 7.21 0 7.39-2.73 14.32-8.2 20.78-5.47 6.46-12.38 10.41-20.73 11.85-.26-2.39-.16-4.72-.16-7z" />
+          <!-- Google Play Coming Soon -->
+          <button type="button" class="store-btn coming-soon" onclick="alert('تطبيق ركنة قيد المراجعة على Google Play وسيتوفر قريباً جداً! يمكنك طلب التاج الآن أو التحميل على iPhone.')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#00D2FF" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/>
+              <path fill="#00E676" d="M16.1 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
+              <path fill="#FF3D00" d="M16.2 15.5L13 12.3 3.6 21.7c.4.4 1 .4 1.7 0l10.9-6.2z"/>
+              <path fill="#FFC400" d="M16.2 8.5L5.3 2.3C4.6 1.9 4 2 3.6 2.4L13 11.7l3.2-3.2z"/>
             </svg>
-            <div class="btn-text">
-              <span class="btn-subtitle">حمله قريباً من</span>
-              <span class="btn-title">App Store</span>
+            <div class="store-btn-text">
+              <span class="store-btn-sub">قريباً على</span>
+              <span class="store-btn-title">Google Play</span>
             </div>
-          </div>
+          </button>
         </div>
       </div>
 
-      <div class="trust-badges">
-        <div class="trust-item"><span class="icon">✓</span> خصوصية مشفرة 100%</div>
-        <div class="trust-item"><span class="icon">✓</span> تنبيهات فورية عبر واتساب</div>
-        <div class="trust-item"><span class="icon">✓</span> بدون إظهار رقم الهاتف</div>
-      </div>
-    </div>
+      <!-- Video-Style Centered Phone + Floating Feature Cards -->
+      <div class="hero-stage">
+        <div class="float-card f1">
+          <div class="float-icon">🔒</div>
+          <div>
+            <div class="float-title">خصوصية Zero-Knowledge</div>
+            <div class="float-desc">رقمك واسمك مخفيان تماماً عن أي مُبلّغ</div>
+          </div>
+        </div>
 
-    <!-- Phone Visual Display (Identical to Rakna App) -->
-    <div class="mockup-wrapper">
-      <div class="phone-card">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
+        <div class="float-card f2">
+          <div class="float-icon">⚡</div>
+          <div>
+            <div class="float-title">تنبيه فوري خلال ثوانٍ</div>
+            <div class="float-desc">إشعار مباشر مع صورة تُعرض لمرة واحدة</div>
+          </div>
+        </div>
 
-          <!-- Mockup App Header -->
-          <div class="mock-app-header">
-            <div class="mock-user-info">
-              <div class="mock-avatar">L</div>
-              <div>
-                <div style="font-size: 10px; color: var(--text-muted);">أهلاً بك</div>
-                <div class="mock-user-name">Dr. Lux</div>
+        <div class="float-card f3">
+          <div class="float-icon">📡</div>
+          <div>
+            <div class="float-title">مسح QR و NFC سريع</div>
+            <div class="float-desc">يعمل بكاميرا الهاتف أو بتقنية NFC</div>
+          </div>
+        </div>
+
+        <div class="float-card f4">
+          <div class="float-icon">🚘</div>
+          <div>
+            <div class="float-title">تحكم كامل في التاج</div>
+            <div class="float-desc">فعّل أو أوقف التاج مؤقتاً من التطبيق</div>
+          </div>
+        </div>
+
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-header">
+              <span>مرحباً بك في ركنة</span>
+              <span style="color:var(--gold);">● متصل</span>
+            </div>
+            <div class="phone-car-card">
+              <div class="phone-car-top">
+                <strong>سيارتي المفضلة</strong>
+                <span class="status-pill">Tag نشط</span>
+              </div>
+              <img class="phone-car-img" src="/car_red.png" alt="سيارة ركنة" />
+              <div class="phone-tag-bar">
+                <span>TAG-RK842</span>
+                <span style="color:var(--gold);font-weight:800;">QR + NFC</span>
               </div>
             </div>
-            <div class="mock-status-pill">
-              <span>●</span> نشط ومتصل
+            <div class="phone-alert-mini">
+              <div class="phone-alert-dot">!</div>
+              <div>
+                <div style="font-weight:800;color:#fff;">تنبيه جديد على سيارتك</div>
+                <div style="font-size:0.72rem;color:#9CA3AF;">الأنوار مضاءة • تم إرسال صورة لمرة واحدة</div>
+              </div>
             </div>
           </div>
-
-          <!-- Car Card -->
-          <div class="mock-car-card">
-            <div class="mock-car-title">
-              <span>BMW M8</span>
-              <span class="mock-tag-connected">متصل 🟢</span>
-            </div>
-
-            <div class="mock-car-img-wrap">
-              <img src="car_red.png" alt="BMW M8" />
-            </div>
-
-            <div class="mock-car-tag-badge">
-              <span>ملصق Tag:</span>
-              <span style="font-family: monospace; font-weight: 800; color: var(--primary-gold);">TAG-#5WBC</span>
-            </div>
-
-            <div class="mock-btn-action">
-              <span>🔧 تفاصيل السيارة وتذكيرات الصيانة</span>
-            </div>
-          </div>
-
-          <!-- Live Alert Alert -->
-          <div class="mock-alert-card">
-            <div style="font-size: 24px;">🔔</div>
-            <div>
-              <div class="mock-alert-title">تنبيه تحريك سيارة</div>
-              <div class="mock-alert-sub">من فضلك حرك السيارة لو سمحت قافل عليا</div>
-            </div>
-          </div>
-
-          <!-- Mockup Bottom Bar -->
-          <div class="mock-bottom-nav">
-            <div class="mock-nav-item">🏠</div>
-            <div class="mock-nav-item">💬</div>
-            <div class="mock-nav-center">■</div>
-            <div class="mock-nav-item">🛍️</div>
-            <div class="mock-nav-item">👤</div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Floating Pills -->
-      <div class="floating-pill pill-1">
-        <div class="pill-icon">💬</div>
-        <div>
-          <div class="pill-title">شات فوري ومباشر</div>
-          <div class="pill-sub">بدون الحاجة لتحميل تطبيق للطرف الآخر</div>
-        </div>
-      </div>
-
-      <div class="floating-pill pill-2">
-        <div class="pill-icon">📱</div>
-        <div>
-          <div class="pill-title">تنبيه فوري على واتساب</div>
-          <div class="pill-sub">يصلك الإشعار أينما كنت دون كشف رقمك</div>
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- How It Works -->
-  <section id="how-it-works" class="container">
-    <div class="section-header">
-      <div class="section-badge">بكل سهولة وبساطة</div>
-      <h2 class="section-title">كيف تعمل منظومة ركنة؟</h2>
-      <p class="section-desc">3 خطوات ذكية فقط تبعدك عن حل أزمة الركنات في أي مكان تذهب إليه.</p>
-    </div>
-
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-number">1</div>
-        <h3 class="step-title">احصل على استيكر ركنة الذكي</h3>
-        <p class="step-desc">
-          اطلب ملصق ركنة الذكي عالي الجودة والمصنوع من مواد مقاومة لحرارة الشمس، والصقه بسهولة على الزجاج الأمامي
-          لسيارتك. الملصق مزود برمز QR وشريحة NFC فائقة الحساسية.
-        </p>
-      </div>
-
-      <div class="step-card">
-        <div class="step-number">2</div>
-        <h3 class="step-title">مسح فوري بدون تحميل تطبيقات</h3>
-        <p class="step-desc">
-          إذا اضطررت للركن وقفل الطريق على سيارة أخرى، يمسح الطرف الآخر الكود بكاميرا الهاتف أو يقرب هاتفه لملامسة الـ
-          NFC، فتفتح له فوراً صفحة محادثة سريعة بدون تحميل أي تطبيق!
-        </p>
-      </div>
-
-      <div class="step-card">
-        <div class="step-number">3</div>
-        <h3 class="step-title">تنبيه مباشر وخصوصية 100%</h3>
-        <p class="step-desc">
-          يصلك تنبيه فوري عبر تطبيق ركنة وإشعار رسمي على الواتساب، وتتواصلان لحل الموقف في ثوانٍ معدودة وبخصوصية تامة
-          دون أن يرى أي منكما رقم هاتف الآخر.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section id="features" style="background: rgba(18, 20, 28, 0.45);">
+  <!-- How It Works & Features -->
+  <section class="block" id="how-it-works">
     <div class="container">
-      <div class="section-header">
-        <div class="section-badge">مميزات لا غنى عنها</div>
-        <h2 class="section-title">لماذا يختار الجميع ركنة؟</h2>
-        <p class="section-desc">صممنا ركنة لنمنحك راحة البال وحماية كاملة لخصوصيتك وسيارتك في أي وقت.</p>
+      <div class="section-head" id="features">
+        <div class="eyebrow-pill"><span class="eyebrow-dot"></span> نظام ذكي وسهل</div>
+        <h2>كيف تحمي سيارتك مع ركنة؟</h2>
+        <p>ثلاث خطوات بسيطة تفصلك عن راحة البال في كل مشوار، سواء اخترت ملصق QR أو ملصق QR + NFC.</p>
       </div>
 
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon-box">🛡️</div>
-          <h3 class="feature-title">خصوصية كاملة ورقمك محمي</h3>
-          <p class="feature-desc">تخلص تماماً من كتابة رقم هاتفك على ورقة وتركها على التابلوه لحماية بياناتك من
-            المعاكسات أو الاستغلال.</p>
+      <div class="split-grid">
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="step-num">1</div>
+            <div>
+              <h3>اختر التاج المناسب واطلبه</h3>
+              <p>اطلب ملصق QR الاقتصادي أو ملصق QR + NFC المزدوج ليصلك حتى باب المنزل والدفع عند الاستلام.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="step-num">2</div>
+            <div>
+              <h3>اربط التاج بسيارتك في التطبيق</h3>
+              <p>امسح كود التفعيل داخل تطبيق ركنة واربطه بسيارتك خلال 10 ثوانٍ مع إمكانية إيقافه وتشغيله في أي وقت.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="step-num">3</div>
+            <div>
+              <h3>استقبل التنبيهات بخصوصية كاملة</h3>
+              <p>عند مسح أي شخص للملصق، يصلك تنبيه فوري ومحاثة مجهولة الهوية بدون كشف رقمك أو بياناتك.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="feature-card">
-          <div class="feature-icon-box">⚡</div>
-          <h3 class="feature-title">تكامل فوري مع واتساب</h3>
-          <p class="feature-desc">حتى لو لم يكن التطبيق مفتوحاً، يصلك التنبيه فوراً عبر رسالة واتساب رسمية تحتوي على زر
-            الرد السريع.</p>
+        <div class="showcase-card">
+          <img src="/rakna_applogo.png" alt="تطبيق ركنة" style="width:84px;height:84px;border-radius:22px;margin-bottom:16px;box-shadow:var(--shadow-sm);" />
+          <h3 style="font-size:1.35rem;font-weight:900;margin-bottom:8px;">متابعة لحظية وحماية كاملة</h3>
+          <p style="color:var(--ink-muted);font-size:0.95rem;margin-bottom:20px;">
+            إشعارات فورية، صور توثيق تُعرض لمرة واحدة فقط، وتذكيرات صيانة السيارة في مكان واحد.
+          </p>
+          <a href="#order-tag" class="btn-pill btn-dark">اختر شكل التاج واطلب الآن</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tag Store & Order Section (Connected Live to Admin Dashboard) -->
+  <section class="block store-section" id="order-tag">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow-pill"><span class="eyebrow-dot"></span> متجر ركنة الرسمي</div>
+        <h2>اختر إصدار التاج المناسب لسيارتك</h2>
+        <p>قارن بين الشكلين (QR فقط أو QR + NFC) واختر الأنسب لك — يصلك الطلب مباشرة عبر لوحة التحكم والدفع عند الاستلام.</p>
+      </div>
+
+      <!-- Two Tag Options: QR Only vs QR + NFC -->
+      <div class="tag-compare-grid" id="tagOptionsGrid">
+        <!-- Option 1: QR Only -->
+        <div class="tag-option-card" id="card-qr" onclick="selectTagOption('qr')">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <span class="tag-badge-top">إصدار QR فقط</span>
+              <span style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);" id="qr-badge-sub">عملي واقتصادي</span>
+            </div>
+            <div class="tag-visual-stage" id="qr-visual-box">
+              <div class="sticker-mockup">
+                <div class="sticker-info">
+                  <div class="sticker-brand">RAKNA SMART TAG</div>
+                  <div class="sticker-title">امسح الكود للتواصل معي</div>
+                  <span class="sticker-tech-pill">QR Code فقط</span>
+                </div>
+                <div class="sticker-qr-box">
+                  <svg viewBox="0 0 36 36" width="54" height="54" fill="#111115" aria-hidden="true">
+                    <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm10-11h4v4h-4v-4zm6 0h4v2h-4v-2zm-6 6h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v6h-4v-6zm0 8h6v4h-6v-4zm-8 4h6v2h-6v-2z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size:1.25rem;font-weight:900;margin-bottom:4px;" id="qr-title">ملصق ركنة QR فقط</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:12px;" id="qr-subtitle">
+              ملصق زجاج أمامي مقاوم للشمس والمياه يعمل بمسح كاميرا الهاتف مباشرة.
+            </p>
+            <div class="tag-price-row" style="margin-bottom:14px;">
+              <div>
+                <span class="tag-price" id="qr-price">100 ج.م</span>
+                <span class="tag-old-price" id="qr-old-price"></span>
+              </div>
+              <span class="btn-pill btn-outline" id="qr-select-btn" style="padding:8px 16px;font-size:0.84rem;">اختر هذا التاج</span>
+            </div>
+            <ul class="tag-features" id="qr-features">
+              <li>رمز QR عالي الوضوح سريع القراءة بأي كاميرا</li>
+              <li>لاصق 3M قوي مقاوم لحرارة الشمس والمياه</li>
+              <li>خصوصية 100% وإيقاف/تشغيل فوري من التطبيق</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="feature-card">
-          <div class="feature-icon-box">🏷️</div>
-          <h3 class="feature-title">تقنية مزدوجة QR & NFC</h3>
-          <p class="feature-desc">يدعم القراءة البصرية السريعة بالـ QR، واللمس المباشر بتقنية NFC بمجرد تقريب الهاتف من
-            زجاج السيارة.</p>
-        </div>
+        <!-- Option 2: QR + NFC -->
+        <div class="tag-option-card active" id="card-nfc" onclick="selectTagOption('nfc')">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <span class="tag-badge-top">الأكثر طلباً • QR + NFC</span>
+              <span style="font-size:0.8rem;font-weight:800;color:var(--gold-dark);" id="nfc-badge-sub">تقنية مزدوجة</span>
+            </div>
+            <div class="tag-visual-stage" id="nfc-visual-box">
+              <div class="sticker-mockup nfc-edition">
+                <div class="sticker-info">
+                  <div class="sticker-brand" style="color:var(--gold);">RAKNA PRO • NFC + QR</div>
+                  <div class="sticker-title">امسح الكود أو قرّب الهاتف</div>
+                  <span class="sticker-tech-pill">QR + NFC مدمج</span>
+                </div>
+                <div class="sticker-qr-box">
+                  <svg viewBox="0 0 36 36" width="54" height="54" fill="#111115" aria-hidden="true">
+                    <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm10-11h4v4h-4v-4zm6 0h4v2h-4v-2zm-6 6h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v6h-4v-6zm0 8h6v4h-6v-4zm-8 4h6v2h-6v-2z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        <div class="feature-card">
-          <div class="feature-icon-box">🚨</div>
-          <h3 class="feature-title">تنبيهات الطوارئ والحوادث</h3>
-          <p class="feature-desc">يتيح للآخرين تنبيهك في حالة وجود مشكلة طارئة بسيارتك (مثل شباك مفتوح، إنذار يعمل، أو
-            خدش).</p>
+          <div>
+            <h3 style="font-size:1.25rem;font-weight:900;margin-bottom:4px;" id="nfc-title">ملصق ركنة الأصلي (QR + NFC)</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:12px;" id="nfc-subtitle">
+              شريحة NFC فائقة السرعة + رمز QR محمي بطبقة مقاومة للخدش والشمس.
+            </p>
+            <div class="tag-price-row" style="margin-bottom:14px;">
+              <div>
+                <span class="tag-price" id="nfc-price">150 ج.م</span>
+                <span class="tag-old-price" id="nfc-old-price">200 ج.م</span>
+              </div>
+              <span class="btn-pill btn-gold" id="nfc-select-btn" style="padding:8px 16px;font-size:0.84rem;">مختار حالياً ✓</span>
+            </div>
+            <ul class="tag-features" id="nfc-features">
+              <li>شريحة NFC مدمجة لقراءة فورية بمجرد لمس الهاتف</li>
+              <li>رمز QR احتياطي محمي بطبقة مضادة للخدش</li>
+              <li>مقاوم للماء وحرارة الشمس ولاصق 3M قوي</li>
+            </ul>
+          </div>
         </div>
+      </div>
 
-        <div class="feature-card">
-          <div class="feature-icon-box">🚘</div>
-          <h3 class="feature-title">إدارة أكثر من سيارة</h3>
-          <p class="feature-desc">أضف جميع سيارات أسرتك في حساب واحد وتحكم في تفعيل أو إيقاف الـ Tag الخاص بكل سيارة
-            بضغطة واحدة.</p>
+      <!-- Direct Order Form (Linked to Dashboard COD Orders) -->
+      <div class="order-box">
+        <div class="order-grid">
+          <form id="orderForm" onsubmit="submitTagOrder(event)">
+            <h3 style="font-size:1.3rem;font-weight:900;margin-bottom:6px;">بيانات التوصيل (الدفع عند الاستلام)</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:18px;">
+              يسجل طلبك مباشرة في نظام ركنة وسيتواصل معك فريق التوصيل لتأكيد الموعد.
+            </p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="recipientName">الاسم بالكامل</label>
+                <input id="recipientName" type="text" required placeholder="مثال: أحمد محمد" />
+              </div>
+              <div class="field">
+                <label for="phone">رقم الهاتف (واتساب)</label>
+                <input id="phone" type="tel" required placeholder="010xxxxxxxx" />
+              </div>
+              <div class="field">
+                <label for="governorate">المحافظة</label>
+                <select id="governorate" required onchange="updateSummary()">
+                  <option value="">جاري تحميل المحافظات...</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tagChoiceSelect">نوع التاج المختار</label>
+                <select id="tagChoiceSelect" onchange="selectTagOption(this.value)">
+                  <option value="nfc">ملصق ركنة الأصلي (QR + NFC)</option>
+                  <option value="qr">ملصق ركنة QR فقط</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="addressDetails">العنوان بالتفصيل</label>
+                <textarea id="addressDetails" rows="2" required placeholder="المدينة، الشارع، رقم العمارة، علامة مميزة..."></textarea>
+              </div>
+            </div>
+
+            <div id="orderFeedback" class="order-feedback"></div>
+          </form>
+
+          <div class="summary-card">
+            <h4 style="font-size:1.05rem;font-weight:900;margin-bottom:4px;">ملخص الطلب</h4>
+            <p id="summaryProductName" style="font-size:0.84rem;color:#CBD5E1;">ملصق ركنة الأصلي (QR + NFC)</p>
+
+            <div class="qty-row">
+              <span style="font-weight:700;font-size:0.9rem;">الكمية</span>
+              <div class="qty-ctrl">
+                <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+                <strong id="qtyVal">1</strong>
+                <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+              </div>
+            </div>
+
+            <div class="summary-line">
+              <span>سعر التاج</span>
+              <strong id="summarySubtotal">150 ج.م</strong>
+            </div>
+            <div class="summary-line">
+              <span>مصاريف الشحن</span>
+              <strong id="summaryShipping">50 ج.م</strong>
+            </div>
+            <div class="summary-line" id="summaryDeliveryRow" style="display:none;">
+              <span>مدة التوصيل</span>
+              <strong id="summaryDelivery">2-3 أيام</strong>
+            </div>
+            <div class="summary-total">
+              <span>الإجمالي</span>
+              <span id="summaryTotal">200 ج.م</span>
+            </div>
+
+            <button type="submit" form="orderForm" id="submitOrderBtn" class="btn-pill btn-gold" style="width:100%;margin-top:18px;padding:13px;">
+              تأكيد الطلب الآن (دفع عند الاستلام)
+            </button>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="feature-card">
-          <div class="feature-icon-box">🚫</div>
-          <h3 class="feature-title">حظر المتطفلين ومنع الإزعاج</h3>
-          <p class="feature-desc">نظام أمني ذكي يمنع الرسائل العشوائية ويتيح لك حظر أي متطفل فوراً لحماية وقتك وراحتك.
+  <!-- Modern Dark Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-marquee">
+        <div>اركن بأمان. <span>تواصل بذكاء.</span></div>
+        <div class="store-badges">
+          <a class="store-btn" href="https://apps.apple.com/app/id6849314316" target="_blank" rel="noopener noreferrer" style="background:#1F212B;">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.53 2.83-1.34Z"/>
+            </svg>
+            <div class="store-btn-text">
+              <span class="store-btn-sub">App Store</span>
+              <span class="store-btn-title">حمّل على iPhone</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:10px;">
+            <img src="/rakna_applogo.png" alt="ركنة" />
+            <span>ركنة | Rakna</span>
+          </div>
+          <p style="color:#9CA3AF;font-size:0.9rem;max-width:340px;">
+            المنظومة الذكية الأولى في مصر والوطن العربي للتواصل الآمن مع ملاك المركبات عبر ملصقات QR وNFC.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Banner -->
-  <section class="container">
-    <div class="cta-banner">
-      <h2 class="cta-title">احصل على راحة بالك مع ركنة الآن</h2>
-      <p class="cta-desc">
-        احجز ملصق سيارتك الذكي بتقنية QR & NFC ليصلك خلال 24 إلى 48 ساعة إلى باب منزلك في أي محافظة داخل مصر.
-      </p>
-      <div class="cta-buttons">
-        <button onclick="openComingSoonModal('cta')" class="nav-cta" style="padding: 14px 38px; font-size: 16px;">
-          <span>احصل على ملصقك الآن 🚀</span>
-        </button>
-        <a href="" target="_blank" class="btn-store"
-          style="justify-content: center; min-width: auto; padding: 14px 28px;">
-          <span style="font-size: 20px;">💬</span>
-          <span style="font-weight: 800; font-size: 15px;">تواصل عبر واتساب</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="container">
-    <div class="section-header">
-      <div class="section-badge">إجابات استفساراتك</div>
-      <h2 class="section-title">الأسئلة الشائعة</h2>
-      <p class="section-desc">كل ما تحتاج معرفته عن منظومة ركنة الذكية</p>
-    </div>
-
-    <div class="faq-grid">
-      <div class="faq-card">
-        <h4 class="faq-q"><span>؟</span> هل الشخص الذي يمسح الكود يحتاج لتحميل تطبيق ركنة؟</h4>
-        <p class="faq-a">إطلاقاً! أي شخص يمسح الكود أو يلمس الـ NFC تفتح له صفحة شات ويب خفيفة وسريعة مباشرة على متصفح
-          هاتفه للتواصل معك فوراً وبدون الحاجة لتثبيت أي برامج.</p>
-      </div>
-
-      <div class="faq-card">
-        <h4 class="faq-q"><span>؟</span> هل يظهر رقم هاتفي الشخصي لمن يمسح الملصق؟</h4>
-        <p class="faq-a">لا على الإطلاق! رقم هاتفك يظل مشفراً ومحمياً بالكامل ولا يظهر لأي طرف غريب، والمحادثة تتم بهوية
-          مجهولة من الطرفين لحماية الخصوصية 100%.</p>
-      </div>
-
-      <div class="faq-card">
-        <h4 class="faq-q"><span>؟</span> كيف أحصل على ملصق ركنة لسيارتي؟</h4>
-        <p class="faq-a">يمكنك طلب الاستيكر بالتواصل معنا وسيتم توصيله إليك مع الدفع عند الاستلام نقداً في جميع محافظات
-          مصر، كما سيتوفر في نقاط التوزيع ومحطات الخدمة قريباً.</p>
-      </div>
-
-      <div class="faq-card">
-        <h4 class="faq-q"><span>؟</span> هل الملصق مقاوم للغسيل وحرارة الشمس؟</h4>
-        <p class="faq-a">نعم، ملصق ركنة مصمم من مواد كربونية ومحمية بطبقة UV عازلة مخصصة لتحمل حرارة الصيف الشديدة وغسيل
-          السيارات ومقاومة التلف لسنوات.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-content">
-      <div class="brand-logo">
-        <img src="rakna_applogo.png" alt="Rakna ركنة" />
-        <div class="brand-text">
-          <div class="brand-name">ركنة <span>Rakna</span></div>
-          <div class="brand-tagline">المنظومة الذكية الأولى للركنات</div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#how-it-works">كيف يعمل النظام</a></li>
+            <li><a href="#order-tag">شراء التاج</a></li>
+            <li><a href="/privacy">سياسة الخصوصية</a></li>
+            <li><a href="/terms">شروط الاستخدام</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>التواصل والدعم</h4>
+          <ul>
+            <li><a href="mailto:raknaofficial@gmail.com">raknaofficial@gmail.com</a></li>
+            <li><a href="https://apps.apple.com/app/id6849314316" target="_blank" rel="noopener noreferrer">تطبيق iOS على App Store</a></li>
+            <li>تطبيق Android قريباً على Google Play</li>
+          </ul>
         </div>
       </div>
-      <ul class="footer-links">
-        <li><a href="#how-it-works">كيف يعمل؟</a></li>
-        <li><a href="#features">المميزات</a></li>
-        <li><a href="#download">التحميل والمتاجر</a></li>
-        <li><a href="https://admin.rakna.tech" target="_blank">لوحة التحكم الإدارية</a></li>
-        <li><a href="" target="_blank">خدمة العملاء</a></li>
-      </ul>
-    </div>
-    <div class="footer-copy">
-      جميع الحقوق محفوظة © 2026 ركنة (Rakna.tech) • الحل الذكي لمواقف السيارات في مصر والشرق الأوسط
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow"></span> ركنة (Rakna). جميع الحقوق محفوظة.</span>
+        <span>خصوصية 100% • صُنع لحماية سيارتك</span>
+      </div>
     </div>
   </footer>
 
-  <!-- Coming Soon Modal -->
-  <div class="toast-overlay" id="comingSoonModal" onclick="closeComingSoonModal(event)">
-    <div class="toast-modal" onclick="event.stopPropagation()">
-      <div class="toast-icon">🚀</div>
-      <h3 class="toast-title" id="modalTitle">متوفر قريباً على المتاجر!</h3>
-      <p class="toast-desc">
-        تطبيق <strong>ركنة (Rakna)</strong> قيد الإطلاق الرسمي حالياً وسيتوفر للتحميل المباشر على Google Play و App
-        Store في غضون أيام قليلة.
-        <br><br>
-        يمكنك الآن حجز ملصقك الذكي والتواصل معنا مباشرة عبر واتساب لتسجيل بياناتك وطلب استيكر سيارتك مسبقاً.
-      </p>
-      <a href="" target="_blank" class="toast-btn" style="text-decoration: none; display: block;">
-        💬 تواصل معنا واطلب الملصق عبر واتساب
-      </a>
-      <button class="toast-btn-secondary" onclick="closeComingSoonModal()">
-        إغلاق النافذة
-      </button>
-    </div>
-  </div>
-
   <script>
-    function toggleMobileMenu() {
-      const menu = document.getElementById('navLinks');
-      menu.classList.toggle('mobile-active');
-    }
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-    function openComingSoonModal(storeName) {
-      const modal = document.getElementById('comingSoonModal');
-      const title = document.getElementById('modalTitle');
-      if (storeName === 'Google Play') {
-        title.innerHTML = 'قريباً على Google Play! 📱';
-      } else if (storeName === 'App Store') {
-        title.innerHTML = 'قريباً على App Store! 🍏';
-      } else {
-        title.innerHTML = 'احصل على ملصقك الذكي 🏷️';
+    const API_BASE = '/api/v1';
+    let selectedKey = 'nfc';
+    let quantity = 1;
+    let governoratesList = [];
+
+    // Default product models (updated automatically from Dashboard /api/v1/store/products)
+    const tagCatalog = {
+      qr: {
+        id: null,
+        name: 'ملصق ركنة QR فقط',
+        subtitle: 'ملصق زجاج أمامي مقاوم للشمس والمياه يعمل بمسح كاميرا الهاتف مباشرة.',
+        price: 100,
+        oldPrice: null,
+        imageUrl: null,
+        features: [
+          'رمز QR عالي الوضوح سريع القراءة بأي كاميرا',
+          'لاصق 3M قوي مقاوم لحرارة الشمس والمياه',
+          'خصوصية 100% وإيقاف/تشغيل فوري من التطبيق'
+        ]
+      },
+      nfc: {
+        id: null,
+        name: 'ملصق ركنة الأصلي (QR + NFC)',
+        subtitle: 'شريحة NFC فائقة السرعة + رمز QR محمي بطبقة مقاومة للخدش والشمس.',
+        price: 150,
+        oldPrice: 200,
+        imageUrl: null,
+        features: [
+          'شريحة NFC مدمجة لقراءة فورية بمجرد لمس الهاتف',
+          'رمز QR احتياطي محمي بطبقة مضادة للخدش',
+          'مقاوم للماء وحرارة الشمس ولاصق 3M قوي'
+        ]
       }
-      modal.classList.add('active');
-    }
+    };
 
-    function closeComingSoonModal(event) {
-      const modal = document.getElementById('comingSoonModal');
-      modal.classList.remove('active');
-    }
+    function renderProductCards() {
+      ['qr', 'nfc'].forEach((key) => {
+        const item = tagCatalog[key];
+        document.getElementById(`${key}-title`).textContent = item.name;
+        document.getElementById(`${key}-subtitle`).textContent = item.subtitle;
+        document.getElementById(`${key}-price`).textContent = `${item.price} ج.م`;
+        const oldEl = document.getElementById(`${key}-old-price`);
+        oldEl.textContent = (item.oldPrice && item.oldPrice > item.price) ? `${item.oldPrice} ج.م` : '';
 
-    // Auto close mobile menu on nav link click
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('navLinks').classList.remove('mobile-active');
+        if (item.imageUrl) {
+          const box = document.getElementById(`${key}-visual-box`);
+          box.innerHTML = `<img class="db-prod-img" src="${item.imageUrl}" alt="${item.name}" />`;
+        }
+
+        if (Array.isArray(item.features) && item.features.length > 0) {
+          document.getElementById(`${key}-features`).innerHTML = item.features
+            .slice(0, 4)
+            .map((f) => `<li>${f}</li>`)
+            .join('');
+        }
       });
-    });
+
+      const selectEl = document.getElementById('tagChoiceSelect');
+      selectEl.options[0].text = `${tagCatalog.nfc.name} (${tagCatalog.nfc.price} ج.م)`;
+      selectEl.options[1].text = `${tagCatalog.qr.name} (${tagCatalog.qr.price} ج.م)`;
+      updateSummary();
+    }
+
+    function selectTagOption(key) {
+      selectedKey = key === 'qr' ? 'qr' : 'nfc';
+      document.getElementById('tagChoiceSelect').value = selectedKey;
+
+      const cardQr = document.getElementById('card-qr');
+      const cardNfc = document.getElementById('card-nfc');
+      const btnQr = document.getElementById('qr-select-btn');
+      const btnNfc = document.getElementById('nfc-select-btn');
+
+      if (selectedKey === 'qr') {
+        cardQr.classList.add('active');
+        cardNfc.classList.remove('active');
+        btnQr.className = 'btn-pill btn-gold';
+        btnQr.textContent = 'مختار حالياً ✓';
+        btnNfc.className = 'btn-pill btn-outline';
+        btnNfc.textContent = 'اختر هذا التاج';
+      } else {
+        cardNfc.classList.add('active');
+        cardQr.classList.remove('active');
+        btnNfc.className = 'btn-pill btn-gold';
+        btnNfc.textContent = 'مختار حالياً ✓';
+        btnQr.className = 'btn-pill btn-outline';
+        btnQr.textContent = 'اختر هذا التاج';
+      }
+      updateSummary();
+    }
+
+    function changeQty(delta) {
+      quantity = Math.max(1, Math.min(20, quantity + delta));
+      document.getElementById('qtyVal').textContent = quantity;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const product = tagCatalog[selectedKey];
+      const govName = document.getElementById('governorate').value;
+      const gov = governoratesList.find((g) => g.nameAr === govName);
+      const shipping = gov ? Number(gov.shippingFee || 0) : 50;
+      const subtotal = Number(product.price) * quantity;
+      const total = subtotal + shipping;
+
+      document.getElementById('summaryProductName').textContent = product.name;
+      document.getElementById('summarySubtotal').textContent = `${subtotal} ج.م`;
+      document.getElementById('summaryShipping').textContent = `${shipping} ج.م`;
+      document.getElementById('summaryTotal').textContent = `${total} ج.م`;
+
+      const deliveryRow = document.getElementById('summaryDeliveryRow');
+      if (gov && gov.deliveryDays) {
+        deliveryRow.style.display = 'flex';
+        document.getElementById('summaryDelivery').textContent = gov.deliveryDays;
+      } else {
+        deliveryRow.style.display = 'none';
+      }
+    }
+
+    async function loadStoreData() {
+      try {
+        const [prodRes, govRes] = await Promise.all([
+          fetch(`${API_BASE}/store/products`),
+          fetch(`${API_BASE}/store/governorates`)
+        ]);
+
+        if (prodRes.ok) {
+          const prodData = await prodRes.json();
+          const products = Array.isArray(prodData.products) ? prodData.products.filter((p) => p.inStock !== false) : [];
+          products.forEach((p) => {
+            const text = `${p.name || ''} ${p.subtitle || ''} ${p.badgeText || ''}`.toLowerCase();
+            let parsedFeatures = [];
+            if (Array.isArray(p.features)) parsedFeatures = p.features;
+            else if (typeof p.features === 'string') {
+              try { parsedFeatures = JSON.parse(p.features); } catch (_) {}
+            }
+
+            const mapped = {
+              id: p.id,
+              name: p.name,
+              subtitle: p.subtitle || '',
+              price: Number(p.price || 150),
+              oldPrice: p.oldPrice ? Number(p.oldPrice) : null,
+              imageUrl: p.imageUrl || null,
+              features: parsedFeatures,
+            };
+
+            if (text.includes('nfc')) {
+              tagCatalog.nfc = { ...tagCatalog.nfc, ...mapped, features: parsedFeatures.length ? parsedFeatures : tagCatalog.nfc.features };
+            } else {
+              tagCatalog.qr = { ...tagCatalog.qr, ...mapped, features: parsedFeatures.length ? parsedFeatures : tagCatalog.qr.features };
+            }
+          });
+          renderProductCards();
+        }
+
+        if (govRes.ok) {
+          const govData = await govRes.json();
+          governoratesList = Array.isArray(govData.governorates) ? govData.governorates : [];
+          const govSelect = document.getElementById('governorate');
+          if (governoratesList.length > 0) {
+            govSelect.innerHTML = governoratesList
+              .map((g) => `<option value="${g.nameAr}">${g.nameAr} (شحن ${g.shippingFee} ج.م)</option>`)
+              .join('');
+          } else {
+            govSelect.innerHTML = '<option value="القاهرة">القاهرة (شحن 50 ج.م)</option><option value="الجيزة">الجيزة (شحن 50 ج.م)</option>';
+          }
+          updateSummary();
+        }
+      } catch (err) {
+        console.warn('Failed to load live store data:', err);
+      }
+    }
+
+    async function submitTagOrder(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitOrderBtn');
+      const feedback = document.getElementById('orderFeedback');
+      feedback.className = 'order-feedback';
+      feedback.textContent = '';
+
+      const product = tagCatalog[selectedKey];
+      const recipientName = document.getElementById('recipientName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const governorate = document.getElementById('governorate').value.trim();
+      const addressDetails = document.getElementById('addressDetails').value.trim();
+
+      const gov = governoratesList.find((g) => g.nameAr === governorate);
+      const shipping = gov ? Number(gov.shippingFee || 0) : 50;
+      const totalPrice = (Number(product.price) * quantity) + shipping;
+
+      btn.disabled = true;
+      btn.textContent = 'جاري تسجيل الطلب...';
+
+      try {
+        const res = await fetch(`${API_BASE}/store/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            recipientName,
+            phone,
+            governorate,
+            addressDetails,
+            totalPrice,
+            items: [
+              {
+                productId: product.id,
+                productName: product.name,
+                unitPrice: product.price,
+                quantity,
+              }
+            ]
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          const orderNum = data.order?.orderNumber || '';
+          feedback.className = 'order-feedback success';
+          feedback.textContent = `تم تسجيل طلبك ${orderNum} بنجاح! سيتواصل معك فريق التوصيل قريباً لتأكيد الشحن.`;
+          document.getElementById('orderForm').reset();
+          quantity = 1;
+          document.getElementById('qtyVal').textContent = '1';
+          updateSummary();
+        } else {
+          feedback.className = 'order-feedback error';
+          feedback.textContent = data.message || 'تعذر إرسال الطلب، تأكد من البيانات وحاول مرة أخرى.';
+        }
+      } catch (err) {
+        feedback.className = 'order-feedback error';
+        feedback.textContent = 'حدث خطأ في الاتصال بالخادم، يرجى المحاولة مرة أخرى.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'تأكيد الطلب الآن (دفع عند الاستلام)';
+      }
+    }
+
+    loadStoreData();
   </script>
-
 </body>
-
 </html>
