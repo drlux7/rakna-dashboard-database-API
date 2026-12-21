@@ -33,6 +33,7 @@
       --radius-md: 20px;
       --shadow-sm: 0 8px 24px rgba(17, 17, 21, 0.05);
       --shadow-lg: 0 24px 60px rgba(17, 17, 21, 0.10);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,6 +44,82 @@
       color: var(--ink);
       line-height: 1.65;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Scroll-Driven Parallax Background ── */
+    .scroll-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .scroll-bg-grid {
+      position: absolute;
+      inset: -20%;
+      background-image: radial-gradient(rgba(17, 17, 21, 0.055) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      will-change: transform;
+    }
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      will-change: transform;
+    }
+    .bg-orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -120px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(245, 190, 24, 0.28), transparent 70%);
+    }
+    .bg-orb-2 {
+      width: 460px;
+      height: 460px;
+      top: 42%;
+      left: -140px;
+      background: radial-gradient(circle, rgba(245, 190, 24, 0.20), transparent 70%);
+    }
+    .bg-orb-3 {
+      width: 540px;
+      height: 540px;
+      bottom: -160px;
+      right: 12%;
+      background: radial-gradient(circle, rgba(17, 17, 21, 0.07), transparent 70%);
+    }
+    .bg-ring {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      top: 18%;
+      right: -240px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(245, 190, 24, 0.26);
+      will-change: transform;
+    }
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #D9A408, #F5BE18);
+      z-index: 250;
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+    header.hero, section.block, footer, .nav-wrap {
+      position: relative;
+      z-index: 1;
+    }
+    .hero {
+      background: transparent !important;
+    }
+    .store-section {
+      background: rgba(246, 247, 250, 0.82) !important;
+      backdrop-filter: blur(8px);
     }
 
     a { color: inherit; text-decoration: none; }
@@ -53,6 +130,22 @@
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
+    }
+
+    /* ── Scroll-Reveal Base Classes ── */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.75s var(--ease-spring), transform 0.75s var(--ease-spring);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.94) translateY(24px);
+      transition: opacity 0.8s var(--ease-spring), transform 0.8s var(--ease-spring);
+    }
+    .is-visible {
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     /* ── Top Floating Pill Navbar ── */
@@ -68,8 +161,8 @@
       max-width: 1140px;
       margin: 0 auto;
       background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 10px 18px;
@@ -78,7 +171,13 @@
       justify-content: space-between;
       gap: 16px;
       box-shadow: 0 10px 30px rgba(17, 17, 21, 0.06);
+      animation: navSlideDown 0.7s var(--ease-spring) both;
     }
+    @keyframes navSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .brand {
       display: flex;
       align-items: center;
@@ -100,12 +199,8 @@
       font-size: 0.94rem;
       color: var(--ink-muted);
     }
+    .nav-links a { transition: color 0.2s; }
     .nav-links a:hover { color: var(--ink); }
-    .nav-cta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
     .btn-pill {
       display: inline-flex;
       align-items: center;
@@ -117,7 +212,7 @@
       font-size: 0.9rem;
       border: none;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background 0.2s ease;
     }
     .btn-pill:hover { transform: translateY(-2px); }
     .btn-dark {
@@ -154,13 +249,13 @@
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 12px 26px rgba(17, 17, 21, 0.15);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
       cursor: pointer;
       text-align: right;
     }
     .store-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(17, 17, 21, 0.22);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 34px rgba(17, 17, 21, 0.22);
     }
     .store-btn.coming-soon {
       background: var(--surface);
@@ -178,23 +273,16 @@
       flex-direction: column;
       line-height: 1.2;
     }
-    .store-btn-sub {
-      font-size: 0.7rem;
-      font-weight: 600;
-      opacity: 0.75;
-    }
-    .store-btn-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-    }
+    .store-btn-sub { font-size: 0.7rem; font-weight: 600; opacity: 0.75; }
+    .store-btn-title { font-size: 0.96rem; font-weight: 800; }
 
-    /* ── Hero Section (Video-Inspired Clean Showcase) ── */
+    /* ── Hero Section (Video-Inspired Entrance + Floating Parallax) ── */
     .hero {
-      padding: 58px 0 80px;
+      padding: 58px 0 88px;
       position: relative;
       text-align: center;
       background:
-        radial-gradient(600px 300px at 50% 10%, rgba(245, 190, 24, 0.12), transparent 70%),
+        radial-gradient(620px 320px at 50% 8%, rgba(245, 190, 24, 0.14), transparent 72%),
         #FFFFFF;
     }
     .eyebrow-pill {
@@ -216,7 +304,28 @@
       border-radius: 50%;
       background: var(--gold);
       box-shadow: 0 0 0 4px rgba(245, 190, 24, 0.25);
+      animation: pulseDot 2s infinite;
     }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(245, 190, 24, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 190, 24, 0.06); }
+    }
+
+    .hero-anim-1 { animation: heroFadeUp 0.75s var(--ease-spring) 0.05s both; }
+    .hero-anim-2 { animation: heroFadeUp 0.8s var(--ease-spring) 0.16s both; }
+    .hero-anim-3 { animation: heroFadeUp 0.8s var(--ease-spring) 0.26s both; }
+    .hero-anim-4 { animation: heroFadeUp 0.85s var(--ease-spring) 0.36s both; }
+    .hero-anim-phone { animation: phonePopIn 0.95s var(--ease-spring) 0.42s both; }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes phonePopIn {
+      from { opacity: 0; transform: translateY(44px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .hero h1 {
       font-size: clamp(2.2rem, 5vw, 3.6rem);
       font-weight: 900;
@@ -245,10 +354,9 @@
       margin-bottom: 48px;
     }
 
-    /* Centered Phone Stage + Floating Cards (from reference video) */
     .hero-stage {
       position: relative;
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 16px 0 24px;
       display: flex;
@@ -256,14 +364,15 @@
       justify-content: center;
     }
     .phone-frame {
-      width: 296px;
+      width: 300px;
       background: #111115;
       border-radius: 44px;
       padding: 11px;
-      box-shadow: 0 32px 70px rgba(17, 17, 21, 0.22);
+      box-shadow: 0 34px 80px rgba(17, 17, 21, 0.24);
       border: 2px solid #2A2C36;
       position: relative;
       z-index: 2;
+      transition: transform 0.5s var(--ease-spring);
     }
     .phone-screen {
       background: #15161C;
@@ -272,6 +381,10 @@
       padding: 18px 16px 16px;
       text-align: right;
       overflow: hidden;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .phone-notch {
       width: 90px;
@@ -350,7 +463,8 @@
 
     .float-card {
       position: absolute;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 14px 16px;
@@ -359,14 +473,15 @@
       align-items: center;
       gap: 12px;
       text-align: right;
-      max-width: 245px;
+      max-width: 248px;
       z-index: 3;
-      animation: floatY 5s ease-in-out infinite;
+      animation: floatY 5.5s ease-in-out infinite;
+      transition: transform 0.25s ease-out;
     }
-    .float-card.f1 { top: 44px; right: 20px; }
-    .float-card.f2 { bottom: 54px; right: 32px; animation-delay: 1.2s; }
-    .float-card.f3 { top: 56px; left: 20px; animation-delay: 0.6s; }
-    .float-card.f4 { bottom: 48px; left: 32px; animation-delay: 1.8s; }
+    .float-card.f1 { top: 38px; right: 14px; animation-delay: 0s; }
+    .float-card.f2 { bottom: 50px; right: 24px; animation-delay: 1.2s; }
+    .float-card.f3 { top: 52px; left: 14px; animation-delay: 0.6s; }
+    .float-card.f4 { bottom: 44px; left: 24px; animation-delay: 1.8s; }
     .float-icon {
       width: 42px;
       height: 42px;
@@ -384,11 +499,11 @@
 
     @keyframes floatY {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-10px); }
     }
 
-    /* ── Split Feature Sections ── */
-    section.block { padding: 84px 0; }
+    /* ── Video-Style Sticky Scroll-Driven Phone Showcase ── */
+    section.block { padding: 88px 0; }
     .section-head {
       text-align: center;
       max-width: 680px;
@@ -400,36 +515,41 @@
       margin-bottom: 10px;
       line-height: 1.3;
     }
-    .section-head p {
-      color: var(--ink-muted);
-      font-size: 1rem;
-    }
+    .section-head p { color: var(--ink-muted); font-size: 1rem; }
 
-    .split-grid {
+    .sticky-showcase-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 44px;
-      align-items: center;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 48px;
+      align-items: start;
     }
-    .feature-list {
+    .scroll-steps-col {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 24px;
     }
-    .feature-item {
+    .scroll-step-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid transparent;
       border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 26px;
+      cursor: pointer;
+      transition: all 0.45s var(--ease-spring);
+      opacity: 0.62;
+      transform: translateX(0);
     }
-    .feature-item:hover {
-      transform: translateY(-3px);
+    .scroll-step-card.active {
       background: #fff;
-      box-shadow: var(--shadow-sm);
+      border-color: var(--gold);
+      box-shadow: 0 20px 50px rgba(17, 17, 21, 0.08);
+      opacity: 1;
+      transform: translateX(-6px);
+    }
+    .step-top-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
     }
     .step-num {
       width: 40px;
@@ -441,21 +561,96 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      transition: background 0.3s, color 0.3s;
     }
-    .feature-item h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
-    .feature-item p { font-size: 0.9rem; color: var(--ink-muted); }
+    .scroll-step-card.active .step-num {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .scroll-step-card h3 { font-size: 1.15rem; font-weight: 900; }
+    .scroll-step-card p { font-size: 0.94rem; color: var(--ink-muted); }
 
-    .showcase-card {
-      background: var(--surface);
+    .sticky-phone-col {
+      position: sticky;
+      top: 104px;
+      display: flex;
+      justify-content: center;
+    }
+    .showcase-phone-stage {
+      background: radial-gradient(circle at 50% 50%, rgba(245, 190, 24, 0.16), rgba(246, 247, 250, 0.9) 70%);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      text-align: center;
+      border-radius: 36px;
+      padding: 36px 28px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .screen-slides {
       position: relative;
+      height: 360px;
       overflow: hidden;
     }
+    .screen-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      transition: opacity 0.55s var(--ease-spring), transform 0.55s var(--ease-spring);
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .screen-slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .slide-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 190, 24, 0.18);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .slide-box {
+      background: #1F212B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .scan-ring {
+      width: 110px;
+      height: 110px;
+      margin: 6px auto;
+      border-radius: 24px;
+      border: 2px dashed var(--gold);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      background: rgba(245, 190, 24, 0.08);
+    }
+    .scan-laser {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      animation: laserMove 2s ease-in-out infinite;
+    }
+    @keyframes laserMove {
+      0%, 100% { top: 14px; }
+      50% { top: 92px; }
+    }
 
-    /* ── Tag Store & Comparison Section (QR Only vs QR + NFC) ── */
+    /* ── Tag Store & Comparison Section (Real Sticker Images) ── */
     .store-section {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -473,7 +668,7 @@
       border-radius: var(--radius-lg);
       padding: 26px;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.35s var(--ease-spring);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -481,12 +676,12 @@
       gap: 18px;
     }
     .tag-option-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       box-shadow: var(--shadow-lg);
     }
     .tag-option-card.active {
       border-color: var(--gold);
-      box-shadow: 0 20px 50px rgba(245, 190, 24, 0.18);
+      box-shadow: 0 22px 54px rgba(245, 190, 24, 0.20);
     }
     .tag-badge-top {
       display: inline-flex;
@@ -505,80 +700,67 @@
       color: var(--ink);
     }
 
-    /* Visual Mockup for Physical Tag Shapes (QR Only vs QR + NFC) */
     .tag-visual-stage {
       background: linear-gradient(145deg, #16171E, #232530);
-      border-radius: 20px;
-      padding: 22px;
-      min-height: 210px;
+      border-radius: 22px;
+      padding: 20px;
+      height: 270px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
     }
-    .tag-visual-stage img.db-prod-img {
-      max-height: 175px;
-      max-width: 100%;
-      border-radius: 14px;
-      object-fit: contain;
-    }
-    .sticker-mockup {
-      width: 240px;
-      background: linear-gradient(135deg, #F5BE18, #FFD95A);
-      color: #111115;
-      border-radius: 18px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-    }
-    .sticker-mockup.nfc-edition {
-      background: linear-gradient(135deg, #181920, #2A2C38);
-      color: #fff;
-      border: 2px solid #F5BE18;
-    }
-    .sticker-info { text-align: right; }
-    .sticker-brand { font-size: 0.72rem; font-weight: 800; opacity: 0.8; }
-    .sticker-title { font-size: 1rem; font-weight: 900; line-height: 1.2; margin: 2px 0 6px; }
-    .sticker-tech-pill {
+    .real-tag-wrap {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(17, 17, 21, 0.12);
+      justify-content: center;
+      max-height: 230px;
+      transition: transform 0.4s var(--ease-spring);
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
     }
-    .sticker-mockup.nfc-edition .sticker-tech-pill {
-      background: rgba(245, 190, 24, 0.18);
-      color: #F5BE18;
+    .tag-option-card:hover .real-tag-wrap {
+      transform: scale(1.04) translateY(-3px);
     }
-    .sticker-qr-box {
-      width: 68px;
-      height: 68px;
-      background: #fff;
-      border-radius: 10px;
-      padding: 6px;
+    .real-tag-wrap img {
+      max-height: 225px;
+      max-width: 100%;
+      width: auto;
+      border-radius: 14px;
+      display: block;
+    }
+    /* Sample QR placed cleanly inside the white rounded square of the real sticker */
+    .qr-overlay-vertical {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -62%);
+      width: 58%;
+      aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
-      flex-shrink: 0;
+      pointer-events: none;
     }
+    .qr-overlay-horizontal {
+      position: absolute;
+      top: 50%;
+      left: 26%;
+      transform: translate(-50%, -50%);
+      width: 34%;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
     .tag-price-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
     }
-    .tag-price {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: var(--ink);
-    }
+    .tag-price { font-size: 1.65rem; font-weight: 900; color: var(--ink); }
     .tag-old-price {
       font-size: 0.95rem;
       color: var(--ink-soft);
@@ -703,27 +885,35 @@
       border: 1px solid rgba(239, 68, 68, 0.3);
     }
 
-    /* ── Dark Modern Footer (Video Ending Style) ── */
+    /* ── Dark Modern Footer with Animated Marquee (Video Ending) ── */
     footer {
       background: var(--dark-bg);
       color: #fff;
-      padding: 72px 0 36px;
+      padding: 56px 0 36px;
       margin-top: 40px;
+      overflow: hidden;
     }
-    .footer-marquee {
-      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 36px;
-      padding-bottom: 28px;
+    .marquee-wrap {
+      overflow: hidden;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
+      padding-bottom: 28px;
+      margin-bottom: 40px;
     }
-    .footer-marquee span { color: var(--gold); }
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      white-space: nowrap;
+      animation: marqueeScroll 18s linear infinite;
+    }
+    .marquee-track span.gold { color: var(--gold); }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
@@ -758,9 +948,10 @@
 
     @media (max-width: 960px) {
       .float-card { display: none; }
-      .split-grid, .tag-compare-grid, .order-grid, .footer-grid {
+      .sticky-showcase-grid, .tag-compare-grid, .order-grid, .footer-grid {
         grid-template-columns: 1fr;
       }
+      .sticky-phone-col { position: relative; top: 0; }
       .nav-links { display: none; }
     }
     @media (max-width: 600px) {
@@ -772,6 +963,16 @@
   </style>
 </head>
 <body>
+
+  <!-- Scroll Progress Bar & Parallax Moving Background -->
+  <div class="scroll-progress-bar" id="scrollProgress"></div>
+  <div class="scroll-bg" aria-hidden="true">
+    <div class="scroll-bg-grid" id="bgGrid"></div>
+    <div class="bg-orb bg-orb-1" id="bgOrb1"></div>
+    <div class="bg-orb bg-orb-2" id="bgOrb2"></div>
+    <div class="bg-orb bg-orb-3" id="bgOrb3"></div>
+    <div class="bg-ring" id="bgRing"></div>
+  </div>
 
   <!-- Floating Pill Navbar (No Admin Dashboard link) -->
   <div class="nav-wrap">
@@ -795,16 +996,16 @@
   <!-- Hero Section -->
   <header class="hero" id="download">
     <div class="container">
-      <div class="eyebrow-pill">
+      <div class="eyebrow-pill hero-anim-1">
         <span class="eyebrow-dot"></span>
         تواصل فوري لحماية سيارتك • خصوصية 100%
       </div>
-      <h1>اركن سيارتك بأمان، وتواصل معك في ثوانٍ <span>دون كشف رقمك</span></h1>
-      <p class="hero-sub">
+      <h1 class="hero-anim-2">اركن سيارتك بأمان، وتواصل معك في ثوانٍ <span>دون كشف رقمك</span></h1>
+      <p class="hero-sub hero-anim-3">
         ملصقات <strong>ركنة الذكية (QR و NFC)</strong> تتيح لأي شخص تنبيهك فوراً عند وجود مشكلة في الركنة أو الأنوار أو الطوارئ عبر إشعار فوري وصورة تُعرض لمرة واحدة، مع إخفاء هويتك ورقم هاتفك تماماً.
       </p>
 
-      <div class="hero-actions">
+      <div class="hero-actions hero-anim-4">
         <div class="store-badges">
           <!-- Official Apple App Store Link -->
           <a class="store-btn" href="https://apps.apple.com/app/id6849314316" target="_blank" rel="noopener noreferrer">
@@ -833,9 +1034,9 @@
         </div>
       </div>
 
-      <!-- Video-Style Centered Phone + Floating Feature Cards -->
-      <div class="hero-stage">
-        <div class="float-card f1">
+      <!-- Video-Style Centered Phone + Floating Parallax Cards -->
+      <div class="hero-stage hero-anim-phone" id="heroStage">
+        <div class="float-card f1" data-parallax="18">
           <div class="float-icon">🔒</div>
           <div>
             <div class="float-title">خصوصية Zero-Knowledge</div>
@@ -843,7 +1044,7 @@
           </div>
         </div>
 
-        <div class="float-card f2">
+        <div class="float-card f2" data-parallax="-14">
           <div class="float-icon">⚡</div>
           <div>
             <div class="float-title">تنبيه فوري خلال ثوانٍ</div>
@@ -851,7 +1052,7 @@
           </div>
         </div>
 
-        <div class="float-card f3">
+        <div class="float-card f3" data-parallax="-18">
           <div class="float-icon">📡</div>
           <div>
             <div class="float-title">مسح QR و NFC سريع</div>
@@ -859,7 +1060,7 @@
           </div>
         </div>
 
-        <div class="float-card f4">
+        <div class="float-card f4" data-parallax="14">
           <div class="float-icon">🚘</div>
           <div>
             <div class="float-title">تحكم كامل في التاج</div>
@@ -867,7 +1068,7 @@
           </div>
         </div>
 
-        <div class="phone-frame">
+        <div class="phone-frame" id="heroPhone">
           <div class="phone-screen">
             <div class="phone-notch"></div>
             <div class="phone-header">
@@ -898,79 +1099,136 @@
     </div>
   </header>
 
-  <!-- How It Works & Features -->
+  <!-- Video-Style Sticky Scroll-Driven Phone Showcase -->
   <section class="block" id="how-it-works">
     <div class="container">
-      <div class="section-head" id="features">
-        <div class="eyebrow-pill"><span class="eyebrow-dot"></span> نظام ذكي وسهل</div>
-        <h2>كيف تحمي سيارتك مع ركنة؟</h2>
-        <p>ثلاث خطوات بسيطة تفصلك عن راحة البال في كل مشوار، سواء اخترت ملصق QR أو ملصق QR + NFC.</p>
+      <div class="section-head reveal-up" id="features">
+        <div class="eyebrow-pill"><span class="eyebrow-dot"></span> تجربة تفاعلية ذكية</div>
+        <h2>شاهد كيف يحمي ركنة سيارتك خطوة بخطوة</h2>
+        <p>مرّر للأسفل أو اضغط على أي خطوة لمشاهدة الشاشة تتحرك وتستعرض المميزات الحقيقية.</p>
       </div>
 
-      <div class="split-grid">
-        <div class="feature-list">
-          <div class="feature-item">
-            <div class="step-num">1</div>
-            <div>
-              <h3>اختر التاج المناسب واطلبه</h3>
-              <p>اطلب ملصق QR الاقتصادي أو ملصق QR + NFC المزدوج ليصلك حتى باب المنزل والدفع عند الاستلام.</p>
+      <div class="sticky-showcase-grid">
+        <div class="scroll-steps-col">
+          <div class="scroll-step-card active" data-step="0" onclick="activateStep(0)">
+            <div class="step-top-row">
+              <div class="step-num">1</div>
+              <h3>اختر التاج واربطه بسيارتك</h3>
             </div>
+            <p>اطلب ملصق QR فقط أو ملصق QR + NFC، وبمجرد وصوله امسح كود التفعيل داخل التطبيق لربطه بسيارتك في 10 ثوانٍ.</p>
           </div>
-          <div class="feature-item">
-            <div class="step-num">2</div>
-            <div>
-              <h3>اربط التاج بسيارتك في التطبيق</h3>
-              <p>امسح كود التفعيل داخل تطبيق ركنة واربطه بسيارتك خلال 10 ثوانٍ مع إمكانية إيقافه وتشغيله في أي وقت.</p>
+
+          <div class="scroll-step-card" data-step="1" onclick="activateStep(1)">
+            <div class="step-top-row">
+              <div class="step-num">2</div>
+              <h3>مسح فوري بـ QR أو NFC</h3>
             </div>
+            <p>أي شخص يحتاج للتواصل معك يوجه كاميرا الهاتف نحو الملصق أو يقرب هاتفه من شريحة NFC، بدون أي تطبيق إضافي أو معرفة رقمك.</p>
           </div>
-          <div class="feature-item">
-            <div class="step-num">3</div>
-            <div>
-              <h3>استقبل التنبيهات بخصوصية كاملة</h3>
-              <p>عند مسح أي شخص للملصق، يصلك تنبيه فوري ومحاثة مجهولة الهوية بدون كشف رقمك أو بياناتك.</p>
+
+          <div class="scroll-step-card" data-step="2" onclick="activateStep(2)">
+            <div class="step-top-row">
+              <div class="step-num">3</div>
+              <h3>تنبيه فوري + صورة لمرة واحدة</h3>
             </div>
+            <p>يختار المُبلّغ سبب التواصل (الأنوار مضاءة، السيارة مغلقة عليه، طوارئ) ويمكنه إرفاق صورة فورية تُعرض لك لمرة واحدة فقط.</p>
+          </div>
+
+          <div class="scroll-step-card" data-step="3" onclick="activateStep(3)">
+            <div class="step-top-row">
+              <div class="step-num">4</div>
+              <h3>محادثة آمنة وتحكم كامل</h3>
+            </div>
+            <p>تواصل مع المُبلّغ عبر شات مجهول الهوية، أو أوقف التاج مؤقتاً بضغطة زر في أي وقت، مع متابعة تذكيرات الصيانة الدورية.</p>
           </div>
         </div>
 
-        <div class="showcase-card">
-          <img src="/rakna_applogo.png" alt="تطبيق ركنة" style="width:84px;height:84px;border-radius:22px;margin-bottom:16px;box-shadow:var(--shadow-sm);" />
-          <h3 style="font-size:1.35rem;font-weight:900;margin-bottom:8px;">متابعة لحظية وحماية كاملة</h3>
-          <p style="color:var(--ink-muted);font-size:0.95rem;margin-bottom:20px;">
-            إشعارات فورية، صور توثيق تُعرض لمرة واحدة فقط، وتذكيرات صيانة السيارة في مكان واحد.
-          </p>
-          <a href="#order-tag" class="btn-pill btn-dark">اختر شكل التاج واطلب الآن</a>
+        <div class="sticky-phone-col reveal-scale">
+          <div class="showcase-phone-stage">
+            <div class="phone-frame" style="width:288px;">
+              <div class="phone-screen" style="min-height:420px;justify-content:flex-start;">
+                <div class="phone-notch"></div>
+                <div class="screen-slides">
+                  <!-- Slide 0 -->
+                  <div class="screen-slide active" data-slide="0">
+                    <span class="slide-pill">الخطوة 01 • ربط المركبة</span>
+                    <h4 style="font-size:1.02rem;font-weight:900;">تفعيل ملصق ركنة</h4>
+                    <div class="slide-box">
+                      <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:8px;">
+                        <span>سيارتي</span>
+                        <span style="color:#34D399;font-weight:800;">● مفعّل</span>
+                      </div>
+                      <img src="/car_red.png" alt="سيارتي" style="width:100%;height:96px;object-fit:contain;" />
+                      <div style="font-size:0.76rem;color:#9CA3AF;margin-top:6px;">تم ربط الملصق بنجاح • جاهز لاستقبال التنبيهات</div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 1 -->
+                  <div class="screen-slide" data-slide="1">
+                    <span class="slide-pill">الخطوة 02 • مسح الملصق</span>
+                    <h4 style="font-size:1.02rem;font-weight:900;">مسح QR أو NFC</h4>
+                    <div class="slide-box" style="text-align:center;">
+                      <div class="scan-ring">
+                        <div class="scan-laser"></div>
+                        <span style="font-weight:900;color:var(--gold);font-size:0.9rem;">QR / NFC</span>
+                      </div>
+                      <div style="font-size:0.78rem;color:#CBD5E1;margin-top:10px;">تم التعرف على السيارة تلقائياً مع إخفاء بيانات المالك</div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 2 -->
+                  <div class="screen-slide" data-slide="2">
+                    <span class="slide-pill">الخطوة 03 • تنبيه فوري</span>
+                    <h4 style="font-size:1.02rem;font-weight:900;">سبب التواصل والصورة</h4>
+                    <div class="slide-box" style="display:flex;flex-direction:column;gap:8px;">
+                      <div style="background:rgba(245,190,24,0.16);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:0.8rem;font-weight:800;">💡 الأنوار مضاءة</div>
+                      <div style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.78rem;color:#CBD5E1;">🚗 السيارة تعيق الخروج</div>
+                      <div style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.76rem;color:#34D399;">📷 صورة توثيق لمرة واحدة فقط</div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 3 -->
+                  <div class="screen-slide" data-slide="3">
+                    <span class="slide-pill">الخطوة 04 • خصوصية تامة</span>
+                    <h4 style="font-size:1.02rem;font-weight:900;">محادثة سرية بدون رقمك</h4>
+                    <div class="slide-box" style="display:flex;flex-direction:column;gap:8px;">
+                      <div style="background:#2A2C38;padding:8px 12px;border-radius:12px;font-size:0.78rem;align-self:flex-start;">مرحباً، مصابيح سيارتك مضاءة!</div>
+                      <div style="background:var(--gold);color:#111;padding:8px 12px;border-radius:12px;font-size:0.78rem;font-weight:800;align-self:flex-end;">شكراً لك! سأنزل حالاً 🙏</div>
+                      <div style="font-size:0.7rem;color:#9CA3AF;text-align:center;margin-top:4px;">🔒 رقم هاتفك وهويتك محميان 100%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Tag Store & Order Section (Connected Live to Admin Dashboard) -->
+  <!-- Tag Store & Order Section (Real Tag Photos + Connected to Dashboard) -->
   <section class="block store-section" id="order-tag">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal-up">
         <div class="eyebrow-pill"><span class="eyebrow-dot"></span> متجر ركنة الرسمي</div>
         <h2>اختر إصدار التاج المناسب لسيارتك</h2>
-        <p>قارن بين الشكلين (QR فقط أو QR + NFC) واختر الأنسب لك — يصلك الطلب مباشرة عبر لوحة التحكم والدفع عند الاستلام.</p>
+        <p>قارن بين الشكلين الحقيقيين للملصق (QR فقط أو QR + NFC) واختر الأنسب لك — يصلك الطلب مباشرة عبر لوحة التحكم والدفع عند الاستلام.</p>
       </div>
 
-      <!-- Two Tag Options: QR Only vs QR + NFC -->
-      <div class="tag-compare-grid" id="tagOptionsGrid">
-        <!-- Option 1: QR Only -->
-        <div class="tag-option-card" id="card-qr" onclick="selectTagOption('qr')">
+      <!-- Two Tag Options with Real Uploaded Sticker Photos -->
+      <div class="tag-compare-grid">
+        <!-- Option 1: QR Only (Vertical Real Sticker) -->
+        <div class="tag-option-card reveal-up" id="card-qr" onclick="selectTagOption('qr')">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
               <span class="tag-badge-top">إصدار QR فقط</span>
-              <span style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);" id="qr-badge-sub">عملي واقتصادي</span>
+              <span style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);">عملي واقتصادي</span>
             </div>
-            <div class="tag-visual-stage" id="qr-visual-box">
-              <div class="sticker-mockup">
-                <div class="sticker-info">
-                  <div class="sticker-brand">RAKNA SMART TAG</div>
-                  <div class="sticker-title">امسح الكود للتواصل معي</div>
-                  <span class="sticker-tech-pill">QR Code فقط</span>
-                </div>
-                <div class="sticker-qr-box">
-                  <svg viewBox="0 0 36 36" width="54" height="54" fill="#111115" aria-hidden="true">
+            <div class="tag-visual-stage">
+              <div class="real-tag-wrap">
+                <img src="/tag-qr-only.png" alt="ملصق ركنة QR فقط الحقيقي" />
+                <div class="qr-overlay-vertical">
+                  <svg viewBox="0 0 36 36" width="84%" height="84%" fill="#111115" aria-hidden="true">
                     <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm10-11h4v4h-4v-4zm6 0h4v2h-4v-2zm-6 6h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v6h-4v-6zm0 8h6v4h-6v-4zm-8 4h6v2h-6v-2z"/>
                   </svg>
                 </div>
@@ -998,22 +1256,18 @@
           </div>
         </div>
 
-        <!-- Option 2: QR + NFC -->
-        <div class="tag-option-card active" id="card-nfc" onclick="selectTagOption('nfc')">
+        <!-- Option 2: QR + NFC (Horizontal Real Sticker) -->
+        <div class="tag-option-card active reveal-up" id="card-nfc" onclick="selectTagOption('nfc')">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
               <span class="tag-badge-top">الأكثر طلباً • QR + NFC</span>
-              <span style="font-size:0.8rem;font-weight:800;color:var(--gold-dark);" id="nfc-badge-sub">تقنية مزدوجة</span>
+              <span style="font-size:0.8rem;font-weight:800;color:var(--gold-dark);">تقنية مزدوجة</span>
             </div>
-            <div class="tag-visual-stage" id="nfc-visual-box">
-              <div class="sticker-mockup nfc-edition">
-                <div class="sticker-info">
-                  <div class="sticker-brand" style="color:var(--gold);">RAKNA PRO • NFC + QR</div>
-                  <div class="sticker-title">امسح الكود أو قرّب الهاتف</div>
-                  <span class="sticker-tech-pill">QR + NFC مدمج</span>
-                </div>
-                <div class="sticker-qr-box">
-                  <svg viewBox="0 0 36 36" width="54" height="54" fill="#111115" aria-hidden="true">
+            <div class="tag-visual-stage">
+              <div class="real-tag-wrap" style="width:94%;max-width:390px;">
+                <img src="/tag-qr-nfc.png" alt="ملصق ركنة QR و NFC الحقيقي" style="width:100%;height:auto;" />
+                <div class="qr-overlay-horizontal">
+                  <svg viewBox="0 0 36 36" width="84%" height="84%" fill="#111115" aria-hidden="true">
                     <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm10-11h4v4h-4v-4zm6 0h4v2h-4v-2zm-6 6h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v6h-4v-6zm0 8h6v4h-6v-4zm-8 4h6v2h-6v-2z"/>
                   </svg>
                 </div>
@@ -1043,7 +1297,7 @@
       </div>
 
       <!-- Direct Order Form (Linked to Dashboard COD Orders) -->
-      <div class="order-box">
+      <div class="order-box reveal-up">
         <div class="order-grid">
           <form id="orderForm" onsubmit="submitTagOrder(event)">
             <h3 style="font-size:1.3rem;font-weight:900;margin-bottom:6px;">بيانات التوصيل (الدفع عند الاستلام)</h3>
@@ -1121,24 +1375,18 @@
     </div>
   </section>
 
-  <!-- Modern Dark Footer -->
+  <!-- Modern Dark Footer with Continuous Marquee (Video Ending) -->
   <footer>
-    <div class="container">
-      <div class="footer-marquee">
-        <div>اركن بأمان. <span>تواصل بذكاء.</span></div>
-        <div class="store-badges">
-          <a class="store-btn" href="https://apps.apple.com/app/id6849314316" target="_blank" rel="noopener noreferrer" style="background:#1F212B;">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.53 2.83-1.34Z"/>
-            </svg>
-            <div class="store-btn-text">
-              <span class="store-btn-sub">App Store</span>
-              <span class="store-btn-title">حمّل على iPhone</span>
-            </div>
-          </a>
-        </div>
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <div>اركن بأمان • <span class="gold">تواصل بذكاء</span> • خصوصية 100%</div>
+        <div>اركن بأمان • <span class="gold">تواصل بذكاء</span> • خصوصية 100%</div>
+        <div>اركن بأمان • <span class="gold">تواصل بذكاء</span> • خصوصية 100%</div>
+        <div>اركن بأمان • <span class="gold">تواصل بذكاء</span> • خصوصية 100%</div>
       </div>
+    </div>
 
+    <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
           <div class="brand" style="margin-bottom:10px;">
@@ -1179,12 +1427,95 @@
   <script>
     document.getElementById('yearNow').textContent = new Date().getFullYear();
 
+    // 0. Scroll-Driven Background & Progress Bar (60fps rAF)
+    const bgGrid = document.getElementById('bgGrid');
+    const bgOrb1 = document.getElementById('bgOrb1');
+    const bgOrb2 = document.getElementById('bgOrb2');
+    const bgOrb3 = document.getElementById('bgOrb3');
+    const bgRing = document.getElementById('bgRing');
+    const scrollProgress = document.getElementById('scrollProgress');
+    let scrollTicking = false;
+
+    function updateScrollBg() {
+      const y = window.scrollY || window.pageYOffset || 0;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (y / docH) * 100));
+
+      if (scrollProgress) scrollProgress.style.width = `${pct}%`;
+      if (bgGrid) bgGrid.style.transform = `translate3d(0, ${-y * 0.08}px, 0)`;
+      if (bgOrb1) bgOrb1.style.transform = `translate3d(${-y * 0.06}px, ${y * 0.16}px, 0) scale(${1 + pct * 0.002})`;
+      if (bgOrb2) bgOrb2.style.transform = `translate3d(${y * 0.08}px, ${-y * 0.14}px, 0)`;
+      if (bgOrb3) bgOrb3.style.transform = `translate3d(${-y * 0.05}px, ${-y * 0.10}px, 0)`;
+      if (bgRing) bgRing.style.transform = `translate3d(0, ${y * 0.10}px, 0) rotate(${y * 0.04}deg)`;
+
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateScrollBg);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    updateScrollBg();
+
+    // 1. Scroll-Reveal Observer
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal-up, .reveal-scale').forEach((el) => revealObs.observe(el));
+
+    // 2. Hero Mouse Parallax (subtle depth like video)
+    const heroStage = document.getElementById('heroStage');
+    if (heroStage && window.innerWidth > 960) {
+      heroStage.addEventListener('mousemove', (e) => {
+        const rect = heroStage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        document.querySelectorAll('.float-card').forEach((card) => {
+          const factor = Number(card.getAttribute('data-parallax') || 15);
+          card.style.transform = `translate3d(${x * factor}px, ${y * factor}px, 0)`;
+        });
+        const phone = document.getElementById('heroPhone');
+        if (phone) {
+          phone.style.transform = `perspective(1200px) rotateY(${x * 5}deg) rotateX(${-y * 4}deg)`;
+        }
+      });
+      heroStage.addEventListener('mouseleave', () => {
+        document.querySelectorAll('.float-card').forEach((c) => { c.style.transform = ''; });
+        const phone = document.getElementById('heroPhone');
+        if (phone) phone.style.transform = '';
+      });
+    }
+
+    // 3. Sticky Scroll-Driven Phone Slides
+    const stepCards = document.querySelectorAll('.scroll-step-card');
+    const screenSlides = document.querySelectorAll('.screen-slide');
+    function activateStep(idx) {
+      stepCards.forEach((c, i) => c.classList.toggle('active', i === idx));
+      screenSlides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    }
+
+    const stepObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const idx = Number(entry.target.getAttribute('data-step'));
+          activateStep(idx);
+        }
+      });
+    }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.1 });
+    stepCards.forEach((card) => stepObserver.observe(card));
+
+    // 4. Live Store & Order Logic (Connected to Dashboard)
     const API_BASE = '/api/v1';
     let selectedKey = 'nfc';
     let quantity = 1;
     let governoratesList = [];
 
-    // Default product models (updated automatically from Dashboard /api/v1/store/products)
     const tagCatalog = {
       qr: {
         id: null,
@@ -1192,7 +1523,6 @@
         subtitle: 'ملصق زجاج أمامي مقاوم للشمس والمياه يعمل بمسح كاميرا الهاتف مباشرة.',
         price: 100,
         oldPrice: null,
-        imageUrl: null,
         features: [
           'رمز QR عالي الوضوح سريع القراءة بأي كاميرا',
           'لاصق 3M قوي مقاوم لحرارة الشمس والمياه',
@@ -1205,7 +1535,6 @@
         subtitle: 'شريحة NFC فائقة السرعة + رمز QR محمي بطبقة مقاومة للخدش والشمس.',
         price: 150,
         oldPrice: 200,
-        imageUrl: null,
         features: [
           'شريحة NFC مدمجة لقراءة فورية بمجرد لمس الهاتف',
           'رمز QR احتياطي محمي بطبقة مضادة للخدش',
@@ -1222,11 +1551,6 @@
         document.getElementById(`${key}-price`).textContent = `${item.price} ج.م`;
         const oldEl = document.getElementById(`${key}-old-price`);
         oldEl.textContent = (item.oldPrice && item.oldPrice > item.price) ? `${item.oldPrice} ج.م` : '';
-
-        if (item.imageUrl) {
-          const box = document.getElementById(`${key}-visual-box`);
-          box.innerHTML = `<img class="db-prod-img" src="${item.imageUrl}" alt="${item.name}" />`;
-        }
 
         if (Array.isArray(item.features) && item.features.length > 0) {
           document.getElementById(`${key}-features`).innerHTML = item.features
@@ -1321,7 +1645,6 @@
               subtitle: p.subtitle || '',
               price: Number(p.price || 150),
               oldPrice: p.oldPrice ? Number(p.oldPrice) : null,
-              imageUrl: p.imageUrl || null,
               features: parsedFeatures,
             };
 
