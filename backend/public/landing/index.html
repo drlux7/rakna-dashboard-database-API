@@ -47,6 +47,16 @@
       position: relative;
     }
 
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
     /* ── Scroll-Driven Parallax Background ── */
     .scroll-bg {
       position: fixed;
@@ -110,26 +120,13 @@
       pointer-events: none;
       transition: width 0.08s linear;
     }
+    html[dir="ltr"] .scroll-progress-bar {
+      right: auto;
+      left: 0;
+    }
     header.hero, section.block, footer, .nav-wrap {
       position: relative;
       z-index: 1;
-    }
-    .hero {
-      background: transparent !important;
-    }
-    .store-section {
-      background: rgba(246, 247, 250, 0.82) !important;
-      backdrop-filter: blur(8px);
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
     }
 
     /* ── Scroll-Reveal Base Classes ── */
@@ -160,7 +157,7 @@
       pointer-events: auto;
       max-width: 1140px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
@@ -169,7 +166,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       box-shadow: 0 10px 30px rgba(17, 17, 21, 0.06);
       animation: navSlideDown 0.7s var(--ease-spring) both;
     }
@@ -184,6 +181,7 @@
       gap: 10px;
       font-weight: 900;
       font-size: 1.15rem;
+      flex-shrink: 0;
     }
     .brand img {
       width: 38px;
@@ -194,13 +192,44 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-weight: 700;
       font-size: 0.94rem;
       color: var(--ink-muted);
     }
-    .nav-links a { transition: color 0.2s; }
+    .nav-links a { transition: color 0.2s; white-space: nowrap; }
     .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .lang-btn:hover {
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+    .lang-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
     .btn-pill {
       display: inline-flex;
       align-items: center;
@@ -212,6 +241,7 @@
       font-size: 0.9rem;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background 0.2s ease;
     }
     .btn-pill:hover { transform: translateY(-2px); }
@@ -251,7 +281,7 @@
       box-shadow: 0 12px 26px rgba(17, 17, 21, 0.15);
       transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
       cursor: pointer;
-      text-align: right;
+      text-align: start;
     }
     .store-btn:hover {
       transform: translateY(-3px) scale(1.02);
@@ -263,27 +293,16 @@
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
     }
-    .store-btn svg {
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-    .store-btn-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
+    .store-btn svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .store-btn-text { display: flex; flex-direction: column; line-height: 1.2; }
     .store-btn-sub { font-size: 0.7rem; font-weight: 600; opacity: 0.75; }
     .store-btn-title { font-size: 0.96rem; font-weight: 800; }
 
-    /* ── Hero Section (Video-Inspired Entrance + Floating Parallax) ── */
+    /* ── Hero Section ── */
     .hero {
       padding: 58px 0 88px;
-      position: relative;
       text-align: center;
-      background:
-        radial-gradient(620px 320px at 50% 8%, rgba(245, 190, 24, 0.14), transparent 72%),
-        #FFFFFF;
+      background: transparent;
     }
     .eyebrow-pill {
       display: inline-flex;
@@ -327,11 +346,11 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-size: clamp(2rem, 5vw, 3.6rem);
       font-weight: 900;
-      line-height: 1.22;
+      line-height: 1.24;
       letter-spacing: -0.02em;
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto 16px;
     }
     .hero h1 span {
@@ -340,9 +359,9 @@
       -webkit-text-fill-color: transparent;
     }
     .hero-sub {
-      font-size: 1.08rem;
+      font-size: clamp(0.96rem, 2vw, 1.08rem);
       color: var(--ink-muted);
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 28px;
       font-weight: 500;
     }
@@ -365,6 +384,7 @@
     }
     .phone-frame {
       width: 300px;
+      max-width: 100%;
       background: #111115;
       border-radius: 44px;
       padding: 11px;
@@ -379,7 +399,7 @@
       color: #fff;
       border-radius: 34px;
       padding: 18px 16px 16px;
-      text-align: right;
+      text-align: start;
       overflow: hidden;
       min-height: 430px;
       display: flex;
@@ -472,7 +492,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      text-align: right;
+      text-align: start;
       max-width: 248px;
       z-index: 3;
       animation: floatY 5.5s ease-in-out infinite;
@@ -502,7 +522,7 @@
       50% { transform: translateY(-10px); }
     }
 
-    /* ── Video-Style Sticky Scroll-Driven Phone Showcase ── */
+    /* ── Sticky Scroll Showcase ── */
     section.block { padding: 88px 0; }
     .section-head {
       text-align: center;
@@ -510,7 +530,7 @@
       margin: 0 auto 48px;
     }
     .section-head h2 {
-      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
       font-weight: 900;
       margin-bottom: 10px;
       line-height: 1.3;
@@ -532,18 +552,17 @@
       background: var(--surface);
       border: 2px solid transparent;
       border-radius: var(--radius-md);
-      padding: 26px;
+      padding: 24px;
       cursor: pointer;
       transition: all 0.45s var(--ease-spring);
-      opacity: 0.62;
-      transform: translateX(0);
+      opacity: 0.65;
     }
     .scroll-step-card.active {
       background: #fff;
       border-color: var(--gold);
       box-shadow: 0 20px 50px rgba(17, 17, 21, 0.08);
       opacity: 1;
-      transform: translateX(-6px);
+      transform: translateY(-2px);
     }
     .step-top-row {
       display: flex;
@@ -567,8 +586,8 @@
       background: var(--gold);
       color: var(--ink);
     }
-    .scroll-step-card h3 { font-size: 1.15rem; font-weight: 900; }
-    .scroll-step-card p { font-size: 0.94rem; color: var(--ink-muted); }
+    .scroll-step-card h3 { font-size: 1.12rem; font-weight: 900; }
+    .scroll-step-card p { font-size: 0.93rem; color: var(--ink-muted); }
 
     .sticky-phone-col {
       position: sticky;
@@ -580,7 +599,7 @@
       background: radial-gradient(circle at 50% 50%, rgba(245, 190, 24, 0.16), rgba(246, 247, 250, 0.9) 70%);
       border: 1px solid var(--border);
       border-radius: 36px;
-      padding: 36px 28px;
+      padding: 36px 24px;
       width: 100%;
       display: flex;
       justify-content: center;
@@ -650,9 +669,10 @@
       50% { top: 92px; }
     }
 
-    /* ── Tag Store & Comparison Section (Real Sticker Images) ── */
+    /* ── Tag Store & Comparison Section ── */
     .store-section {
-      background: var(--surface);
+      background: rgba(246, 247, 250, 0.85);
+      backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
@@ -730,13 +750,12 @@
       border-radius: 14px;
       display: block;
     }
-    /* Sample QR placed cleanly inside the white rounded square of the real sticker */
     .qr-overlay-vertical {
       position: absolute;
-      top: 50%;
+      top: 39.5%;
       left: 50%;
-      transform: translate(-50%, -62%);
-      width: 58%;
+      transform: translate(-50%, -50%);
+      width: 66%;
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
@@ -745,9 +764,9 @@
     .qr-overlay-horizontal {
       position: absolute;
       top: 50%;
-      left: 26%;
+      left: 72.3%;
       transform: translate(-50%, -50%);
-      width: 34%;
+      width: 39%;
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
@@ -759,13 +778,14 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
     .tag-price { font-size: 1.65rem; font-weight: 900; color: var(--ink); }
     .tag-old-price {
       font-size: 0.95rem;
       color: var(--ink-soft);
       text-decoration: line-through;
-      margin-right: 8px;
+      margin-inline-start: 8px;
     }
     .tag-features {
       list-style: none;
@@ -779,7 +799,7 @@
       content: "✓ ";
       color: #10B981;
       font-weight: 900;
-      margin-left: 6px;
+      margin-inline-end: 6px;
     }
 
     /* Checkout Box Connected to Dashboard */
@@ -885,35 +905,13 @@
       border: 1px solid rgba(239, 68, 68, 0.3);
     }
 
-    /* ── Dark Modern Footer with Animated Marquee (Video Ending) ── */
+    /* ── Clean Dark Footer (Marquee Removed) ── */
     footer {
       background: var(--dark-bg);
       color: #fff;
-      padding: 56px 0 36px;
+      padding: 60px 0 34px;
       margin-top: 40px;
-      overflow: hidden;
     }
-    .marquee-wrap {
-      overflow: hidden;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 28px;
-      margin-bottom: 40px;
-    }
-    .marquee-track {
-      display: flex;
-      gap: 48px;
-      width: max-content;
-      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
-      font-weight: 900;
-      white-space: nowrap;
-      animation: marqueeScroll 18s linear infinite;
-    }
-    .marquee-track span.gold { color: var(--gold); }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(50%); }
-    }
-
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
@@ -946,6 +944,12 @@
       color: #9CA3AF;
     }
 
+    /* ── Responsive Breakpoints for All Screens (Phones, Foldables, Tablets, Desktop) ── */
+    @media (max-width: 1080px) {
+      .float-card { max-width: 215px; padding: 11px 13px; }
+      .float-card.f1, .float-card.f2 { right: 6px; }
+      .float-card.f3, .float-card.f4 { left: 6px; }
+    }
     @media (max-width: 960px) {
       .float-card { display: none; }
       .sticky-showcase-grid, .tag-compare-grid, .order-grid, .footer-grid {
@@ -955,10 +959,25 @@
       .nav-links { display: none; }
     }
     @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .nav-wrap { padding: 0 12px; top: 10px; }
+      .navbar { padding: 8px 12px; gap: 8px; }
+      .brand { font-size: 1rem; gap: 8px; }
+      .brand img { width: 32px; height: 32px; }
+      .brand small { display: none; }
+      .lang-btn { padding: 7px 10px; font-size: 0.78rem; }
+      .btn-pill { padding: 8px 13px; font-size: 0.8rem; }
+      .hero { padding: 38px 0 56px; }
+      section.block { padding: 56px 0; }
+      .showcase-phone-stage { padding: 24px 14px; border-radius: 26px; }
+      .phone-frame { width: 100%; max-width: 276px; }
+      .tag-option-card { padding: 18px; }
+      .tag-visual-stage { height: 225px; padding: 14px; }
+      .real-tag-wrap img { max-height: 190px; }
       .form-grid { grid-template-columns: 1fr; }
-      .order-box { padding: 20px; }
-      .navbar { padding: 8px 14px; }
-      .btn-pill { padding: 8px 14px; font-size: 0.82rem; }
+      .order-box { padding: 18px; }
+      .summary-card { padding: 18px; }
+      .store-btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
@@ -978,17 +997,25 @@
   <div class="nav-wrap">
     <nav class="navbar">
       <a href="#" class="brand">
-        <img src="/rakna_applogo.png" alt="شعار ركنة" />
-        <span>ركنة <small style="color:var(--ink-soft);font-weight:700;">Rakna</small></span>
+        <img src="/rakna_applogo.png" alt="Rakna Logo" />
+        <span><span data-i18n="brandAr">ركنة</span> <small style="color:var(--ink-soft);font-weight:700;">Rakna</small></span>
       </a>
       <div class="nav-links">
-        <a href="#features">المميزات</a>
-        <a href="#how-it-works">كيف يعمل</a>
-        <a href="#order-tag">اطلب التاج</a>
-        <a href="#download">حمل التطبيق</a>
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#how-it-works" data-i18n="navHow">كيف يعمل</a>
+        <a href="#order-tag" data-i18n="navOrder">اطلب التاج</a>
+        <a href="#download" data-i18n="navDownload">حمل التطبيق</a>
       </div>
       <div class="nav-cta">
-        <a href="#order-tag" class="btn-pill btn-gold">اطلب التاج الآن</a>
+        <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Language / تغيير اللغة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="langLabel">EN</span>
+        </button>
+        <a href="#order-tag" class="btn-pill btn-gold" data-i18n="navCta">اطلب التاج الآن</a>
       </div>
     </nav>
   </div>
@@ -998,28 +1025,26 @@
     <div class="container">
       <div class="eyebrow-pill hero-anim-1">
         <span class="eyebrow-dot"></span>
-        تواصل فوري لحماية سيارتك • خصوصية 100%
+        <span data-i18n="heroEyebrow">تواصل فوري لحماية سيارتك • خصوصية 100%</span>
       </div>
-      <h1 class="hero-anim-2">اركن سيارتك بأمان، وتواصل معك في ثوانٍ <span>دون كشف رقمك</span></h1>
-      <p class="hero-sub hero-anim-3">
+      <h1 class="hero-anim-2" data-i18n-html="heroTitle">اركن سيارتك بأمان، وتواصل معك في ثوانٍ <span>دون كشف رقمك</span></h1>
+      <p class="hero-sub hero-anim-3" data-i18n-html="heroSub">
         ملصقات <strong>ركنة الذكية (QR و NFC)</strong> تتيح لأي شخص تنبيهك فوراً عند وجود مشكلة في الركنة أو الأنوار أو الطوارئ عبر إشعار فوري وصورة تُعرض لمرة واحدة، مع إخفاء هويتك ورقم هاتفك تماماً.
       </p>
 
       <div class="hero-actions hero-anim-4">
         <div class="store-badges">
-          <!-- Official Apple App Store Link -->
           <a class="store-btn" href="https://apps.apple.com/app/id6849314316" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.53 2.83-1.34Z"/>
             </svg>
             <div class="store-btn-text">
-              <span class="store-btn-sub">حمّل التطبيق الآن على</span>
+              <span class="store-btn-sub" data-i18n="appStoreSub">حمّل التطبيق الآن على</span>
               <span class="store-btn-title">App Store</span>
             </div>
           </a>
 
-          <!-- Google Play Coming Soon -->
-          <button type="button" class="store-btn coming-soon" onclick="alert('تطبيق ركنة قيد المراجعة على Google Play وسيتوفر قريباً جداً! يمكنك طلب التاج الآن أو التحميل على iPhone.')">
+          <button type="button" class="store-btn coming-soon" onclick="showGoogleSoon()">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#00D2FF" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/>
               <path fill="#00E676" d="M16.1 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
@@ -1027,7 +1052,7 @@
               <path fill="#FFC400" d="M16.2 8.5L5.3 2.3C4.6 1.9 4 2 3.6 2.4L13 11.7l3.2-3.2z"/>
             </svg>
             <div class="store-btn-text">
-              <span class="store-btn-sub">قريباً على</span>
+              <span class="store-btn-sub" data-i18n="googlePlaySub">قريباً على</span>
               <span class="store-btn-title">Google Play</span>
             </div>
           </button>
@@ -1039,32 +1064,32 @@
         <div class="float-card f1" data-parallax="18">
           <div class="float-icon">🔒</div>
           <div>
-            <div class="float-title">خصوصية Zero-Knowledge</div>
-            <div class="float-desc">رقمك واسمك مخفيان تماماً عن أي مُبلّغ</div>
+            <div class="float-title" data-i18n="f1Title">خصوصية Zero-Knowledge</div>
+            <div class="float-desc" data-i18n="f1Desc">رقمك واسمك مخفيان تماماً عن أي مُبلّغ</div>
           </div>
         </div>
 
         <div class="float-card f2" data-parallax="-14">
           <div class="float-icon">⚡</div>
           <div>
-            <div class="float-title">تنبيه فوري خلال ثوانٍ</div>
-            <div class="float-desc">إشعار مباشر مع صورة تُعرض لمرة واحدة</div>
+            <div class="float-title" data-i18n="f2Title">تنبيه فوري خلال ثوانٍ</div>
+            <div class="float-desc" data-i18n="f2Desc">إشعار مباشر مع صورة تُعرض لمرة واحدة</div>
           </div>
         </div>
 
         <div class="float-card f3" data-parallax="-18">
           <div class="float-icon">📡</div>
           <div>
-            <div class="float-title">مسح QR و NFC سريع</div>
-            <div class="float-desc">يعمل بكاميرا الهاتف أو بتقنية NFC</div>
+            <div class="float-title" data-i18n="f3Title">مسح QR و NFC سريع</div>
+            <div class="float-desc" data-i18n="f3Desc">يعمل بكاميرا الهاتف أو بتقنية NFC</div>
           </div>
         </div>
 
         <div class="float-card f4" data-parallax="14">
           <div class="float-icon">🚘</div>
           <div>
-            <div class="float-title">تحكم كامل في التاج</div>
-            <div class="float-desc">فعّل أو أوقف التاج مؤقتاً من التطبيق</div>
+            <div class="float-title" data-i18n="f4Title">تحكم كامل في التاج</div>
+            <div class="float-desc" data-i18n="f4Desc">فعّل أو أوقف التاج مؤقتاً من التطبيق</div>
           </div>
         </div>
 
@@ -1072,15 +1097,15 @@
           <div class="phone-screen">
             <div class="phone-notch"></div>
             <div class="phone-header">
-              <span>مرحباً بك في ركنة</span>
-              <span style="color:var(--gold);">● متصل</span>
+              <span data-i18n="phoneWelcome">مرحباً بك في ركنة</span>
+              <span style="color:var(--gold);" data-i18n="phoneOnline">● متصل</span>
             </div>
             <div class="phone-car-card">
               <div class="phone-car-top">
-                <strong>سيارتي المفضلة</strong>
-                <span class="status-pill">Tag نشط</span>
+                <strong data-i18n="phoneMyCar">سيارتي المفضلة</strong>
+                <span class="status-pill" data-i18n="phoneTagActive">Tag نشط</span>
               </div>
-              <img class="phone-car-img" src="/car_red.png" alt="سيارة ركنة" />
+              <img class="phone-car-img" src="/car_red.png" alt="Rakna Car" />
               <div class="phone-tag-bar">
                 <span>TAG-RK842</span>
                 <span style="color:var(--gold);font-weight:800;">QR + NFC</span>
@@ -1089,8 +1114,8 @@
             <div class="phone-alert-mini">
               <div class="phone-alert-dot">!</div>
               <div>
-                <div style="font-weight:800;color:#fff;">تنبيه جديد على سيارتك</div>
-                <div style="font-size:0.72rem;color:#9CA3AF;">الأنوار مضاءة • تم إرسال صورة لمرة واحدة</div>
+                <div style="font-weight:800;color:#fff;" data-i18n="phoneAlertTitle">تنبيه جديد على سيارتك</div>
+                <div style="font-size:0.72rem;color:#9CA3AF;" data-i18n="phoneAlertDesc">الأنوار مضاءة • تم إرسال صورة لمرة واحدة</div>
               </div>
             </div>
           </div>
@@ -1103,9 +1128,9 @@
   <section class="block" id="how-it-works">
     <div class="container">
       <div class="section-head reveal-up" id="features">
-        <div class="eyebrow-pill"><span class="eyebrow-dot"></span> تجربة تفاعلية ذكية</div>
-        <h2>شاهد كيف يحمي ركنة سيارتك خطوة بخطوة</h2>
-        <p>مرّر للأسفل أو اضغط على أي خطوة لمشاهدة الشاشة تتحرك وتستعرض المميزات الحقيقية.</p>
+        <div class="eyebrow-pill"><span class="eyebrow-dot"></span> <span data-i18n="howEyebrow">تجربة تفاعلية ذكية</span></div>
+        <h2 data-i18n="howTitle">شاهد كيف يحمي ركنة سيارتك خطوة بخطوة</h2>
+        <p data-i18n="howSub">مرّر للأسفل أو اضغط على أي خطوة لمشاهدة الشاشة تتحرك وتستعرض المميزات الحقيقية.</p>
       </div>
 
       <div class="sticky-showcase-grid">
@@ -1113,33 +1138,33 @@
           <div class="scroll-step-card active" data-step="0" onclick="activateStep(0)">
             <div class="step-top-row">
               <div class="step-num">1</div>
-              <h3>اختر التاج واربطه بسيارتك</h3>
+              <h3 data-i18n="s1Title">اختر التاج واربطه بسيارتك</h3>
             </div>
-            <p>اطلب ملصق QR فقط أو ملصق QR + NFC، وبمجرد وصوله امسح كود التفعيل داخل التطبيق لربطه بسيارتك في 10 ثوانٍ.</p>
+            <p data-i18n="s1Desc">اطلب ملصق QR فقط أو ملصق QR + NFC، وبمجرد وصوله امسح كود التفعيل داخل التطبيق لربطه بسيارتك في 10 ثوانٍ.</p>
           </div>
 
           <div class="scroll-step-card" data-step="1" onclick="activateStep(1)">
             <div class="step-top-row">
               <div class="step-num">2</div>
-              <h3>مسح فوري بـ QR أو NFC</h3>
+              <h3 data-i18n="s2Title">مسح فوري بـ QR أو NFC</h3>
             </div>
-            <p>أي شخص يحتاج للتواصل معك يوجه كاميرا الهاتف نحو الملصق أو يقرب هاتفه من شريحة NFC، بدون أي تطبيق إضافي أو معرفة رقمك.</p>
+            <p data-i18n="s2Desc">أي شخص يحتاج للتواصل معك يوجه كاميرا الهاتف نحو الملصق أو يقرب هاتفه من شريحة NFC، بدون أي تطبيق إضافي أو معرفة رقمك.</p>
           </div>
 
           <div class="scroll-step-card" data-step="2" onclick="activateStep(2)">
             <div class="step-top-row">
               <div class="step-num">3</div>
-              <h3>تنبيه فوري + صورة لمرة واحدة</h3>
+              <h3 data-i18n="s3Title">تنبيه فوري + صورة لمرة واحدة</h3>
             </div>
-            <p>يختار المُبلّغ سبب التواصل (الأنوار مضاءة، السيارة مغلقة عليه، طوارئ) ويمكنه إرفاق صورة فورية تُعرض لك لمرة واحدة فقط.</p>
+            <p data-i18n="s3Desc">يختار المُبلّغ سبب التواصل (الأنوار مضاءة، السيارة مغلقة عليه، طوارئ) ويمكنه إرفاق صورة فورية تُعرض لك لمرة واحدة فقط.</p>
           </div>
 
           <div class="scroll-step-card" data-step="3" onclick="activateStep(3)">
             <div class="step-top-row">
               <div class="step-num">4</div>
-              <h3>محادثة آمنة وتحكم كامل</h3>
+              <h3 data-i18n="s4Title">محادثة آمنة وتحكم كامل</h3>
             </div>
-            <p>تواصل مع المُبلّغ عبر شات مجهول الهوية، أو أوقف التاج مؤقتاً بضغطة زر في أي وقت، مع متابعة تذكيرات الصيانة الدورية.</p>
+            <p data-i18n="s4Desc">تواصل مع المُبلّغ عبر شات مجهول الهوية، أو أوقف التاج مؤقتاً بضغطة زر في أي وقت، مع متابعة تذكيرات الصيانة الدورية.</p>
           </div>
         </div>
 
@@ -1149,52 +1174,48 @@
               <div class="phone-screen" style="min-height:420px;justify-content:flex-start;">
                 <div class="phone-notch"></div>
                 <div class="screen-slides">
-                  <!-- Slide 0 -->
                   <div class="screen-slide active" data-slide="0">
-                    <span class="slide-pill">الخطوة 01 • ربط المركبة</span>
-                    <h4 style="font-size:1.02rem;font-weight:900;">تفعيل ملصق ركنة</h4>
+                    <span class="slide-pill" data-i18n="sl0Pill">الخطوة 01 • ربط المركبة</span>
+                    <h4 style="font-size:1.02rem;font-weight:900;" data-i18n="sl0Title">تفعيل ملصق ركنة</h4>
                     <div class="slide-box">
                       <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:8px;">
-                        <span>سيارتي</span>
-                        <span style="color:#34D399;font-weight:800;">● مفعّل</span>
+                        <span data-i18n="sl0Car">سيارتي</span>
+                        <span style="color:#34D399;font-weight:800;" data-i18n="sl0Active">● مفعّل</span>
                       </div>
-                      <img src="/car_red.png" alt="سيارتي" style="width:100%;height:96px;object-fit:contain;" />
-                      <div style="font-size:0.76rem;color:#9CA3AF;margin-top:6px;">تم ربط الملصق بنجاح • جاهز لاستقبال التنبيهات</div>
+                      <img src="/car_red.png" alt="My Car" style="width:100%;height:96px;object-fit:contain;" />
+                      <div style="font-size:0.76rem;color:#9CA3AF;margin-top:6px;" data-i18n="sl0Foot">تم ربط الملصق بنجاح • جاهز لاستقبال التنبيهات</div>
                     </div>
                   </div>
 
-                  <!-- Slide 1 -->
                   <div class="screen-slide" data-slide="1">
-                    <span class="slide-pill">الخطوة 02 • مسح الملصق</span>
-                    <h4 style="font-size:1.02rem;font-weight:900;">مسح QR أو NFC</h4>
+                    <span class="slide-pill" data-i18n="sl1Pill">الخطوة 02 • مسح الملصق</span>
+                    <h4 style="font-size:1.02rem;font-weight:900;" data-i18n="sl1Title">مسح QR أو NFC</h4>
                     <div class="slide-box" style="text-align:center;">
                       <div class="scan-ring">
                         <div class="scan-laser"></div>
                         <span style="font-weight:900;color:var(--gold);font-size:0.9rem;">QR / NFC</span>
                       </div>
-                      <div style="font-size:0.78rem;color:#CBD5E1;margin-top:10px;">تم التعرف على السيارة تلقائياً مع إخفاء بيانات المالك</div>
+                      <div style="font-size:0.78rem;color:#CBD5E1;margin-top:10px;" data-i18n="sl1Foot">تم التعرف على السيارة تلقائياً مع إخفاء بيانات المالك</div>
                     </div>
                   </div>
 
-                  <!-- Slide 2 -->
                   <div class="screen-slide" data-slide="2">
-                    <span class="slide-pill">الخطوة 03 • تنبيه فوري</span>
-                    <h4 style="font-size:1.02rem;font-weight:900;">سبب التواصل والصورة</h4>
+                    <span class="slide-pill" data-i18n="sl2Pill">الخطوة 03 • تنبيه فوري</span>
+                    <h4 style="font-size:1.02rem;font-weight:900;" data-i18n="sl2Title">سبب التواصل والصورة</h4>
                     <div class="slide-box" style="display:flex;flex-direction:column;gap:8px;">
-                      <div style="background:rgba(245,190,24,0.16);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:0.8rem;font-weight:800;">💡 الأنوار مضاءة</div>
-                      <div style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.78rem;color:#CBD5E1;">🚗 السيارة تعيق الخروج</div>
-                      <div style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.76rem;color:#34D399;">📷 صورة توثيق لمرة واحدة فقط</div>
+                      <div style="background:rgba(245,190,24,0.16);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:0.8rem;font-weight:800;" data-i18n="sl2Opt1">💡 الأنوار مضاءة</div>
+                      <div style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.78rem;color:#CBD5E1;" data-i18n="sl2Opt2">🚗 السيارة تعيق الخروج</div>
+                      <div style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.76rem;color:#34D399;" data-i18n="sl2Opt3">📷 صورة توثيق لمرة واحدة فقط</div>
                     </div>
                   </div>
 
-                  <!-- Slide 3 -->
                   <div class="screen-slide" data-slide="3">
-                    <span class="slide-pill">الخطوة 04 • خصوصية تامة</span>
-                    <h4 style="font-size:1.02rem;font-weight:900;">محادثة سرية بدون رقمك</h4>
+                    <span class="slide-pill" data-i18n="sl3Pill">الخطوة 04 • خصوصية تامة</span>
+                    <h4 style="font-size:1.02rem;font-weight:900;" data-i18n="sl3Title">محادثة سرية بدون رقمك</h4>
                     <div class="slide-box" style="display:flex;flex-direction:column;gap:8px;">
-                      <div style="background:#2A2C38;padding:8px 12px;border-radius:12px;font-size:0.78rem;align-self:flex-start;">مرحباً، مصابيح سيارتك مضاءة!</div>
-                      <div style="background:var(--gold);color:#111;padding:8px 12px;border-radius:12px;font-size:0.78rem;font-weight:800;align-self:flex-end;">شكراً لك! سأنزل حالاً 🙏</div>
-                      <div style="font-size:0.7rem;color:#9CA3AF;text-align:center;margin-top:4px;">🔒 رقم هاتفك وهويتك محميان 100%</div>
+                      <div style="background:#2A2C38;padding:8px 12px;border-radius:12px;font-size:0.78rem;align-self:flex-start;" data-i18n="sl3Msg1">مرحباً، مصابيح سيارتك مضاءة!</div>
+                      <div style="background:var(--gold);color:#111;padding:8px 12px;border-radius:12px;font-size:0.78rem;font-weight:800;align-self:flex-end;" data-i18n="sl3Msg2">شكراً لك! سأنزل حالاً 🙏</div>
+                      <div style="font-size:0.7rem;color:#9CA3AF;text-align:center;margin-top:4px;" data-i18n="sl3Foot">🔒 رقم هاتفك وهويتك محميان 100%</div>
                     </div>
                   </div>
                 </div>
@@ -1206,30 +1227,29 @@
     </div>
   </section>
 
-  <!-- Tag Store & Order Section (Real Tag Photos + Connected to Dashboard) -->
+  <!-- Tag Store & Order Section -->
   <section class="block store-section" id="order-tag">
     <div class="container">
       <div class="section-head reveal-up">
-        <div class="eyebrow-pill"><span class="eyebrow-dot"></span> متجر ركنة الرسمي</div>
-        <h2>اختر إصدار التاج المناسب لسيارتك</h2>
-        <p>قارن بين الشكلين الحقيقيين للملصق (QR فقط أو QR + NFC) واختر الأنسب لك — يصلك الطلب مباشرة عبر لوحة التحكم والدفع عند الاستلام.</p>
+        <div class="eyebrow-pill"><span class="eyebrow-dot"></span> <span data-i18n="storeEyebrow">متجر ركنة الرسمي</span></div>
+        <h2 data-i18n="storeTitle">اختر إصدار التاج المناسب لسيارتك</h2>
+        <p data-i18n="storeSub">قارن بين الشكلين الحقيقيين للملصق (QR فقط أو QR + NFC) واختر الأنسب لك — يصلك الطلب مباشرة عبر لوحة التحكم والدفع عند الاستلام.</p>
       </div>
 
-      <!-- Two Tag Options with Real Uploaded Sticker Photos -->
       <div class="tag-compare-grid">
-        <!-- Option 1: QR Only (Vertical Real Sticker) -->
+        <!-- Option 1: QR Only -->
         <div class="tag-option-card reveal-up" id="card-qr" onclick="selectTagOption('qr')">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <span class="tag-badge-top">إصدار QR فقط</span>
-              <span style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);">عملي واقتصادي</span>
+              <span class="tag-badge-top" data-i18n="qrBadge">إصدار QR فقط</span>
+              <span style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);" data-i18n="qrSubBadge">عملي واقتصادي</span>
             </div>
             <div class="tag-visual-stage">
               <div class="real-tag-wrap">
-                <img src="/tag-qr-only.png" alt="ملصق ركنة QR فقط الحقيقي" />
+                <img src="/tag-qr-only.png" alt="Rakna QR Only Tag" />
                 <div class="qr-overlay-vertical">
-                  <svg viewBox="0 0 36 36" width="84%" height="84%" fill="#111115" aria-hidden="true">
-                    <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm10-11h4v4h-4v-4zm6 0h4v2h-4v-2zm-6 6h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v6h-4v-6zm0 8h6v4h-6v-4zm-8 4h6v2h-6v-2z"/>
+                  <svg viewBox="0 0 21 21" width="84%" height="84%" fill="#111115" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zm12-2h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3zM8 0h1v2H8V0zm2 1h2v1h-2V1zm-2 2h2v2H8V3zm3 1h2v2h-2V4zM8 6h1v2H8V6zm2 1h3v1h-3V7zM0 8h2v2H0V8zm3 1h2v1H3V9zm3-1h2v3H6V8zm3 1h3v2H9V9zm4-1h2v2h-2V8zm3 1h2v1h-2V9zm3-1h2v3h-2V8zM1 11h3v1H1v-1zm4 0h2v2H5v-2zm3 1h2v1H8v-1zm3-1h2v2h-2v-2zm3 1h2v1h-2v-1zm3-1h3v2h-3v-2zM8 14h2v2H8v-2zm3 1h2v2h-2v-2zm3-1h3v2h-3v-2zm4 0h3v3h-3v-3zM8 17h3v2H8v-2zm4 1h2v3h-2v-3zm3-1h2v2h-2v-2zm3 1h3v3h-3v-3zM8 20h3v1H8v-1zm7 0h2v1h-2v-1z"/>
                   </svg>
                 </div>
               </div>
@@ -1256,19 +1276,19 @@
           </div>
         </div>
 
-        <!-- Option 2: QR + NFC (Horizontal Real Sticker) -->
+        <!-- Option 2: QR + NFC -->
         <div class="tag-option-card active reveal-up" id="card-nfc" onclick="selectTagOption('nfc')">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <span class="tag-badge-top">الأكثر طلباً • QR + NFC</span>
-              <span style="font-size:0.8rem;font-weight:800;color:var(--gold-dark);">تقنية مزدوجة</span>
+              <span class="tag-badge-top" data-i18n="nfcBadge">الأكثر طلباً • QR + NFC</span>
+              <span style="font-size:0.8rem;font-weight:800;color:var(--gold-dark);" data-i18n="nfcSubBadge">تقنية مزدوجة</span>
             </div>
             <div class="tag-visual-stage">
               <div class="real-tag-wrap" style="width:94%;max-width:390px;">
-                <img src="/tag-qr-nfc.png" alt="ملصق ركنة QR و NFC الحقيقي" style="width:100%;height:auto;" />
+                <img src="/tag-qr-nfc.png" alt="Rakna QR and NFC Tag" style="width:100%;height:auto;" />
                 <div class="qr-overlay-horizontal">
-                  <svg viewBox="0 0 36 36" width="84%" height="84%" fill="#111115" aria-hidden="true">
-                    <path d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zm15-5h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2zm10-11h4v4h-4v-4zm6 0h4v2h-4v-2zm-6 6h2v6h-2v-6zm4 2h4v4h-4v-4zm6-2h4v6h-4v-6zm0 8h6v4h-6v-4zm-8 4h6v2h-6v-2z"/>
+                  <svg viewBox="0 0 21 21" width="84%" height="84%" fill="#111115" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zm12-2h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3zM8 0h1v2H8V0zm2 1h2v1h-2V1zm-2 2h2v2H8V3zm3 1h2v2h-2V4zM8 6h1v2H8V6zm2 1h3v1h-3V7zM0 8h2v2H0V8zm3 1h2v1H3V9zm3-1h2v3H6V8zm3 1h3v2H9V9zm4-1h2v2h-2V8zm3 1h2v1h-2V9zm3-1h2v3h-2V8zM1 11h3v1H1v-1zm4 0h2v2H5v-2zm3 1h2v1H8v-1zm3-1h2v2h-2v-2zm3 1h2v1h-2v-1zm3-1h3v2h-3v-2zM8 14h2v2H8v-2zm3 1h2v2h-2v-2zm3-1h3v2h-3v-2zm4 0h3v3h-3v-3zM8 17h3v2H8v-2zm4 1h2v3h-2v-3zm3-1h2v2h-2v-2zm3 1h3v3h-3v-3zM8 20h3v1H8v-1zm7 0h2v1h-2v-1z"/>
                   </svg>
                 </div>
               </div>
@@ -1296,40 +1316,40 @@
         </div>
       </div>
 
-      <!-- Direct Order Form (Linked to Dashboard COD Orders) -->
+      <!-- Direct Order Form -->
       <div class="order-box reveal-up">
         <div class="order-grid">
           <form id="orderForm" onsubmit="submitTagOrder(event)">
-            <h3 style="font-size:1.3rem;font-weight:900;margin-bottom:6px;">بيانات التوصيل (الدفع عند الاستلام)</h3>
-            <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:18px;">
+            <h3 style="font-size:1.3rem;font-weight:900;margin-bottom:6px;" data-i18n="formTitle">بيانات التوصيل (الدفع عند الاستلام)</h3>
+            <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:18px;" data-i18n="formSub">
               يسجل طلبك مباشرة في نظام ركنة وسيتواصل معك فريق التوصيل لتأكيد الموعد.
             </p>
 
             <div class="form-grid">
               <div class="field">
-                <label for="recipientName">الاسم بالكامل</label>
-                <input id="recipientName" type="text" required placeholder="مثال: أحمد محمد" />
+                <label for="recipientName" data-i18n="lblName">الاسم بالكامل</label>
+                <input id="recipientName" type="text" required placeholder="مثال: أحمد محمد" data-i18n-ph="phName" />
               </div>
               <div class="field">
-                <label for="phone">رقم الهاتف (واتساب)</label>
+                <label for="phone" data-i18n="lblPhone">رقم الهاتف (واتساب)</label>
                 <input id="phone" type="tel" required placeholder="010xxxxxxxx" />
               </div>
               <div class="field">
-                <label for="governorate">المحافظة</label>
+                <label for="governorate" data-i18n="lblGov">المحافظة</label>
                 <select id="governorate" required onchange="updateSummary()">
                   <option value="">جاري تحميل المحافظات...</option>
                 </select>
               </div>
               <div class="field">
-                <label for="tagChoiceSelect">نوع التاج المختار</label>
+                <label for="tagChoiceSelect" data-i18n="lblTagChoice">نوع التاج المختار</label>
                 <select id="tagChoiceSelect" onchange="selectTagOption(this.value)">
                   <option value="nfc">ملصق ركنة الأصلي (QR + NFC)</option>
                   <option value="qr">ملصق ركنة QR فقط</option>
                 </select>
               </div>
               <div class="field full">
-                <label for="addressDetails">العنوان بالتفصيل</label>
-                <textarea id="addressDetails" rows="2" required placeholder="المدينة، الشارع، رقم العمارة، علامة مميزة..."></textarea>
+                <label for="addressDetails" data-i18n="lblAddress">العنوان بالتفصيل</label>
+                <textarea id="addressDetails" rows="2" required placeholder="المدينة، الشارع، رقم العمارة، علامة مميزة..." data-i18n-ph="phAddress"></textarea>
               </div>
             </div>
 
@@ -1337,11 +1357,11 @@
           </form>
 
           <div class="summary-card">
-            <h4 style="font-size:1.05rem;font-weight:900;margin-bottom:4px;">ملخص الطلب</h4>
+            <h4 style="font-size:1.05rem;font-weight:900;margin-bottom:4px;" data-i18n="sumTitle">ملخص الطلب</h4>
             <p id="summaryProductName" style="font-size:0.84rem;color:#CBD5E1;">ملصق ركنة الأصلي (QR + NFC)</p>
 
             <div class="qty-row">
-              <span style="font-weight:700;font-size:0.9rem;">الكمية</span>
+              <span style="font-weight:700;font-size:0.9rem;" data-i18n="sumQty">الكمية</span>
               <div class="qty-ctrl">
                 <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
                 <strong id="qtyVal">1</strong>
@@ -1350,23 +1370,23 @@
             </div>
 
             <div class="summary-line">
-              <span>سعر التاج</span>
+              <span data-i18n="sumTagPrice">سعر التاج</span>
               <strong id="summarySubtotal">150 ج.م</strong>
             </div>
             <div class="summary-line">
-              <span>مصاريف الشحن</span>
+              <span data-i18n="sumShipping">مصاريف الشحن</span>
               <strong id="summaryShipping">50 ج.م</strong>
             </div>
             <div class="summary-line" id="summaryDeliveryRow" style="display:none;">
-              <span>مدة التوصيل</span>
+              <span data-i18n="sumDelivery">مدة التوصيل</span>
               <strong id="summaryDelivery">2-3 أيام</strong>
             </div>
             <div class="summary-total">
-              <span>الإجمالي</span>
+              <span data-i18n="sumTotal">الإجمالي</span>
               <span id="summaryTotal">200 ج.م</span>
             </div>
 
-            <button type="submit" form="orderForm" id="submitOrderBtn" class="btn-pill btn-gold" style="width:100%;margin-top:18px;padding:13px;">
+            <button type="submit" form="orderForm" id="submitOrderBtn" class="btn-pill btn-gold" style="width:100%;margin-top:18px;padding:13px;" data-i18n="submitBtn">
               تأكيد الطلب الآن (دفع عند الاستلام)
             </button>
           </div>
@@ -1375,51 +1395,42 @@
     </div>
   </section>
 
-  <!-- Modern Dark Footer with Continuous Marquee (Video Ending) -->
+  <!-- Clean Dark Footer (Marquee Removed) -->
   <footer>
-    <div class="marquee-wrap">
-      <div class="marquee-track">
-        <div>اركن بأمان • <span class="gold">تواصل بذكاء</span> • خصوصية 100%</div>
-        <div>اركن بأمان • <span class="gold">تواصل بذكاء</span> • خصوصية 100%</div>
-        <div>اركن بأمان • <span class="gold">تواصل بذكاء</span> • خصوصية 100%</div>
-        <div>اركن بأمان • <span class="gold">تواصل بذكاء</span> • خصوصية 100%</div>
-      </div>
-    </div>
-
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
           <div class="brand" style="margin-bottom:10px;">
-            <img src="/rakna_applogo.png" alt="ركنة" />
-            <span>ركنة | Rakna</span>
+            <img src="/rakna_applogo.png" alt="Rakna" />
+            <span><span data-i18n="brandAr">ركنة</span> | Rakna</span>
           </div>
-          <p style="color:#9CA3AF;font-size:0.9rem;max-width:340px;">
+          <p style="color:#9CA3AF;font-size:0.9rem;max-width:340px;" data-i18n="footDesc">
             المنظومة الذكية الأولى في مصر والوطن العربي للتواصل الآمن مع ملاك المركبات عبر ملصقات QR وNFC.
           </p>
         </div>
         <div class="footer-col">
-          <h4>روابط سريعة</h4>
+          <h4 data-i18n="footLinksTitle">روابط سريعة</h4>
           <ul>
-            <li><a href="#features">المميزات</a></li>
-            <li><a href="#how-it-works">كيف يعمل النظام</a></li>
-            <li><a href="#order-tag">شراء التاج</a></li>
-            <li><a href="/privacy">سياسة الخصوصية</a></li>
-            <li><a href="/terms">شروط الاستخدام</a></li>
+            <li><a href="#features" data-i18n="navFeatures">المميزات</a></li>
+            <li><a href="#how-it-works" data-i18n="navHow">كيف يعمل النظام</a></li>
+            <li><a href="#order-tag" data-i18n="navOrder">شراء التاج</a></li>
+            <li><a href="/privacy" data-i18n="footPrivacy">سياسة الخصوصية</a></li>
+            <li><a href="/terms" data-i18n="footTerms">شروط الاستخدام</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>التواصل والدعم</h4>
+          <h4 data-i18n="footSupportTitle">التواصل والدعم</h4>
           <ul>
             <li><a href="mailto:raknaofficial@gmail.com">raknaofficial@gmail.com</a></li>
-            <li><a href="https://apps.apple.com/app/id6849314316" target="_blank" rel="noopener noreferrer">تطبيق iOS على App Store</a></li>
-            <li>تطبيق Android قريباً على Google Play</li>
+            <li><a href="https://apps.apple.com/app/id6849314316" target="_blank" rel="noopener noreferrer" data-i18n="footIos">تطبيق iOS على App Store</a></li>
+            <li data-i18n="footAndroid">تطبيق Android قريباً على Google Play</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="yearNow"></span> ركنة (Rakna). جميع الحقوق محفوظة.</span>
-        <span>خصوصية 100% • صُنع لحماية سيارتك</span>
+        <span>© <span id="yearNow"></span> <span data-i18n="footCopy">ركنة (Rakna). جميع الحقوق محفوظة.</span></span>
+        <span data-i18n="footTagline">خصوصية 100% • صُنع لحماية سيارتك</span>
       </div>
     </div>
   </footer>
@@ -1427,7 +1438,244 @@
   <script>
     document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-    // 0. Scroll-Driven Background & Progress Bar (60fps rAF)
+    // ── Language Dictionary (Arabic / English) ──
+    let currentLang = localStorage.getItem('rakna_lang') === 'en' ? 'en' : 'ar';
+    const i18n = {
+      ar: {
+        brandAr: 'ركنة',
+        navFeatures: 'المميزات',
+        navHow: 'كيف يعمل',
+        navOrder: 'اطلب التاج',
+        navDownload: 'حمل التطبيق',
+        navCta: 'اطلب التاج الآن',
+        heroEyebrow: 'تواصل فوري لحماية سيارتك • خصوصية 100%',
+        heroTitle: 'اركن سيارتك بأمان، وتواصل معك في ثوانٍ <span>دون كشف رقمك</span>',
+        heroSub: 'ملصقات <strong>ركنة الذكية (QR و NFC)</strong> تتيح لأي شخص تنبيهك فوراً عند وجود مشكلة في الركنة أو الأنوار أو الطوارئ عبر إشعار فوري وصورة تُعرض لمرة واحدة، مع إخفاء هويتك ورقم هاتفك تماماً.',
+        appStoreSub: 'حمّل التطبيق الآن على',
+        googlePlaySub: 'قريباً على',
+        googleSoonAlert: 'تطبيق ركنة قيد المراجعة على Google Play وسيتوفر قريباً جداً! يمكنك طلب التاج الآن أو التحميل على iPhone.',
+        f1Title: 'خصوصية Zero-Knowledge',
+        f1Desc: 'رقمك واسمك مخفيان تماماً عن أي مُبلّغ',
+        f2Title: 'تنبيه فوري خلال ثوانٍ',
+        f2Desc: 'إشعار مباشر مع صورة تُعرض لمرة واحدة',
+        f3Title: 'مسح QR و NFC سريع',
+        f3Desc: 'يعمل بكاميرا الهاتف أو بتقنية NFC',
+        f4Title: 'تحكم كامل في التاج',
+        f4Desc: 'فعّل أو أوقف التاج مؤقتاً من التطبيق',
+        phoneWelcome: 'مرحباً بك في ركنة',
+        phoneOnline: '● متصل',
+        phoneMyCar: 'سيارتي المفضلة',
+        phoneTagActive: 'Tag نشط',
+        phoneAlertTitle: 'تنبيه جديد على سيارتك',
+        phoneAlertDesc: 'الأنوار مضاءة • تم إرسال صورة لمرة واحدة',
+        howEyebrow: 'تجربة تفاعلية ذكية',
+        howTitle: 'شاهد كيف يحمي ركنة سيارتك خطوة بخطوة',
+        howSub: 'مرّر للأسفل أو اضغط على أي خطوة لمشاهدة الشاشة تتحرك وتستعرض المميزات الحقيقية.',
+        s1Title: 'اختر التاج واربطه بسيارتك',
+        s1Desc: 'اطلب ملصق QR فقط أو ملصق QR + NFC، وبمجرد وصوله امسح كود التفعيل داخل التطبيق لربطه بسيارتك في 10 ثوانٍ.',
+        s2Title: 'مسح فوري بـ QR أو NFC',
+        s2Desc: 'أي شخص يحتاج للتواصل معك يوجه كاميرا الهاتف نحو الملصق أو يقرب هاتفه من شريحة NFC، بدون أي تطبيق إضافي أو معرفة رقمك.',
+        s3Title: 'تنبيه فوري + صورة لمرة واحدة',
+        s3Desc: 'يختار المُبلّغ سبب التواصل (الأنوار مضاءة، السيارة مغلقة عليه، طوارئ) ويمكنه إرفاق صورة فورية تُعرض لك لمرة واحدة فقط.',
+        s4Title: 'محادثة آمنة وتحكم كامل',
+        s4Desc: 'تواصل مع المُبلّغ عبر شات مجهول الهوية، أو أوقف التاج مؤقتاً بضغطة زر في أي وقت، مع متابعة تذكيرات الصيانة الدورية.',
+        sl0Pill: 'الخطوة 01 • ربط المركبة',
+        sl0Title: 'تفعيل ملصق ركنة',
+        sl0Car: 'سيارتي',
+        sl0Active: '● مفعّل',
+        sl0Foot: 'تم ربط الملصق بنجاح • جاهز لاستقبال التنبيهات',
+        sl1Pill: 'الخطوة 02 • مسح الملصق',
+        sl1Title: 'مسح QR أو NFC',
+        sl1Foot: 'تم التعرف على السيارة تلقائياً مع إخفاء بيانات المالك',
+        sl2Pill: 'الخطوة 03 • تنبيه فوري',
+        sl2Title: 'سبب التواصل والصورة',
+        sl2Opt1: '💡 الأنوار مضاءة',
+        sl2Opt2: '🚗 السيارة تعيق الخروج',
+        sl2Opt3: '📷 صورة توثيق لمرة واحدة فقط',
+        sl3Pill: 'الخطوة 04 • خصوصية تامة',
+        sl3Title: 'محادثة سرية بدون رقمك',
+        sl3Msg1: 'مرحباً، مصابيح سيارتك مضاءة!',
+        sl3Msg2: 'شكراً لك! سأنزل حالاً 🙏',
+        sl3Foot: '🔒 رقم هاتفك وهويتك محميان 100%',
+        storeEyebrow: 'متجر ركنة الرسمي',
+        storeTitle: 'اختر إصدار التاج المناسب لسيارتك',
+        storeSub: 'قارن بين الشكلين الحقيقيين للملصق (QR فقط أو QR + NFC) واختر الأنسب لك — يصلك الطلب مباشرة عبر لوحة التحكم والدفع عند الاستلام.',
+        qrBadge: 'إصدار QR فقط',
+        qrSubBadge: 'عملي واقتصادي',
+        nfcBadge: 'الأكثر طلباً • QR + NFC',
+        nfcSubBadge: 'تقنية مزدوجة',
+        selectBtn: 'اختر هذا التاج',
+        selectedBtn: 'مختار حالياً ✓',
+        formTitle: 'بيانات التوصيل (الدفع عند الاستلام)',
+        formSub: 'يسجل طلبك مباشرة في نظام ركنة وسيتواصل معك فريق التوصيل لتأكيد الموعد.',
+        lblName: 'الاسم بالكامل',
+        phName: 'مثال: أحمد محمد',
+        lblPhone: 'رقم الهاتف (واتساب)',
+        lblGov: 'المحافظة',
+        lblTagChoice: 'نوع التاج المختار',
+        lblAddress: 'العنوان بالتفصيل',
+        phAddress: 'المدينة، الشارع، رقم العمارة، علامة مميزة...',
+        sumTitle: 'ملخص الطلب',
+        sumQty: 'الكمية',
+        sumTagPrice: 'سعر التاج',
+        sumShipping: 'مصاريف الشحن',
+        sumDelivery: 'مدة التوصيل',
+        sumTotal: 'الإجمالي',
+        submitBtn: 'تأكيد الطلب الآن (دفع عند الاستلام)',
+        submittingBtn: 'جاري تسجيل الطلب...',
+        currency: 'ج.م',
+        footDesc: 'المنظومة الذكية الأولى في مصر والوطن العربي للتواصل الآمن مع ملاك المركبات عبر ملصقات QR وNFC.',
+        footLinksTitle: 'روابط سريعة',
+        footPrivacy: 'سياسة الخصوصية',
+        footTerms: 'شروط الاستخدام',
+        footSupportTitle: 'التواصل والدعم',
+        footIos: 'تطبيق iOS على App Store',
+        footAndroid: 'تطبيق Android قريباً على Google Play',
+        footCopy: 'ركنة (Rakna). جميع الحقوق محفوظة.',
+        footTagline: 'خصوصية 100% • صُنع لحماية سيارتك',
+        defaultQrName: 'ملصق ركنة QR فقط',
+        defaultQrSub: 'ملصق زجاج أمامي مقاوم للشمس والمياه يعمل بمسح كاميرا الهاتف مباشرة.',
+        defaultQrFeats: ['رمز QR عالي الوضوح سريع القراءة بأي كاميرا', 'لاصق 3M قوي مقاوم لحرارة الشمس والمياه', 'خصوصية 100% وإيقاف/تشغيل فوري من التطبيق'],
+        defaultNfcName: 'ملصق ركنة الأصلي (QR + NFC)',
+        defaultNfcSub: 'شريحة NFC فائقة السرعة + رمز QR محمي بطبقة مقاومة للخدش والشمس.',
+        defaultNfcFeats: ['شريحة NFC مدمجة لقراءة فورية بمجرد لمس الهاتف', 'رمز QR احتياطي محمي بطبقة مضادة للخدش', 'مقاوم للماء وحرارة الشمس ولاصق 3M قوي'],
+      },
+      en: {
+        brandAr: 'Rakna',
+        navFeatures: 'Features',
+        navHow: 'How It Works',
+        navOrder: 'Order Tag',
+        navDownload: 'Download',
+        navCta: 'Order Tag Now',
+        heroEyebrow: 'Instant Vehicle Alerts • 100% Privacy',
+        heroTitle: 'Park Safely & Get Reached in Seconds <span>Without Exposing Your Number</span>',
+        heroSub: '<strong>Rakna Smart Tags (QR & NFC)</strong> let anyone alert you instantly about parking issues, lights left on, or emergencies via a live push alert and a one-time photo—while keeping your phone number and identity 100% private.',
+        appStoreSub: 'Download on the',
+        googlePlaySub: 'Coming Soon on',
+        googleSoonAlert: 'Rakna for Android is currently under Google Play review and will be available very soon! You can order your tag now or download on iOS.',
+        f1Title: 'Zero-Knowledge Privacy',
+        f1Desc: 'Your phone number & identity stay 100% hidden',
+        f2Title: 'Instant Alert in Seconds',
+        f2Desc: 'Real-time notification with one-time photo proof',
+        f3Title: 'Fast QR & NFC Scan',
+        f3Desc: 'Works with any phone camera or NFC tap',
+        f4Title: 'Full Tag Control',
+        f4Desc: 'Activate or pause your tag anytime in-app',
+        phoneWelcome: 'Welcome to Rakna',
+        phoneOnline: '● Connected',
+        phoneMyCar: 'My Favorite Car',
+        phoneTagActive: 'Tag Active',
+        phoneAlertTitle: 'New Alert on Your Car',
+        phoneAlertDesc: 'Headlights are on • One-time photo sent',
+        howEyebrow: 'Interactive Smart Experience',
+        howTitle: 'See How Rakna Protects Your Car Step by Step',
+        howSub: 'Scroll down or click any step to watch the screen transition through the real flow.',
+        s1Title: 'Choose & Link Your Tag',
+        s1Desc: 'Order either the QR-only sticker or QR + NFC tag, then scan its activation code in the Rakna app to link it to your car in 10 seconds.',
+        s2Title: 'Instant QR or NFC Scan',
+        s2Desc: 'Anyone needing to reach you simply points their camera at the QR code or taps NFC—no extra app needed and no phone number shared.',
+        s3Title: 'Instant Alert + One-Time Photo',
+        s3Desc: 'The reporter picks a reason (lights on, blocked exit, emergency) and can snap a one-time camera photo for instant verification.',
+        s4Title: 'Private Chat & Full Control',
+        s4Desc: 'Reply through an anonymous two-way chat, pause or resume your tag anytime, and track car maintenance reminders.',
+        sl0Pill: 'STEP 01 • LINK VEHICLE',
+        sl0Title: 'Activate Rakna Tag',
+        sl0Car: 'My Car',
+        sl0Active: '● Active',
+        sl0Foot: 'Tag linked successfully • Ready for alerts',
+        sl1Pill: 'STEP 02 • SCAN TAG',
+        sl1Title: 'QR or NFC Detection',
+        sl1Foot: 'Car recognized instantly with owner privacy protected',
+        sl2Pill: 'STEP 03 • INSTANT ALERT',
+        sl2Title: 'Reason & Photo Proof',
+        sl2Opt1: '💡 Headlights left on',
+        sl2Opt2: '🚗 Blocking the driveway',
+        sl2Opt3: '📷 One-time camera photo proof',
+        sl3Pill: 'STEP 04 • ZERO-KNOWLEDGE',
+        sl3Title: 'Anonymous Private Chat',
+        sl3Msg1: 'Hi, your car headlights are on!',
+        sl3Msg2: 'Thanks! Coming right down 🙏',
+        sl3Foot: '🔒 Your phone & identity are 100% protected',
+        storeEyebrow: 'Official Rakna Store',
+        storeTitle: 'Choose the Right Tag Edition for Your Car',
+        storeSub: 'Compare the two real Rakna sticker designs (QR Only vs QR + NFC) and place your Cash-on-Delivery order directly.',
+        qrBadge: 'QR Only Edition',
+        qrSubBadge: 'Practical & Value',
+        nfcBadge: 'Best Seller • QR + NFC',
+        nfcSubBadge: 'Dual Technology',
+        selectBtn: 'Select This Tag',
+        selectedBtn: 'Selected ✓',
+        formTitle: 'Delivery Details (Cash on Delivery)',
+        formSub: 'Your order is sent directly to Rakna dispatch and our team will contact you to confirm delivery.',
+        lblName: 'Full Name',
+        phName: 'e.g. Ahmed Mohamed',
+        lblPhone: 'Phone Number (WhatsApp)',
+        lblGov: 'Governorate',
+        lblTagChoice: 'Selected Tag Edition',
+        lblAddress: 'Full Address',
+        phAddress: 'City, street, building number, landmark...',
+        sumTitle: 'Order Summary',
+        sumQty: 'Quantity',
+        sumTagPrice: 'Tag Price',
+        sumShipping: 'Shipping Fee',
+        sumDelivery: 'Estimated Delivery',
+        sumTotal: 'Total',
+        submitBtn: 'Confirm Order (Cash on Delivery)',
+        submittingBtn: 'Submitting order...',
+        currency: 'EGP',
+        footDesc: 'The first smart vehicle communication platform in Egypt & the Arab world powered by QR & NFC tags.',
+        footLinksTitle: 'Quick Links',
+        footPrivacy: 'Privacy Policy',
+        footTerms: 'Terms of Use',
+        footSupportTitle: 'Support & Apps',
+        footIos: 'iOS App on App Store',
+        footAndroid: 'Android App Coming Soon on Google Play',
+        footCopy: 'Rakna. All rights reserved.',
+        footTagline: '100% Privacy • Built to protect your car',
+        defaultQrName: 'Rakna QR-Only Tag',
+        defaultQrSub: 'Weatherproof windshield sticker scanned directly by any phone camera.',
+        defaultQrFeats: ['High-contrast QR code readable by any camera', 'Strong 3M adhesive resistant to sun & water', '100% privacy with instant pause/resume in-app'],
+        defaultNfcName: 'Rakna Original Tag (QR + NFC)',
+        defaultNfcSub: 'Ultra-fast NFC chip + scratch-resistant QR code for instant tap or scan.',
+        defaultNfcFeats: ['Built-in NFC chip for instant tap-to-alert', 'Backup QR code with anti-scratch protection', 'Water & heat resistant with strong 3M adhesive'],
+      }
+    };
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ar';
+      localStorage.setItem('rakna_lang', currentLang);
+      const t = i18n[currentLang];
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (t[key] !== undefined) el.setAttribute('placeholder', t[key]);
+      });
+
+      renderProductCards();
+      selectTagOption(selectedKey);
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+    }
+
+    function showGoogleSoon() {
+      alert(i18n[currentLang].googleSoonAlert);
+    }
+
+    // 0. Scroll-Driven Background & Progress Bar
     const bgGrid = document.getElementById('bgGrid');
     const bgOrb1 = document.getElementById('bgOrb1');
     const bgOrb2 = document.getElementById('bgOrb2');
@@ -1462,14 +1710,12 @@
     // 1. Scroll-Reveal Observer
     const revealObs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
       });
     }, { threshold: 0.14 });
     document.querySelectorAll('.reveal-up, .reveal-scale').forEach((el) => revealObs.observe(el));
 
-    // 2. Hero Mouse Parallax (subtle depth like video)
+    // 2. Hero Mouse Parallax
     const heroStage = document.getElementById('heroStage');
     if (heroStage && window.innerWidth > 960) {
       heroStage.addEventListener('mousemove', (e) => {
@@ -1510,65 +1756,70 @@
     }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.1 });
     stepCards.forEach((card) => stepObserver.observe(card));
 
-    // 4. Live Store & Order Logic (Connected to Dashboard)
+    // 4. Live Store & Order Logic
     const API_BASE = '/api/v1';
     let selectedKey = 'nfc';
     let quantity = 1;
     let governoratesList = [];
 
     const tagCatalog = {
-      qr: {
-        id: null,
-        name: 'ملصق ركنة QR فقط',
-        subtitle: 'ملصق زجاج أمامي مقاوم للشمس والمياه يعمل بمسح كاميرا الهاتف مباشرة.',
-        price: 100,
-        oldPrice: null,
-        features: [
-          'رمز QR عالي الوضوح سريع القراءة بأي كاميرا',
-          'لاصق 3M قوي مقاوم لحرارة الشمس والمياه',
-          'خصوصية 100% وإيقاف/تشغيل فوري من التطبيق'
-        ]
-      },
-      nfc: {
-        id: null,
-        name: 'ملصق ركنة الأصلي (QR + NFC)',
-        subtitle: 'شريحة NFC فائقة السرعة + رمز QR محمي بطبقة مقاومة للخدش والشمس.',
-        price: 150,
-        oldPrice: 200,
-        features: [
-          'شريحة NFC مدمجة لقراءة فورية بمجرد لمس الهاتف',
-          'رمز QR احتياطي محمي بطبقة مضادة للخدش',
-          'مقاوم للماء وحرارة الشمس ولاصق 3M قوي'
-        ]
-      }
+      qr: { id: null, price: 100, oldPrice: null, remote: null },
+      nfc: { id: null, price: 150, oldPrice: 200, remote: null }
     };
 
-    function renderProductCards() {
-      ['qr', 'nfc'].forEach((key) => {
-        const item = tagCatalog[key];
-        document.getElementById(`${key}-title`).textContent = item.name;
-        document.getElementById(`${key}-subtitle`).textContent = item.subtitle;
-        document.getElementById(`${key}-price`).textContent = `${item.price} ج.م`;
-        const oldEl = document.getElementById(`${key}-old-price`);
-        oldEl.textContent = (item.oldPrice && item.oldPrice > item.price) ? `${item.oldPrice} ج.م` : '';
+    function getProductDisplay(key) {
+      const t = i18n[currentLang];
+      const item = tagCatalog[key];
+      const r = item.remote;
+      if (currentLang === 'en') {
+        return {
+          name: (r && r.nameEn) || (key === 'nfc' ? t.defaultNfcName : t.defaultQrName),
+          subtitle: (r && r.subtitleEn) || (key === 'nfc' ? t.defaultNfcSub : t.defaultQrSub),
+          price: item.price,
+          oldPrice: item.oldPrice,
+          features: (r && Array.isArray(r.featuresEn) && r.featuresEn.length)
+            ? r.featuresEn
+            : (key === 'nfc' ? t.defaultNfcFeats : t.defaultQrFeats),
+        };
+      }
+      return {
+        name: (r && r.name) || (key === 'nfc' ? t.defaultNfcName : t.defaultQrName),
+        subtitle: (r && r.subtitle) || (key === 'nfc' ? t.defaultNfcSub : t.defaultQrSub),
+        price: item.price,
+        oldPrice: item.oldPrice,
+        features: (r && Array.isArray(r.features) && r.features.length)
+          ? r.features
+          : (key === 'nfc' ? t.defaultNfcFeats : t.defaultQrFeats),
+      };
+    }
 
-        if (Array.isArray(item.features) && item.features.length > 0) {
-          document.getElementById(`${key}-features`).innerHTML = item.features
-            .slice(0, 4)
-            .map((f) => `<li>${f}</li>`)
-            .join('');
-        }
+    function renderProductCards() {
+      const cur = i18n[currentLang].currency;
+      ['qr', 'nfc'].forEach((key) => {
+        const d = getProductDisplay(key);
+        document.getElementById(`${key}-title`).textContent = d.name;
+        document.getElementById(`${key}-subtitle`).textContent = d.subtitle;
+        document.getElementById(`${key}-price`).textContent = `${d.price} ${cur}`;
+        const oldEl = document.getElementById(`${key}-old-price`);
+        oldEl.textContent = (d.oldPrice && d.oldPrice > d.price) ? `${d.oldPrice} ${cur}` : '';
+        document.getElementById(`${key}-features`).innerHTML = d.features
+          .slice(0, 4)
+          .map((f) => `<li>${f}</li>`)
+          .join('');
       });
 
       const selectEl = document.getElementById('tagChoiceSelect');
-      selectEl.options[0].text = `${tagCatalog.nfc.name} (${tagCatalog.nfc.price} ج.م)`;
-      selectEl.options[1].text = `${tagCatalog.qr.name} (${tagCatalog.qr.price} ج.م)`;
+      const dNfc = getProductDisplay('nfc');
+      const dQr = getProductDisplay('qr');
+      selectEl.options[0].text = `${dNfc.name} (${dNfc.price} ${cur})`;
+      selectEl.options[1].text = `${dQr.name} (${dQr.price} ${cur})`;
       updateSummary();
     }
 
     function selectTagOption(key) {
       selectedKey = key === 'qr' ? 'qr' : 'nfc';
       document.getElementById('tagChoiceSelect').value = selectedKey;
+      const t = i18n[currentLang];
 
       const cardQr = document.getElementById('card-qr');
       const cardNfc = document.getElementById('card-nfc');
@@ -1579,16 +1830,16 @@
         cardQr.classList.add('active');
         cardNfc.classList.remove('active');
         btnQr.className = 'btn-pill btn-gold';
-        btnQr.textContent = 'مختار حالياً ✓';
+        btnQr.textContent = t.selectedBtn;
         btnNfc.className = 'btn-pill btn-outline';
-        btnNfc.textContent = 'اختر هذا التاج';
+        btnNfc.textContent = t.selectBtn;
       } else {
         cardNfc.classList.add('active');
         cardQr.classList.remove('active');
         btnNfc.className = 'btn-pill btn-gold';
-        btnNfc.textContent = 'مختار حالياً ✓';
+        btnNfc.textContent = t.selectedBtn;
         btnQr.className = 'btn-pill btn-outline';
-        btnQr.textContent = 'اختر هذا التاج';
+        btnQr.textContent = t.selectBtn;
       }
       updateSummary();
     }
@@ -1600,17 +1851,18 @@
     }
 
     function updateSummary() {
-      const product = tagCatalog[selectedKey];
+      const cur = i18n[currentLang].currency;
+      const d = getProductDisplay(selectedKey);
       const govName = document.getElementById('governorate').value;
       const gov = governoratesList.find((g) => g.nameAr === govName);
       const shipping = gov ? Number(gov.shippingFee || 0) : 50;
-      const subtotal = Number(product.price) * quantity;
+      const subtotal = Number(d.price) * quantity;
       const total = subtotal + shipping;
 
-      document.getElementById('summaryProductName').textContent = product.name;
-      document.getElementById('summarySubtotal').textContent = `${subtotal} ج.م`;
-      document.getElementById('summaryShipping').textContent = `${shipping} ج.م`;
-      document.getElementById('summaryTotal').textContent = `${total} ج.م`;
+      document.getElementById('summaryProductName').textContent = d.name;
+      document.getElementById('summarySubtotal').textContent = `${subtotal} ${cur}`;
+      document.getElementById('summaryShipping').textContent = `${shipping} ${cur}`;
+      document.getElementById('summaryTotal').textContent = `${total} ${cur}`;
 
       const deliveryRow = document.getElementById('summaryDeliveryRow');
       if (gov && gov.deliveryDays) {
@@ -1632,26 +1884,36 @@
           const prodData = await prodRes.json();
           const products = Array.isArray(prodData.products) ? prodData.products.filter((p) => p.inStock !== false) : [];
           products.forEach((p) => {
-            const text = `${p.name || ''} ${p.subtitle || ''} ${p.badgeText || ''}`.toLowerCase();
             let parsedFeatures = [];
             if (Array.isArray(p.features)) parsedFeatures = p.features;
             else if (typeof p.features === 'string') {
               try { parsedFeatures = JSON.parse(p.features); } catch (_) {}
             }
-
-            const mapped = {
+            const text = `${p.name || ''} ${p.subtitle || ''} ${p.badgeText || ''} ${parsedFeatures.join(' ')}`.toLowerCase();
+            const remoteObj = {
               id: p.id,
               name: p.name,
+              nameEn: p.nameEn || null,
               subtitle: p.subtitle || '',
-              price: Number(p.price || 150),
-              oldPrice: p.oldPrice ? Number(p.oldPrice) : null,
+              subtitleEn: p.subtitleEn || null,
               features: parsedFeatures,
+              featuresEn: Array.isArray(p.featuresEn) ? p.featuresEn : null,
             };
 
             if (text.includes('nfc')) {
-              tagCatalog.nfc = { ...tagCatalog.nfc, ...mapped, features: parsedFeatures.length ? parsedFeatures : tagCatalog.nfc.features };
+              tagCatalog.nfc = {
+                id: p.id,
+                price: Number(p.price || 150),
+                oldPrice: p.oldPrice ? Number(p.oldPrice) : null,
+                remote: remoteObj,
+              };
             } else {
-              tagCatalog.qr = { ...tagCatalog.qr, ...mapped, features: parsedFeatures.length ? parsedFeatures : tagCatalog.qr.features };
+              tagCatalog.qr = {
+                id: p.id,
+                price: Number(p.price || 100),
+                oldPrice: p.oldPrice ? Number(p.oldPrice) : null,
+                remote: remoteObj,
+              };
             }
           });
           renderProductCards();
@@ -1663,10 +1925,10 @@
           const govSelect = document.getElementById('governorate');
           if (governoratesList.length > 0) {
             govSelect.innerHTML = governoratesList
-              .map((g) => `<option value="${g.nameAr}">${g.nameAr} (شحن ${g.shippingFee} ج.م)</option>`)
+              .map((g) => `<option value="${g.nameAr}">${g.nameAr} (${g.shippingFee} ${i18n[currentLang].currency})</option>`)
               .join('');
           } else {
-            govSelect.innerHTML = '<option value="القاهرة">القاهرة (شحن 50 ج.م)</option><option value="الجيزة">الجيزة (شحن 50 ج.م)</option>';
+            govSelect.innerHTML = '<option value="القاهرة">القاهرة (50)</option><option value="الجيزة">الجيزة (50)</option>';
           }
           updateSummary();
         }
@@ -1683,6 +1945,7 @@
       feedback.textContent = '';
 
       const product = tagCatalog[selectedKey];
+      const display = getProductDisplay(selectedKey);
       const recipientName = document.getElementById('recipientName').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const governorate = document.getElementById('governorate').value.trim();
@@ -1693,7 +1956,7 @@
       const totalPrice = (Number(product.price) * quantity) + shipping;
 
       btn.disabled = true;
-      btn.textContent = 'جاري تسجيل الطلب...';
+      btn.textContent = i18n[currentLang].submittingBtn;
 
       try {
         const res = await fetch(`${API_BASE}/store/orders`, {
@@ -1708,7 +1971,7 @@
             items: [
               {
                 productId: product.id,
-                productName: product.name,
+                productName: display.name,
                 unitPrice: product.price,
                 quantity,
               }
@@ -1720,24 +1983,27 @@
         if (res.ok && data.success) {
           const orderNum = data.order?.orderNumber || '';
           feedback.className = 'order-feedback success';
-          feedback.textContent = `تم تسجيل طلبك ${orderNum} بنجاح! سيتواصل معك فريق التوصيل قريباً لتأكيد الشحن.`;
+          feedback.textContent = currentLang === 'en'
+            ? `Order ${orderNum} placed successfully! Our delivery team will contact you soon.`
+            : `تم تسجيل طلبك ${orderNum} بنجاح! سيتواصل معك فريق التوصيل قريباً لتأكيد الشحن.`;
           document.getElementById('orderForm').reset();
           quantity = 1;
           document.getElementById('qtyVal').textContent = '1';
           updateSummary();
         } else {
           feedback.className = 'order-feedback error';
-          feedback.textContent = data.message || 'تعذر إرسال الطلب، تأكد من البيانات وحاول مرة أخرى.';
+          feedback.textContent = data.message || (currentLang === 'en' ? 'Failed to place order.' : 'تعذر إرسال الطلب، تأكد من البيانات وحاول مرة أخرى.');
         }
       } catch (err) {
         feedback.className = 'order-feedback error';
-        feedback.textContent = 'حدث خطأ في الاتصال بالخادم، يرجى المحاولة مرة أخرى.';
+        feedback.textContent = currentLang === 'en' ? 'Connection error, please try again.' : 'حدث خطأ في الاتصال بالخادم، يرجى المحاولة مرة أخرى.';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'تأكيد الطلب الآن (دفع عند الاستلام)';
+        btn.textContent = i18n[currentLang].submitBtn;
       }
     }
 
+    applyLanguage(currentLang);
     loadStoreData();
   </script>
 </body>
