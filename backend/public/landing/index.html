@@ -555,6 +555,21 @@
       font-weight: 900;
       flex-shrink: 0;
     }
+    .float-icon svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+    .inline-svg-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .inline-svg-row svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
     .float-title { font-size: 0.88rem; font-weight: 800; color: var(--ink); }
     .float-desc { font-size: 0.76rem; color: var(--ink-muted); }
 
@@ -1153,7 +1168,13 @@
       <!-- Video-Style Centered Phone + Floating Parallax Cards -->
       <div class="hero-stage hero-anim-phone" id="heroStage">
         <div class="float-card f1" data-parallax="18">
-          <div class="float-icon">🔒</div>
+          <div class="float-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <rect x="9.5" y="10" width="5" height="4" rx="1"/>
+              <path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/>
+            </svg>
+          </div>
           <div>
             <div class="float-title" data-i18n="f1Title">خصوصية Zero-Knowledge</div>
             <div class="float-desc" data-i18n="f1Desc">رقمك واسمك مخفيان تماماً عن أي مُبلّغ</div>
@@ -1161,7 +1182,11 @@
         </div>
 
         <div class="float-card f2" data-parallax="-14">
-          <div class="float-icon">⚡</div>
+          <div class="float-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
           <div>
             <div class="float-title" data-i18n="f2Title">تنبيه فوري خلال ثوانٍ</div>
             <div class="float-desc" data-i18n="f2Desc">إشعار مباشر مع صورة تُعرض لمرة واحدة</div>
@@ -1169,7 +1194,18 @@
         </div>
 
         <div class="float-card f3" data-parallax="-18">
-          <div class="float-icon">📡</div>
+          <div class="float-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <rect x="7" y="7" width="4" height="4" rx="0.6"/>
+              <rect x="13" y="7" width="4" height="4" rx="0.6"/>
+              <rect x="7" y="13" width="4" height="4" rx="0.6"/>
+              <path d="M14 14h3v3"/>
+            </svg>
+          </div>
           <div>
             <div class="float-title" data-i18n="f3Title">مسح QR و NFC سريع</div>
             <div class="float-desc" data-i18n="f3Desc">يعمل بكاميرا الهاتف أو بتقنية NFC</div>
@@ -1177,7 +1213,14 @@
         </div>
 
         <div class="float-card f4" data-parallax="14">
-          <div class="float-icon">🚘</div>
+          <div class="float-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/>
+              <path d="M9 17h6"/>
+              <circle cx="17" cy="17" r="2"/>
+            </svg>
+          </div>
           <div>
             <div class="float-title" data-i18n="f4Title">تحكم كامل في التاج</div>
             <div class="float-desc" data-i18n="f4Desc">فعّل أو أوقف التاج مؤقتاً من التطبيق</div>
@@ -1294,9 +1337,18 @@
                     <span class="slide-pill" data-i18n="sl2Pill">الخطوة 03 • تنبيه فوري</span>
                     <h4 style="font-size:1.02rem;font-weight:900;" data-i18n="sl2Title">سبب التواصل والصورة</h4>
                     <div class="slide-box" style="display:flex;flex-direction:column;gap:8px;">
-                      <div style="background:rgba(245,190,24,0.16);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:0.8rem;font-weight:800;" data-i18n="sl2Opt1">💡 الأنوار مضاءة</div>
-                      <div style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.78rem;color:#CBD5E1;" data-i18n="sl2Opt2">🚗 السيارة تعيق الخروج</div>
-                      <div style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.76rem;color:#34D399;" data-i18n="sl2Opt3">📷 صورة توثيق لمرة واحدة فقط</div>
+                      <div class="inline-svg-row" style="background:rgba(245,190,24,0.16);border:1px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:0.8rem;font-weight:800;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#F5BE18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+                        <span data-i18n="sl2Opt1">الأنوار مضاءة</span>
+                      </div>
+                      <div class="inline-svg-row" style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.78rem;color:#CBD5E1;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                        <span data-i18n="sl2Opt2">السيارة تعيق الخروج</span>
+                      </div>
+                      <div class="inline-svg-row" style="background:#15161C;border-radius:10px;padding:8px 10px;font-size:0.76rem;color:#34D399;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <span data-i18n="sl2Opt3">صورة توثيق لمرة واحدة فقط</span>
+                      </div>
                     </div>
                   </div>
 
@@ -1305,8 +1357,11 @@
                     <h4 style="font-size:1.02rem;font-weight:900;" data-i18n="sl3Title">محادثة سرية بدون رقمك</h4>
                     <div class="slide-box" style="display:flex;flex-direction:column;gap:8px;">
                       <div style="background:#2A2C38;padding:8px 12px;border-radius:12px;font-size:0.78rem;align-self:flex-start;" data-i18n="sl3Msg1">مرحباً، مصابيح سيارتك مضاءة!</div>
-                      <div style="background:var(--gold);color:#111;padding:8px 12px;border-radius:12px;font-size:0.78rem;font-weight:800;align-self:flex-end;" data-i18n="sl3Msg2">شكراً لك! سأنزل حالاً 🙏</div>
-                      <div style="font-size:0.7rem;color:#9CA3AF;text-align:center;margin-top:4px;" data-i18n="sl3Foot">🔒 رقم هاتفك وهويتك محميان 100%</div>
+                      <div style="background:var(--gold);color:#111;padding:8px 12px;border-radius:12px;font-size:0.78rem;font-weight:800;align-self:flex-end;" data-i18n="sl3Msg2">شكراً لك! سأنزل حالاً</div>
+                      <div class="inline-svg-row" style="justify-content:center;font-size:0.7rem;color:#9CA3AF;margin-top:4px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#F5BE18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <span data-i18n="sl3Foot">رقم هاتفك وهويتك محميان 100%</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1582,14 +1637,14 @@
         sl1Foot: 'تم التعرف على السيارة تلقائياً مع إخفاء بيانات المالك',
         sl2Pill: 'الخطوة 03 • تنبيه فوري',
         sl2Title: 'سبب التواصل والصورة',
-        sl2Opt1: '💡 الأنوار مضاءة',
-        sl2Opt2: '🚗 السيارة تعيق الخروج',
-        sl2Opt3: '📷 صورة توثيق لمرة واحدة فقط',
+        sl2Opt1: 'الأنوار مضاءة',
+        sl2Opt2: 'السيارة تعيق الخروج',
+        sl2Opt3: 'صورة توثيق لمرة واحدة فقط',
         sl3Pill: 'الخطوة 04 • خصوصية تامة',
         sl3Title: 'محادثة سرية بدون رقمك',
         sl3Msg1: 'مرحباً، مصابيح سيارتك مضاءة!',
-        sl3Msg2: 'شكراً لك! سأنزل حالاً 🙏',
-        sl3Foot: '🔒 رقم هاتفك وهويتك محميان 100%',
+        sl3Msg2: 'شكراً لك! سأنزل حالاً',
+        sl3Foot: 'رقم هاتفك وهويتك محميان 100%',
         storeEyebrow: 'متجر ركنة الرسمي',
         storeTitle: 'اختر إصدار التاج المناسب لسيارتك',
         storeSub: 'قارن بين الشكلين الحقيقيين للملصق (QR فقط أو QR + NFC) واختر الأنسب لك — يصلك الطلب مباشرة عبر لوحة التحكم والدفع عند الاستلام.',
@@ -1682,14 +1737,14 @@
         sl1Foot: 'Car recognized instantly with owner privacy protected',
         sl2Pill: 'STEP 03 • INSTANT ALERT',
         sl2Title: 'Reason & Photo Proof',
-        sl2Opt1: '💡 Headlights left on',
-        sl2Opt2: '🚗 Blocking the driveway',
-        sl2Opt3: '📷 One-time camera photo proof',
+        sl2Opt1: 'Headlights left on',
+        sl2Opt2: 'Blocking the driveway',
+        sl2Opt3: 'One-time camera photo proof',
         sl3Pill: 'STEP 04 • ZERO-KNOWLEDGE',
         sl3Title: 'Anonymous Private Chat',
         sl3Msg1: 'Hi, your car headlights are on!',
-        sl3Msg2: 'Thanks! Coming right down 🙏',
-        sl3Foot: '🔒 Your phone & identity are 100% protected',
+        sl3Msg2: 'Thanks! Coming right down',
+        sl3Foot: 'Your phone & identity are 100% protected',
         storeEyebrow: 'Official Rakna Store',
         storeTitle: 'Choose the Right Tag Edition for Your Car',
         storeSub: 'Compare the two real Rakna sticker designs (QR Only vs QR + NFC) and place your Cash-on-Delivery order directly.',
