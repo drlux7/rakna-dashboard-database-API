@@ -784,6 +784,51 @@
     .tag-option-card:hover .real-tag-wrap {
       transform: scale(1.04) translateY(-3px);
     }
+    .tag-stage-hoverable .real-tag-wrap {
+      transition: opacity 0.42s var(--ease-spring), transform 0.45s var(--ease-spring);
+      z-index: 2;
+    }
+    .tag-car-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.42s var(--ease-spring), transform 0.55s var(--ease-spring);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .tag-stage-hoverable:hover .real-tag-wrap,
+    .tag-stage-hoverable.show-preview .real-tag-wrap {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    .tag-stage-hoverable:hover .tag-car-preview,
+    .tag-stage-hoverable.show-preview .tag-car-preview {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .tag-hover-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      z-index: 4;
+      background: rgba(17, 17, 21, 0.76);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .tag-stage-hoverable:hover .tag-hover-hint {
+      opacity: 0;
+    }
     .real-tag-wrap img {
       max-height: 225px;
       max-width: 100%;
@@ -1329,7 +1374,7 @@
               <span class="tag-badge-top" data-i18n="nfcBadge">الأكثر طلباً • QR + NFC</span>
               <span style="font-size:0.8rem;font-weight:800;color:var(--gold-dark);" data-i18n="nfcSubBadge">تقنية مزدوجة</span>
             </div>
-            <div class="tag-visual-stage">
+            <div class="tag-visual-stage tag-stage-hoverable" id="nfcVisualStage">
               <div class="real-tag-wrap" style="width:94%;max-width:390px;">
                 <img src="/tag-qr-nfc.png" alt="Rakna QR and NFC Tag" style="width:100%;height:auto;" />
                 <div class="qr-overlay-horizontal">
@@ -1338,6 +1383,8 @@
                   </svg>
                 </div>
               </div>
+              <img class="tag-car-preview" src="/tag-nfc-car-preview.jpg" alt="Rakna Tag on Car Windshield" />
+              <span class="tag-hover-hint" data-i18n="nfcHoverHint">مرّر الماوس للمعاينة على السيارة</span>
             </div>
           </div>
 
@@ -1550,6 +1597,7 @@
         qrSubBadge: 'عملي واقتصادي',
         nfcBadge: 'الأكثر طلباً • QR + NFC',
         nfcSubBadge: 'تقنية مزدوجة',
+        nfcHoverHint: 'مرّر الماوس للمعاينة على السيارة',
         selectBtn: 'اختر هذا التاج',
         selectedBtn: 'مختار حالياً ✓',
         formTitle: 'بيانات التوصيل (الدفع عند الاستلام)',
@@ -1649,6 +1697,7 @@
         qrSubBadge: 'Practical & Value',
         nfcBadge: 'Best Seller • QR + NFC',
         nfcSubBadge: 'Dual Technology',
+        nfcHoverHint: 'Hover to preview on car',
         selectBtn: 'Select This Tag',
         selectedBtn: 'Selected ✓',
         formTitle: 'Delivery Details (Cash on Delivery)',
