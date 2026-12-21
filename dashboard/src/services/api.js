@@ -40,6 +40,12 @@ class AdminApiService {
 
       const data = await response.json();
       if (!response.ok) {
+        if (response.status === 401 && endpoint !== '/admin/login') {
+          this.logout();
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(new Event('rakna-admin-unauthorized'));
+          }
+        }
         throw new Error(data.message || 'حدث خطأ أثناء الاتصال بالخادم');
       }
       return data;

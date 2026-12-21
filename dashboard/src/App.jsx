@@ -736,6 +736,15 @@ export default function App() {
   };
 
   useEffect(() => {
+    const handleUnauthorized = () => {
+      setToken(null);
+      setAuthError('انتهت صلاحية الجلسة، يرجى تسجيل الدخول مرة أخرى');
+    };
+    window.addEventListener('rakna-admin-unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('rakna-admin-unauthorized', handleUnauthorized);
+  }, []);
+
+  useEffect(() => {
     if (token) {
       loadAllData();
     }
