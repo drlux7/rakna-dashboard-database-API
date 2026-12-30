@@ -4853,7 +4853,7 @@ export default function App() {
                     </div>
                     <div>
                       <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span>ربط رقم الواتساب عبر QR Code (سيرفر Baileys المجاني 🚀)</span>
+                        <span>ربط رقم الواتساب عبر QR Code</span>
                         {instanceState === 'authorized' ? (
                           <span style={{
                             background: '#25D366',
@@ -4879,7 +4879,7 @@ export default function App() {
                         )}
                       </h3>
                       <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                        امسح رمز الـ QR بهاتفك من تطبيق واتساب لربط رقمك عبر خادم Baileys المباشر (مجاني 100% للأبد وبدون أي اشتراكات أو أطراف ثالثة).
+                        امسح رمز الـ QR بهاتفك من تطبيق واتساب لربط رقمك ببوابة الإرسال المباشر الخاصة بالنظام.
                       </p>
                     </div>
                   </div>
@@ -4944,7 +4944,7 @@ export default function App() {
                         النسخة متصلة ومصرح لها بالإرسال. عند قيام أي مستخدم بطلب كود OTP في تطبيق الهاتف، سيتم إرساله تلقائياً من رقمك المسجل هنا.
                       </p>
                       <div style={{ display: 'flex', gap: '16px', marginTop: '10px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                        <span>المزود: <strong style={{ color: 'var(--gold-primary)' }}>{waConfig.provider === 'BAILEYS' ? 'Baileys (خادم محلي مستقل)' : waConfig.provider}</strong></span>
+                        <span>البوابة: <strong style={{ color: 'var(--gold-primary)' }}>{waConfig.provider === 'BAILEYS' ? 'بوابة ركنة المباشرة' : waConfig.provider}</strong></span>
                         <span>الحالة: <strong style={{ color: '#25D366' }}>Active / Authorized</strong></span>
                       </div>
                     </div>
