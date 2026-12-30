@@ -1150,7 +1150,7 @@
             </div>
           </a>
 
-          <button type="button" class="store-btn coming-soon" onclick="showGoogleSoon()">
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=tech.rakna.app" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#00D2FF" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/>
               <path fill="#00E676" d="M16.1 15.6l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1z"/>
@@ -1158,10 +1158,10 @@
               <path fill="#FFC400" d="M16.2 8.5L5.3 2.3C4.6 1.9 4 2 3.6 2.4L13 11.7l3.2-3.2z"/>
             </svg>
             <div class="store-btn-text">
-              <span class="store-btn-sub" data-i18n="googlePlaySub">قريباً على</span>
+              <span class="store-btn-sub" data-i18n="googlePlaySub">حمّل التطبيق الآن على</span>
               <span class="store-btn-title">Google Play</span>
             </div>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -1571,7 +1571,7 @@
           <ul>
             <li><a href="mailto:raknaofficial@gmail.com">raknaofficial@gmail.com</a></li>
             <li><a href="https://apps.apple.com/app/id6849314316" target="_blank" rel="noopener noreferrer" data-i18n="footIos">تطبيق iOS على App Store</a></li>
-            <li data-i18n="footAndroid">تطبيق Android قريباً على Google Play</li>
+            <li><a href="https://play.google.com/store/apps/details?id=tech.rakna.app" target="_blank" rel="noopener noreferrer" data-i18n="footAndroid">تطبيق Android على Google Play</a></li>
           </ul>
         </div>
       </div>
@@ -1600,8 +1600,7 @@
         heroTitle: 'اركن سيارتك بأمان، وتواصل معك في ثوانٍ <span>دون كشف رقمك</span>',
         heroSub: 'ملصقات <strong>ركنة الذكية (QR و NFC)</strong> تتيح لأي شخص تنبيهك فوراً عند وجود مشكلة في الركنة أو الأنوار أو الطوارئ عبر إشعار فوري وصورة تُعرض لمرة واحدة، مع إخفاء هويتك ورقم هاتفك تماماً.',
         appStoreSub: 'حمّل التطبيق الآن على',
-        googlePlaySub: 'قريباً على',
-        googleSoonAlert: 'تطبيق ركنة قيد المراجعة على Google Play وسيتوفر قريباً جداً! يمكنك طلب التاج الآن أو التحميل على iPhone.',
+        googlePlaySub: 'حمّل التطبيق الآن على',
         f1Title: 'خصوصية Zero-Knowledge',
         f1Desc: 'رقمك واسمك مخفيان تماماً عن أي مُبلّغ',
         f2Title: 'تنبيه فوري خلال ثوانٍ',
@@ -1679,7 +1678,7 @@
         footTerms: 'شروط الاستخدام',
         footSupportTitle: 'التواصل والدعم',
         footIos: 'تطبيق iOS على App Store',
-        footAndroid: 'تطبيق Android قريباً على Google Play',
+        footAndroid: 'تطبيق Android على Google Play',
         footCopy: 'ركنة (Rakna). جميع الحقوق محفوظة.',
         footTagline: 'خصوصية 100% • صُنع لحماية سيارتك',
         defaultQrName: 'ملصق ركنة QR فقط',
@@ -1700,8 +1699,7 @@
         heroTitle: 'Park Safely & Get Reached in Seconds <span>Without Exposing Your Number</span>',
         heroSub: '<strong>Rakna Smart Tags (QR & NFC)</strong> let anyone alert you instantly about parking issues, lights left on, or emergencies via a live push alert and a one-time photo—while keeping your phone number and identity 100% private.',
         appStoreSub: 'Download on the',
-        googlePlaySub: 'Coming Soon on',
-        googleSoonAlert: 'Rakna for Android is currently under Google Play review and will be available very soon! You can order your tag now or download on iOS.',
+        googlePlaySub: 'Get it on',
         f1Title: 'Zero-Knowledge Privacy',
         f1Desc: 'Your phone number & identity stay 100% hidden',
         f2Title: 'Instant Alert in Seconds',
@@ -1779,7 +1777,7 @@
         footTerms: 'Terms of Use',
         footSupportTitle: 'Support & Apps',
         footIos: 'iOS App on App Store',
-        footAndroid: 'Android App Coming Soon on Google Play',
+        footAndroid: 'Android App on Google Play',
         footCopy: 'Rakna. All rights reserved.',
         footTagline: '100% Privacy • Built to protect your car',
         defaultQrName: 'Rakna QR-Only Tag',
@@ -1819,10 +1817,6 @@
 
     function toggleLanguage() {
       applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
-    }
-
-    function showGoogleSoon() {
-      alert(i18n[currentLang].googleSoonAlert);
     }
 
     // 0. Scroll-Driven Background & Progress Bar
