@@ -3,10 +3,20 @@
     "apps": [],
     "details": [
       {
-        "appID": "TEAMID.tech.rakna.app",
-        "paths": ["/t/*"]
+        "appID": "83YH99T3ND.tech.rakna.app",
+        "appIDs": [
+          "83YH99T3ND.tech.rakna.app"
+        ],
+        "paths": [
+          "/t/*"
+        ],
+        "components": [
+          {
+            "/": "/t/*",
+            "comment": "Matches Rakna QR and NFC tag links"
+          }
+        ]
       }
     ]
   }
 }
-
