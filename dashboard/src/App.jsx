@@ -3304,17 +3304,18 @@ export default function App() {
                             </div>
                             {t.hasNfc !== false && (
                               <div
-                                style={{ fontSize: '0.65rem', color: '#9ca3af', fontFamily: 'var(--font-mono)', marginTop: '6px', cursor: 'pointer' }}
-                                title={`اضغط لنسخ الرمز المشفر بالكامل: ${t.secretToken}`}
+                                style={{ fontSize: '0.62rem', color: '#9ca3af', fontFamily: 'var(--font-mono)', marginTop: '6px', cursor: 'pointer', wordBreak: 'break-all', lineHeight: 1.35 }}
+                                title={t.secretToken ? `اضغط لنسخ رابط NFC بالكامل: https://rakna.tech/t/${t.secretToken}` : ''}
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   if (t.secretToken) {
-                                    navigator.clipboard.writeText(t.secretToken);
-                                    alert(`تم نسخ رمز الشريحة الكامل:\n${t.secretToken}`);
+                                    const fullUrl = `https://rakna.tech/t/${t.secretToken}`;
+                                    navigator.clipboard.writeText(fullUrl);
+                                    alert(`تم نسخ رابط NFC الكامل:\n${fullUrl}`);
                                   }
                                 }}
                               >
-                                NFC: {t.secretToken?.substring(0, 16)}... 📋
+                                {t.secretToken ? `https://rakna.tech/t/${t.secretToken}` : ''} 📋
                               </div>
                             )}
                           </div>
@@ -3418,17 +3419,18 @@ export default function App() {
                                 </div>
                                 {t.hasNfc !== false && (
                                   <div
-                                    style={{ fontSize: '0.62rem', color: '#9ca3af', fontFamily: 'var(--font-mono)', marginTop: '6px', cursor: 'pointer' }}
-                                    title={`اضغط لنسخ الرمز المشفر بالكامل: ${t.secretToken}`}
+                                    style={{ fontSize: '0.60rem', color: '#9ca3af', fontFamily: 'var(--font-mono)', marginTop: '6px', cursor: 'pointer', wordBreak: 'break-all', lineHeight: 1.35 }}
+                                    title={t.secretToken ? `اضغط لنسخ رابط NFC بالكامل: https://rakna.tech/t/${t.secretToken}` : ''}
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       if (t.secretToken) {
-                                        navigator.clipboard.writeText(t.secretToken);
-                                        alert(`تم نسخ رمز الشريحة الكامل:\n${t.secretToken}`);
+                                        const fullUrl = `https://rakna.tech/t/${t.secretToken}`;
+                                        navigator.clipboard.writeText(fullUrl);
+                                        alert(`تم نسخ رابط NFC الكامل:\n${fullUrl}`);
                                       }
                                     }}
                                   >
-                                    NFC: {t.secretToken?.substring(0, 16)}... 📋
+                                    {t.secretToken ? `https://rakna.tech/t/${t.secretToken}` : ''} 📋
                                   </div>
                                 )}
                               </div>
@@ -4336,17 +4338,18 @@ export default function App() {
                                   </div>
                                   {t.hasNfc !== false && (
                                     <div
-                                      style={{ fontSize: '0.62rem', color: '#9ca3af', fontFamily: 'var(--font-mono)', marginTop: '6px' }}
-                                      title={`اضغط لنسخ الرمز المشفر بالكامل: ${t.secretToken}`}
+                                      style={{ fontSize: '0.60rem', color: '#9ca3af', fontFamily: 'var(--font-mono)', marginTop: '6px', cursor: 'pointer', wordBreak: 'break-all', lineHeight: 1.35 }}
+                                      title={t.secretToken ? `اضغط لنسخ رابط NFC بالكامل: https://rakna.tech/t/${t.secretToken}` : ''}
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         if (t.secretToken) {
-                                          navigator.clipboard.writeText(t.secretToken);
-                                          showToast(`تم نسخ رمز NFC: ${t.tagCode}`);
+                                          const fullUrl = `https://rakna.tech/t/${t.secretToken}`;
+                                          navigator.clipboard.writeText(fullUrl);
+                                          showToast(`تم نسخ رابط NFC: ${fullUrl}`);
                                         }
                                       }}
                                     >
-                                      NFC: {t.secretToken?.substring(0, 14)}... 📋
+                                      {t.secretToken ? `https://rakna.tech/t/${t.secretToken}` : ''} 📋
                                     </div>
                                   )}
 
@@ -10823,6 +10826,11 @@ export default function App() {
                             </span>
                           </div>
                         )}
+                        {t.hasNfc !== false && t.secretToken && (
+                          <div style={{ marginTop: '4px', padding: '0 4px', fontFamily: 'var(--font-mono)', fontSize: '0.52rem', fontWeight: 700, color: '#111827', wordBreak: 'break-all', lineHeight: 1.25, textAlign: 'center', direction: 'ltr' }}>
+                            {`https://rakna.tech/t/${t.secretToken}`}
+                          </div>
+                        )}
                       </>
                     ) : (
                       <>
@@ -10855,8 +10863,8 @@ export default function App() {
                             QR ONLY • RAKNA VERITAG
                           </div>
                         ) : (
-                          <div style={{ fontSize: '0.65rem', color: '#1f2937', fontFamily: 'var(--font-mono)', marginTop: '6px', fontWeight: 600 }}>
-                            NFC: {t.secretToken?.substring(0, 16)}...
+                          <div style={{ fontSize: '0.52rem', color: '#1f2937', fontFamily: 'var(--font-mono)', marginTop: '6px', fontWeight: 600, wordBreak: 'break-all', lineHeight: 1.25 }}>
+                            {t.secretToken ? `https://rakna.tech/t/${t.secretToken}` : ''}
                           </div>
                         )}
                       </>
