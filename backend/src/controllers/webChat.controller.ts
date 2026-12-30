@@ -1165,7 +1165,6 @@ export class WebChatController {
       <!-- SCENARIO 1a: Tag not found in system -->
       <div class="state-card not-found">
         <span class="state-icon"></span>
-        <div class="state-tag-pill">${cleanTag}</div>
         <h2 class="state-title">ملصق غير معرّف</h2>
         <p class="state-body">
           لا يوجد ملصق ركنة مسجّل بهذا الرمز في نظامنا.<br>
@@ -1178,7 +1177,6 @@ export class WebChatController {
       <!-- SCENARIO 1b: Tag exists but owner hasn't activated it yet -->
       <div class="state-card not-activated">
         <span class="state-icon"></span>
-        <div class="state-tag-pill">${cleanTag}</div>
         <h2 class="state-title">هذا الملصق غير مفعّل بعد</h2>
         <p class="state-body">
           الملصق موجود في النظام ولكن المالك لم يقم بتفعيله بعد.<br><br>
@@ -1191,7 +1189,6 @@ export class WebChatController {
       <!-- SCENARIO 1c: Tag is paused by owner -->
       <div class="state-card paused">
         <span class="state-icon">⏸</span>
-        <div class="state-tag-pill">${cleanTag}</div>
         <h2 class="state-title">الملصق متوقف مؤقتاً</h2>
         <p class="state-body">
           أوقف صاحب السيارة تشغيل هذا الملصق مؤقتاً.<br>
