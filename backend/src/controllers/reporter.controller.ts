@@ -59,7 +59,7 @@ export class ReporterController {
       if (!tag) {
         res.status(404).json({
           success: false,
-          message: 'رمز الـ Tag غير مسجل في نظام ركنة',
+          message: 'رمز الـ Tag غير مسجل في نظام ركنه',
         });
         return;
       }
@@ -861,7 +861,7 @@ export class ReporterController {
   }
 
   /**
-   * جلب كافة الرسائل السريعة المعتمدة النشطة لتطبيق ركنة
+   * جلب كافة الرسائل السريعة المعتمدة النشطة لتطبيق ركنه
    */
   static async getQuickMessages(req: Request, res: Response): Promise<void> {
     try {

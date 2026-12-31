@@ -703,7 +703,7 @@ export class AdminController {
               break;
             case 'DELIVERED':
               notifTitle = `تم توصيل واستلام طلبك بنجاح 🎉 (${order.orderNumber})`;
-              notifMessage = `شكراً لثقتك بركنة! يمكنك الآن مسح كود التفعيل المرفق داخل العلبة وتفعيل ملصقك فوراً.`;
+              notifMessage = `شكراً لثقتك بركنه! يمكنك الآن مسح كود التفعيل المرفق داخل العلبة وتفعيل ملصقك فوراً.`;
               break;
             case 'CANCELLED':
               notifTitle = `تم إلغاء الطلب (${order.orderNumber})`;
@@ -1335,7 +1335,7 @@ export class AdminController {
         data: {
           userId: ticket.userId,
           type: 'SYSTEM',
-          title: '💬 رد جديد من خدمة عملاء ركنة',
+          title: '💬 رد جديد من خدمة عملاء ركنه',
           message: content.trim().substring(0, 100),
           actionLabel: 'عرض المحادثة',
         },
@@ -2364,7 +2364,7 @@ export class AdminController {
     const defaultFeatures = [
       {
         key: 'store_enabled',
-        titleAr: 'متجر ركنة (Store)',
+        titleAr: 'متجر ركنه (Store)',
         titleEn: 'Rakna Store',
         description: 'إظهار أو إخفاء تبويب المتجر وشراء الملصقات داخل التطبيق.',
         category: 'STORE',

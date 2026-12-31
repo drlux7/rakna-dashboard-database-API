@@ -40,7 +40,7 @@ export default function StickerTemplateVisual({ tag, maxHeight }) {
     >
       <img
         src={templateSrc}
-        alt={isQrOnly ? 'ملصق ركنة QR فقط' : 'ملصق ركنة NFC + QR'}
+        alt={isQrOnly ? 'ملصق ركنه QR فقط' : 'ملصق ركنه NFC + QR'}
         style={{
           width: '100%',
           height: '100%',

@@ -162,7 +162,7 @@ app.get('/privacy', (_req: Request, res: Response) => {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سياسة الخصوصية - ركنة Rakna</title>
+  <title>سياسة الخصوصية - ركنه Rakna</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 0 auto; padding: 28px 20px; line-height: 1.75; color: #111827; background: #f9fafb; }
     .card { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
@@ -173,8 +173,8 @@ app.get('/privacy', (_req: Request, res: Response) => {
 </head>
 <body>
   <div class="card">
-    <h1>سياسة الخصوصية — تطبيق ركنة (Rakna)</h1>
-    <p>يلتزم تطبيق <strong>ركنة (Rakna)</strong> بحماية خصوصية بيانات مالكي المركبات والمُبلّغين بالكامل.</p>
+    <h1>سياسة الخصوصية — تطبيق ركنه (Rakna)</h1>
+    <p>يلتزم تطبيق <strong>ركنه (Rakna)</strong> بحماية خصوصية بيانات مالكي المركبات والمُبلّغين بالكامل.</p>
     <h2>1. البيانات التي نجمعها</h2>
     <ul>
       <li>رقم الهاتف والاسم لإنشاء حساب مالك المركبة والتحقق منه.</li>
@@ -187,7 +187,7 @@ app.get('/privacy', (_req: Request, res: Response) => {
     <h2>3. الصلاحيات المطلوبة</h2>
     <ul>
       <li><strong>الكاميرا:</strong> لمسح رموز QR والتقاط صورة تنبيه فورية.</li>
-      <li><strong>قارئ NFC:</strong> لقراءة ملصقات ركنة الذكية.</li>
+      <li><strong>قارئ NFC:</strong> لقراءة ملصقات ركنه الذكية.</li>
       <li><strong>الإشعارات:</strong> لاستلام بلاغات المركبة الفورية.</li>
     </ul>
     <h2>4. حذف الحساب والبيانات</h2>
@@ -219,7 +219,7 @@ app.get('/terms', (_req: Request, res: Response) => {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شروط الاستخدام - ركنة Rakna</title>
+  <title>شروط الاستخدام - ركنه Rakna</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 0 auto; padding: 28px 20px; line-height: 1.75; color: #111827; background: #f9fafb; }
     .card { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
@@ -227,8 +227,8 @@ app.get('/terms', (_req: Request, res: Response) => {
 </head>
 <body>
   <div class="card">
-    <h1>شروط الاستخدام — تطبيق ركنة (Rakna)</h1>
-    <p>باستخدامك لتطبيق ركنة، فإنك توافق على استخدام خدمة التواصل الذكي لأغراض الإبلاغ المشروع عن المركبات فقط، مع الالتزام التام بعدم إرسال أي محتوى مسيء أو مضايقات.</p>
+    <h1>شروط الاستخدام — تطبيق ركنه (Rakna)</h1>
+    <p>باستخدامك لتطبيق ركنه، فإنك توافق على استخدام خدمة التواصل الذكي لأغراض الإبلاغ المشروع عن المركبات فقط، مع الالتزام التام بعدم إرسال أي محتوى مسيء أو مضايقات.</p>
     <p>يمنع منعاً باتاً إساءة استخدام المحادثات أو الكاميرا، ويحق للإدارة حظر أي حساب أو جلسة تخالف هذه الشروط فوراً.</p>
     <hr />
     <div dir="ltr" lang="en">

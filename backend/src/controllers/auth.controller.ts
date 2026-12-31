@@ -164,7 +164,7 @@ export class AuthController {
           data: {
             userId: user.id,
             type: 'SYSTEM',
-            title: 'مرحباً بك في ركنة!',
+            title: 'مرحباً بك في ركنه!',
             message: 'تم تأكيد رقم هاتفك وتفعيل حسابك. هويتك ورقمك محميان بالكامل.',
             actionLabel: 'استكشف التطبيق',
           },

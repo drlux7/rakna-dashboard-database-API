@@ -131,7 +131,7 @@ export class WebChatController {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ركنة - تواصل مع صاحب السيارة</title>
+  <title>ركنه - تواصل مع صاحب السيارة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1138,7 +1138,7 @@ export class WebChatController {
         يرجى تصفح الرابط عبر متصفح هاتفك المحمول مباشرة دون تشغيل أدوات الفحص.
       </p>
       <div style="display: inline-block; padding: 8px 18px; background: #FEF3C7; border: 1.5px solid #F59E0B; border-radius: 14px; color: #92400E; font-size: 12.5px; font-weight: 800;">
-        ركنة • حماية فورية وخصوصية مشددة
+        ركنه • حماية فورية وخصوصية مشددة
       </div>
     </div>
   </div>
@@ -1147,10 +1147,10 @@ export class WebChatController {
   <header class="app-banner">
     <div class="app-banner-left">
       <div class="app-logo-badge">
-        <img src="/rakna_applogo.png" alt="ركنة" />
+        <img src="/rakna_applogo.png" alt="ركنه" />
       </div>
       <div class="app-banner-text">
-        <h4>تطبيق ركنة مثبت على هاتفك؟</h4>
+        <h4>تطبيق ركنه مثبت على هاتفك؟</h4>
         <p>افتح المحادثة والتنبيهات المباشرة فوراً داخل التطبيق</p>
       </div>
     </div>
@@ -1167,10 +1167,10 @@ export class WebChatController {
         <span class="state-icon"></span>
         <h2 class="state-title">ملصق غير معرّف</h2>
         <p class="state-body">
-          لا يوجد ملصق ركنة مسجّل بهذا الرمز في نظامنا.<br>
+          لا يوجد ملصق ركنه مسجّل بهذا الرمز في نظامنا.<br>
           إذا اشتريت المنتج حديثاً، تأكد من صحة المسح أو تواصل مع الدعم.
         </p>
-        <a href="https://rakna.tech" class="state-cta"> موقع ركنة</a>
+        <a href="https://rakna.tech" class="state-cta"> موقع ركنه</a>
       </div>
 
     ` : pageState === 'NOT_ACTIVATED' ? `
@@ -1180,9 +1180,9 @@ export class WebChatController {
         <h2 class="state-title">هذا الملصق غير مفعّل بعد</h2>
         <p class="state-body">
           الملصق موجود في النظام ولكن المالك لم يقم بتفعيله بعد.<br><br>
-          <b>إذا كنت المالك:</b> افتح تطبيق ركنة وادخل كود التفعيل المرفق في الكرت داخل العلبة.
+          <b>إذا كنت المالك:</b> افتح تطبيق ركنه وادخل كود التفعيل المرفق في الكرت داخل العلبة.
         </p>
-        <a href="https://rakna.tech" class="state-cta"> تحميل تطبيق ركنة للتفعيل</a>
+        <a href="https://rakna.tech" class="state-cta"> تحميل تطبيق ركنه للتفعيل</a>
       </div>
 
     ` : pageState === 'PAUSED' ? `
@@ -1208,7 +1208,7 @@ export class WebChatController {
           </div>
           <div class="status-pill">
             <span class="status-dot"></span>
-            <span>متصل بنظام ركنة</span>
+            <span>متصل بنظام ركنه</span>
           </div>
         </div>
         <div class="car-meta">
@@ -1261,11 +1261,11 @@ export class WebChatController {
               <span>استنفدت الحد اليومي (5 رسائل سريعة)</span>
             </div>
             <div class="limit-reached-text">
-              لقد أرسلت الحد الأقصى المسموح به اليوم عبر المتصفح. إذا أردت المزيد من التواصل المباشر مع أصحاب السيارات والمتابعة، حمّل تطبيق <strong>ركنة Rakna</strong> الآن مجاناً!
+              لقد أرسلت الحد الأقصى المسموح به اليوم عبر المتصفح. إذا أردت المزيد من التواصل المباشر مع أصحاب السيارات والمتابعة، حمّل تطبيق <strong>ركنه Rakna</strong> الآن مجاناً!
             </div>
             <a href="https://rakna.tech" target="_blank" class="btn-download-app">
               <span>📲</span>
-              <span>تحميل تطبيق ركنة للمزيد</span>
+              <span>تحميل تطبيق ركنه للمزيد</span>
             </a>
           </div>
 
@@ -1369,7 +1369,7 @@ export class WebChatController {
   </main>
 
   <footer class="footer">
-    <p>نظام ركنة الذكي لحماية خصوصية السيارات © ${new Date().getFullYear()}</p>
+    <p>نظام ركنه الذكي لحماية خصوصية السيارات © ${new Date().getFullYear()}</p>
   </footer>
 
   <script>
@@ -2144,7 +2144,7 @@ export class WebChatController {
       res.send(html);
     } catch (error) {
       console.error('Error rendering web chat page:', error);
-      res.status(500).send('تعذر تحميل صفحة ركنة');
+      res.status(500).send('تعذر تحميل صفحة ركنه');
     }
   }
 
@@ -2154,7 +2154,7 @@ export class WebChatController {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ركنة - هذه الخاصية تعمل فقط من خلال الهاتف</title>
+  <title>ركنه - هذه الخاصية تعمل فقط من خلال الهاتف</title>
   <link rel="icon" type="image/png" href="/rakna_applogo.png">
   <link rel="apple-touch-icon" href="/rakna_applogo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2351,14 +2351,14 @@ export class WebChatController {
 </head>
 <body>
   <div class="guard-card">
-    <img src="/rakna_applogo.png" alt="ركنة - Rakna" class="app-logo" />
+    <img src="/rakna_applogo.png" alt="ركنه - Rakna" class="app-logo" />
     <div class="device-badge">
       <span>🚫</span>
       <span>خاصية غير مدعومة على أجهزة الكمبيوتر</span>
     </div>
     <h1 class="guard-title">هذه الخاصية تعمل فقط من خلال <span>الهاتف المحمول</span></h1>
     <p class="guard-desc">
-      عذراً، نظام وتطبيق <strong>"ركنة"</strong> مصمم للتواصل المباشر والتوثيق الآمن عبر <strong>الهواتف الذكية والأجهزة اللوحية فقط</strong> (Android و iOS).<br>
+      عذراً، نظام وتطبيق <strong>"ركنه"</strong> مصمم للتواصل المباشر والتوثيق الآمن عبر <strong>الهواتف الذكية والأجهزة اللوحية فقط</strong> (Android و iOS).<br>
       لحماية خصوصية صاحب السيارة ومنع الرسائل المزيفة، تم قصر الخدمة على الهواتف المحمولة.
     </p>
 
@@ -2379,7 +2379,7 @@ export class WebChatController {
       <button class="copy-btn" onclick="copyLink()">نسخ الرابط</button>
     </div>
 
-    <p class="footer-note">منظومة ركنة الذكية لحل أزمة الركنات وحماية المركبات • بخصوصية 100%</p>
+    <p class="footer-note">منظومة ركنه الذكية لحل أزمة الركنات وحماية المركبات • بخصوصية 100%</p>
   </div>
 
   <script>

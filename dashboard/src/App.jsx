@@ -261,7 +261,7 @@ export default function App() {
     forceUpdate: false,
     isUpdateActive: false,
     updateTitle: 'تحديث جديد متوفر',
-    updateNotes: 'يتوفر إصدار جديد من تطبيق ركنة يتضمن تحسينات في الأداء والأمان.',
+    updateNotes: 'يتوفر إصدار جديد من تطبيق ركنه يتضمن تحسينات في الأداء والأمان.',
     androidStoreUrl: 'https://play.google.com/store/apps/details?id=tech.rakna.app',
     iosStoreUrl: 'https://apps.apple.com/app/rakna/id0000000000',
     maintenanceMode: false,
@@ -296,10 +296,10 @@ export default function App() {
     customEndpoint: '',
     customAuthHeader: '',
     otpTemplate:
-      '🚗 *ركنة | كود التحقق*\n\nكود التحقق لتسجيل الدخول إلى حسابك هو: *{code}*\n\n⏱️ الكود صالح لمدة 10 دقائق.\n🔒 لا تشارك هذا الرمز مع أي شخص لحماية حسابك وسياراتك.\n\n_شكراً لاستخدامك ركنة (Rakna)_',
+      '🚗 *ركنه | كود التحقق*\n\nكود التحقق لتسجيل الدخول إلى حسابك هو: *{code}*\n\n⏱️ الكود صالح لمدة 10 دقائق.\n🔒 لا تشارك هذا الرمز مع أي شخص لحماية حسابك وسياراتك.\n\n_شكراً لاستخدامك ركنه (Rakna)_',
   });
   const DEFAULT_OTP_TEMPLATE =
-    '🚗 *ركنة | كود التحقق*\n\nكود التحقق لتسجيل الدخول إلى حسابك هو: *{code}*\n\n⏱️ الكود صالح لمدة 10 دقائق.\n🔒 لا تشارك هذا الرمز مع أي شخص لحماية حسابك وسياراتك.\n\n_شكراً لاستخدامك ركنة (Rakna)_';
+    '🚗 *ركنه | كود التحقق*\n\nكود التحقق لتسجيل الدخول إلى حسابك هو: *{code}*\n\n⏱️ الكود صالح لمدة 10 دقائق.\n🔒 لا تشارك هذا الرمز مع أي شخص لحماية حسابك وسياراتك.\n\n_شكراً لاستخدامك ركنه (Rakna)_';
   const [otpTemplate, setOtpTemplate] = useState(DEFAULT_OTP_TEMPLATE);
   const [isSavingTemplate, setIsSavingTemplate] = useState(false);
   const [isSavingWaConfig, setIsSavingWaConfig] = useState(false);
@@ -1015,9 +1015,9 @@ export default function App() {
     if (!order) return;
     const itemsText = order.items && order.items.length > 0
       ? order.items.map((it) => `${it.productName || 'منتج'} (x${it.quantity})`).join('، ')
-      : 'منتجات متجر ركنة';
+      : 'منتجات متجر ركنه';
 
-    const text = `*بوليصة شحن طلب ركنة - RAKNA*
+    const text = `*بوليصة شحن طلب ركنه - RAKNA*
 رقم الطلب: ${order.orderNumber}
 العميل: ${order.recipientName}
 رقم الهاتف: ${order.phone}
@@ -1260,7 +1260,7 @@ export default function App() {
               <img src="/rakna_applogo.png" alt="Rakna Logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#f3f4f6', letterSpacing: '-0.5px' }}>
-              ركنة <span style={{ color: '#f5be18' }}>Rakna</span>
+              ركنه <span style={{ color: '#f5be18' }}>Rakna</span>
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '6px' }}>
               بوابة الإدارة المركزية والإنتاج الذكي للـ Tags
@@ -2191,7 +2191,7 @@ export default function App() {
             <img src="/rakna_applogo.png" alt="Rakna Logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: '1.2rem', color: '#fff' }}>ركنة Rakna</div>
+            <div style={{ fontWeight: 800, fontSize: '1.2rem', color: '#fff' }}>ركنه Rakna</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--gold-primary)', fontWeight: 600 }}>لوحة الإدارة المركزية</div>
           </div>
         </div>
@@ -2548,7 +2548,7 @@ export default function App() {
             }}
           >
             <ShoppingBag size={20} color={currentTab === 'store' ? 'var(--gold-primary)' : 'currentColor'} />
-            <span>متجر ركنة والمنتجات</span>
+            <span>متجر ركنه والمنتجات</span>
             {productsList.length > 0 && (
               <span style={{
                 marginRight: 'auto',
@@ -2724,7 +2724,7 @@ export default function App() {
               {currentTab === 'support' && 'مركز خدمة العملاء والدعم الفني المباشر'}
               {currentTab === 'abuse' && 'إشراف ومراقبة البلاغات والمحادثات المسيئة'}
               {currentTab === 'quick_messages' && 'إدارة أسباب التواصل والرسائل السريعة للمُبلّغين'}
-              {currentTab === 'store' && 'إدارة متجر ركنة والمنتجات والعروض'}
+              {currentTab === 'store' && 'إدارة متجر ركنه والمنتجات والعروض'}
               {currentTab === 'shipping_govs' && 'إدارة محافظات التوصيل وأسعار الشحن ومدد التسليم'}
               {currentTab === 'updates_features' && 'إدارة تحديثات التطبيق وتفعيل الخصائص عن بُعد (Updates & Features)'}
               {currentTab === 'error_logs' && 'مركز مراقبة وتتبع أخطاء النظام (System Error Tracking)'}
@@ -3551,7 +3551,7 @@ export default function App() {
                         {generatedActCodes.map((c) => (
                           <div key={c.id || c.code} className="print-activation-card">
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e5e7eb', paddingBottom: '8px', marginBottom: '12px' }}>
-                              <span style={{ fontWeight: 900, color: '#111827', fontSize: '0.95rem' }}>🚗 ركنة RAKNA</span>
+                              <span style={{ fontWeight: 900, color: '#111827', fontSize: '0.95rem' }}>🚗 ركنه RAKNA</span>
                               <span style={{ fontSize: '0.72rem', background: '#e0f2fe', color: '#0369a1', padding: '2px 8px', borderRadius: '10px', fontWeight: 700 }}>
                                 كرت تفعيل سري
                               </span>
@@ -3575,7 +3575,7 @@ export default function App() {
                             </div>
                             <div style={{ fontSize: '0.75rem', color: '#6b7280', lineHeight: '1.5', marginTop: '10px' }}>
                               1. امسح رمز الـ QR على ملصق سيارتك.<br />
-                              2. ادخل هذا الكود داخل تطبيق ركنة لتفعيل الحماية فورياً.
+                              2. ادخل هذا الكود داخل تطبيق ركنه لتفعيل الحماية فورياً.
                             </div>
                             <div style={{ fontSize: '0.65rem', color: '#9ca3af', marginTop: '8px', borderTop: '1px solid #f3f4f6', paddingTop: '6px' }}>
                               الدفعة: {c.batchNumber || actBatch} • صالح للاستخدام مرة واحدة
@@ -4944,7 +4944,7 @@ export default function App() {
                         النسخة متصلة ومصرح لها بالإرسال. عند قيام أي مستخدم بطلب كود OTP في تطبيق الهاتف، سيتم إرساله تلقائياً من رقمك المسجل هنا.
                       </p>
                       <div style={{ display: 'flex', gap: '16px', marginTop: '10px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                        <span>البوابة: <strong style={{ color: 'var(--gold-primary)' }}>{waConfig.provider === 'BAILEYS' ? 'بوابة ركنة المباشرة' : waConfig.provider}</strong></span>
+                        <span>البوابة: <strong style={{ color: 'var(--gold-primary)' }}>{waConfig.provider === 'BAILEYS' ? 'بوابة ركنه المباشرة' : waConfig.provider}</strong></span>
                         <span>الحالة: <strong style={{ color: '#25D366' }}>Active / Authorized</strong></span>
                       </div>
                     </div>
@@ -5082,7 +5082,7 @@ export default function App() {
                         </span>
                       </h3>
                       <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                        عدّل النص الذي يصل للعملاء على واتساب عند تسجيل الدخول أو طلب رمز التحقق في تطبيق ركنة.
+                        عدّل النص الذي يصل للعملاء على واتساب عند تسجيل الدخول أو طلب رمز التحقق في تطبيق ركنه.
                       </p>
                     </div>
                   </div>
@@ -5302,7 +5302,7 @@ export default function App() {
                           </div>
                           <div>
                             <div style={{ color: '#e9edef', fontSize: '0.88rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                              <span>ركنة | Rakna OTP</span>
+                              <span>ركنه | Rakna OTP</span>
                               <CheckCircle2 size={13} color="#25D366" />
                             </div>
                             <div style={{ color: '#8696a0', fontSize: '0.72rem' }}>متصل الآن (Online)</div>
@@ -5708,7 +5708,7 @@ export default function App() {
                       type="text"
                       value={customText}
                       onChange={(e) => setCustomText(e.target.value)}
-                      placeholder="مرحباً، تنبيه بخصوص سيارتك في ركنة..."
+                      placeholder="مرحباً، تنبيه بخصوص سيارتك في ركنه..."
                       className="admin-input"
                       required
                     />
@@ -5882,7 +5882,7 @@ export default function App() {
                             >
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
                                 <span style={{ fontWeight: 800, fontSize: '0.88rem', color: isSelected ? '#38bdf8' : '#fff' }}>
-                                  {thread.userName || 'مستخدم ركنة'}
+                                  {thread.userName || 'مستخدم ركنه'}
                                 </span>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                                   {isThreadClosed ? (
@@ -5979,7 +5979,7 @@ export default function App() {
                             return;
                           }
                           const greeting = encodeURIComponent(
-                            `مرحباً بك أ/ ${selectedSupportUser.name || 'العميل'}، معك فريق خدمة العملاء والدعم الفني لتطبيق ركنة بخصوص طلبك (${ticketData.problemType || 'الدعم الفني'}). كيف يمكننا مساعدتك؟`
+                            `مرحباً بك أ/ ${selectedSupportUser.name || 'العميل'}، معك فريق خدمة العملاء والدعم الفني لتطبيق ركنه بخصوص طلبك (${ticketData.problemType || 'الدعم الفني'}). كيف يمكننا مساعدتك؟`
                           );
                           window.open(`https://wa.me/${cleanPhone}?text=${greeting}`, '_blank');
                         };
@@ -5989,9 +5989,9 @@ export default function App() {
                             showToast('⚠️ لا يوجد بريد إلكتروني مسجل لهذه التذكرة');
                             return;
                           }
-                          const subject = encodeURIComponent(`فريق الدعم الفني - تطبيق ركنة [تذكرة: ${ticketData.problemType || 'استفسار'}]`);
+                          const subject = encodeURIComponent(`فريق الدعم الفني - تطبيق ركنه [تذكرة: ${ticketData.problemType || 'استفسار'}]`);
                           const body = encodeURIComponent(
-                            `مرحباً أ/ ${selectedSupportUser.name || 'العميل'}،\n\nتواصل معك فريق الدعم الفني لتطبيق ركنة بخصوص طلبك:\n"${ticketData.description || ''}"\n\n`
+                            `مرحباً أ/ ${selectedSupportUser.name || 'العميل'}،\n\nتواصل معك فريق الدعم الفني لتطبيق ركنه بخصوص طلبك:\n"${ticketData.description || ''}"\n\n`
                           );
                           window.open(`mailto:${targetEmail}?subject=${subject}&body=${body}`, '_blank');
                         };
@@ -6040,7 +6040,7 @@ export default function App() {
                               </div>
                               <div>
                                 <div style={{ fontWeight: 800, fontSize: '1rem', color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                  <span>{selectedSupportUser.name || 'مستخدم ركنة'}</span>
+                                  <span>{selectedSupportUser.name || 'مستخدم ركنه'}</span>
                                   {isClosed ? (
                                     <span style={{
                                       fontSize: '0.72rem',
@@ -6266,7 +6266,7 @@ export default function App() {
                                         <span>{parsed.problemType || 'طلب دعم فني'}</span>
                                       </span>
                                       <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-                                        مقدم الطلب: <strong style={{ color: '#fff' }}>{selectedSupportUser.name || 'مستخدم ركنة'}</strong>
+                                        مقدم الطلب: <strong style={{ color: '#fff' }}>{selectedSupportUser.name || 'مستخدم ركنه'}</strong>
                                       </span>
                                     </div>
                                     <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -6424,7 +6424,7 @@ export default function App() {
                                   {isSupport ? (
                                     <>
                                       <Headphones size={13} />
-                                      <span>ملاحظة / رد الدعم الفني (ركنة)</span>
+                                      <span>ملاحظة / رد الدعم الفني (ركنه)</span>
                                     </>
                                   ) : (
                                     <span>👤 العميل</span>
@@ -6493,7 +6493,7 @@ export default function App() {
                                 return;
                               }
                               const greeting = encodeURIComponent(
-                                `مرحباً بك أ/ ${selectedSupportUser.name || 'العميل'}، معك فريق خدمة العملاء والدعم الفني لتطبيق ركنة بخصوص طلبك (${ticketData.problemType || 'الدعم الفني'}). كيف يمكننا مساعدتك؟`
+                                `مرحباً بك أ/ ${selectedSupportUser.name || 'العميل'}، معك فريق خدمة العملاء والدعم الفني لتطبيق ركنه بخصوص طلبك (${ticketData.problemType || 'الدعم الفني'}). كيف يمكننا مساعدتك؟`
                               );
                               window.open(`https://wa.me/${cleanPhone}?text=${greeting}`, '_blank');
                             };
@@ -6503,9 +6503,9 @@ export default function App() {
                                 showToast('⚠️ لا يوجد بريد إلكتروني مسجل لهذه التذكرة');
                                 return;
                               }
-                              const subject = encodeURIComponent(`فريق الدعم الفني - تطبيق ركنة [تذكرة: ${ticketData.problemType || 'استفسار'}]`);
+                              const subject = encodeURIComponent(`فريق الدعم الفني - تطبيق ركنه [تذكرة: ${ticketData.problemType || 'استفسار'}]`);
                               const body = encodeURIComponent(
-                                `مرحباً أ/ ${selectedSupportUser.name || 'العميل'}،\n\nتواصل معك فريق الدعم الفني لتطبيق ركنة بخصوص طلبك:\n"${ticketData.description || ''}"\n\n`
+                                `مرحباً أ/ ${selectedSupportUser.name || 'العميل'}،\n\nتواصل معك فريق الدعم الفني لتطبيق ركنه بخصوص طلبك:\n"${ticketData.description || ''}"\n\n`
                               );
                               window.open(`mailto:${targetEmail}?subject=${subject}&body=${body}`, '_blank');
                             };
@@ -7546,7 +7546,7 @@ export default function App() {
                             <option value="light">💡 إضاءة / فوانيس (Light)</option>
                             <option value="warning">⚠️ تحذير / طارئ (Warning)</option>
                             <option value="construction">🚧 أعمال وإنشاءات (Roadwork)</option>
-                            <option value="parking">🅿️ موقف وركنة (Parking)</option>
+                            <option value="parking">🅿️ موقف وركنه (Parking)</option>
                             <option value="shield">🛡️ أمان وحماية (Security)</option>
                             <option value="wrench">🔧 صيانة وعطل (Repair)</option>
                             <option value="more">⋯ سبب آخر (More / Other)</option>
@@ -7646,7 +7646,7 @@ export default function App() {
                     </div>
                     <div>
                       <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#fff', margin: 0 }}>
-                        إدارة متجر ركنة والمنتجات والعروض
+                        إدارة متجر ركنه والمنتجات والعروض
                       </h2>
                       <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', margin: '3px 0 0 0' }}>
                         التحكم الكامل في أسعار الملصقات، الخصومات، الصور، وإضافة أو إزالة المنتجات وتحديد توفرها لحظياً في التطبيق.
@@ -7827,7 +7827,7 @@ export default function App() {
                         <ShoppingBag size={48} color="var(--gold-primary)" style={{ margin: '0 auto 16px', opacity: 0.7 }} />
                         <h3 style={{ color: '#fff', fontSize: '1.15rem', marginBottom: '8px', fontWeight: 800 }}>لا توجد أي منتجات معروضة في المتجر حالياً</h3>
                         <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '20px', maxWidth: '420px', margin: '0 auto 20px' }}>
-                          ابدأ بإضافة أول منتج لمتجر ركنة (مثل ملصق الشنطة الذكي أو ملصق الزجاج) وحدد سعره والعروض ليظهر فوراً في التطبيق.
+                          ابدأ بإضافة أول منتج لمتجر ركنه (مثل ملصق الشنطة الذكي أو ملصق الزجاج) وحدد سعره والعروض ليظهر فوراً في التطبيق.
                         </p>
                         <button
                           type="button"
@@ -8205,7 +8205,7 @@ export default function App() {
                         <ImageIcon size={48} color="var(--text-muted)" style={{ margin: '0 auto 16px', opacity: 0.6 }} />
                         <h3 style={{ color: '#fff', fontSize: '1.1rem', marginBottom: '8px' }}>لا توجد أي شرائح في السلايدر حالياً</h3>
                         <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '18px' }}>
-                          أضف صور وبانرات توضيحية لتعريف المستخدمين بأماكن التثبيت وخصائص ملصق ركنة
+                          أضف صور وبانرات توضيحية لتعريف المستخدمين بأماكن التثبيت وخصائص ملصق ركنه
                         </p>
                         <button
                           type="button"
@@ -8499,7 +8499,7 @@ export default function App() {
                           <ShoppingBag size={18} />
                         </div>
                         <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff', margin: 0 }}>
-                          {editingProduct ? 'تعديل بيانات المنتج والعروض' : 'إضافة منتج جديد لمتجر ركنة'}
+                          {editingProduct ? 'تعديل بيانات المنتج والعروض' : 'إضافة منتج جديد لمتجر ركنه'}
                         </h3>
                       </div>
                       <button
@@ -10782,7 +10782,7 @@ export default function App() {
               }}>
                 <div>
                   <h2 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000', margin: 0 }}>
-                    ركنة RAKNA • {printStudioTitle}
+                    ركنه RAKNA • {printStudioTitle}
                   </h2>
                   <div style={{ fontSize: '0.85rem', color: '#4b5563', marginTop: '4px' }}>
                     {printStudioSubtitle} • التاريخ: {new Date().toLocaleDateString('ar-EG')}
@@ -10884,7 +10884,7 @@ export default function App() {
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1.5px solid #000000', paddingBottom: '8px', marginBottom: '12px' }}>
-                      <span style={{ fontWeight: 900, color: '#000000', fontSize: '1.05rem' }}>🚗 ركنة RAKNA</span>
+                      <span style={{ fontWeight: 900, color: '#000000', fontSize: '1.05rem' }}>🚗 ركنه RAKNA</span>
                       <span style={{ fontSize: '0.75rem', border: '1px solid #000000', padding: '2px 8px', borderRadius: '4px', fontWeight: 800 }}>
                         كرت تفعيل باكدج
                       </span>
@@ -10908,7 +10908,7 @@ export default function App() {
                     </div>
                     <div style={{ fontSize: '0.78rem', color: '#374151', lineHeight: '1.6', marginTop: '10px', textAlign: 'right' }}>
                       • <b>الخطوة 1:</b> امسح رمز الـ QR الموجود على ملصق سيارتك.<br />
-                      • <b>الخطوة 2:</b> ادخل هذا الكود داخل تطبيق ركنة لإتمام الحماية.<br />
+                      • <b>الخطوة 2:</b> ادخل هذا الكود داخل تطبيق ركنه لإتمام الحماية.<br />
                       ⚠️ <i>احتفظ بهذه البطاقة ولا تكشف الكود إلا عند التفعيل.</i>
                     </div>
                     <div style={{ fontSize: '0.68rem', color: '#6b7280', marginTop: '10px', borderTop: '1px solid #e5e7eb', paddingTop: '6px', textAlign: 'center', fontFamily: 'var(--font-mono)' }}>
@@ -11034,7 +11034,7 @@ export default function App() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2.5px solid #000000', paddingBottom: '14px', marginBottom: '18px' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000' }}>ركنة RAKNA</span>
+                  <span style={{ fontSize: '1.4rem', fontWeight: 900, color: '#000000' }}>ركنه RAKNA</span>
                   <span style={{ fontSize: '0.8rem', background: '#000000', color: '#ffffff', padding: '3px 8px', borderRadius: '4px', fontWeight: 800 }}>
                     بوليصة شحن وتوصيل
                   </span>
@@ -11080,10 +11080,10 @@ export default function App() {
                   بيانات الراسل (المتجر)
                 </div>
                 <div style={{ fontSize: '0.85rem', marginBottom: '5px', color: '#000000' }}>
-                  <b>الراسل:</b> شركة ركنة الذكية (RAKNA Tech)
+                  <b>الراسل:</b> شركة ركنه الذكية (RAKNA Tech)
                 </div>
                 <div style={{ fontSize: '0.85rem', marginBottom: '5px', color: '#000000' }}>
-                  <b>خدمة العملاء:</b> دعم متجر وتطبيق ركنة الرسمي
+                  <b>خدمة العملاء:</b> دعم متجر وتطبيق ركنه الرسمي
                 </div>
                 <div style={{ fontSize: '0.85rem', marginBottom: '5px', color: '#000000' }}>
                   <b>الموقع الإلكتروني:</b> rakna.tech
@@ -11111,7 +11111,7 @@ export default function App() {
                     selectedOrderForShipping.items.map((it, idx) => (
                       <tr key={idx} style={{ borderBottom: '1px solid #e5e7eb', fontSize: '0.85rem', color: '#000000' }}>
                         <td style={{ padding: '8px 12px', fontWeight: 700 }}>{idx + 1}</td>
-                        <td style={{ padding: '8px 12px', fontWeight: 800 }}>{it.productName || 'ملصق ركنة الذكي'}</td>
+                        <td style={{ padding: '8px 12px', fontWeight: 800 }}>{it.productName || 'ملصق ركنه الذكي'}</td>
                         <td style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 900 }}>{it.quantity || 1}</td>
                         <td style={{ padding: '8px 12px', textAlign: 'left', fontFamily: 'monospace' }}>{it.unitPrice || selectedOrderForShipping.totalPrice} EGP</td>
                         <td style={{ padding: '8px 12px', textAlign: 'left', fontFamily: 'monospace', fontWeight: 800 }}>
@@ -11122,7 +11122,7 @@ export default function App() {
                   ) : (
                     <tr style={{ fontSize: '0.85rem', color: '#000000' }}>
                       <td style={{ padding: '8px 12px', fontWeight: 700 }}>1</td>
-                      <td style={{ padding: '8px 12px', fontWeight: 800 }}>ملصق حماية المركبات ركنة (Tag)</td>
+                      <td style={{ padding: '8px 12px', fontWeight: 800 }}>ملصق حماية المركبات ركنه (Tag)</td>
                       <td style={{ padding: '8px 12px', textAlign: 'center', fontWeight: 900 }}>1</td>
                       <td style={{ padding: '8px 12px', textAlign: 'left', fontFamily: 'monospace' }}>{selectedOrderForShipping.totalPrice} EGP</td>
                       <td style={{ padding: '8px 12px', textAlign: 'left', fontFamily: 'monospace', fontWeight: 800 }}>{selectedOrderForShipping.totalPrice} EGP</td>
@@ -11252,7 +11252,7 @@ export default function App() {
                 </label>
                 <input
                   type="text"
-                  placeholder="مثال: تحديث هام بخصوص خدمة ركنة 🚗"
+                  placeholder="مثال: تحديث هام بخصوص خدمة ركنه 🚗"
                   value={broadcastForm.title}
                   onChange={(e) => setBroadcastForm({ ...broadcastForm, title: e.target.value })}
                   disabled={isSendingBroadcast}

@@ -193,7 +193,7 @@ export class TagsController {
       if (tag.carId && (!car || tag.carId !== car.id)) {
         res.status(409).json({
           success: false,
-          message: 'قاعدة ركنة (1 Tag = 1 Car): هذا الملصق مربوط بسيارة أخرى حالياً.',
+          message: 'قاعدة ركنه (1 Tag = 1 Car): هذا الملصق مربوط بسيارة أخرى حالياً.',
         });
         return;
       }

@@ -4,7 +4,7 @@ import { AuthRequest } from '../middlewares/auth.middleware';
 
 export class StoreController {
   /**
-   * جلب ملصقات ركنة المعتمدة والأسعار
+   * جلب ملصقات ركنه المعتمدة والأسعار
    */
   static async getProducts(req: Request, res: Response): Promise<void> {
     try {

@@ -390,7 +390,7 @@ model AppConfig {
   forceUpdate         Boolean  @default(false)
   isUpdateActive      Boolean  @default(false)
   updateTitle         String   @default("تحديث جديد متوفر")
-  updateNotes         String   @default("يتوفر إصدار جديد من تطبيق ركنة يتضمن تحسينات في الأداء والأمان.")
+  updateNotes         String   @default("يتوفر إصدار جديد من تطبيق ركنه يتضمن تحسينات في الأداء والأمان.")
   androidStoreUrl     String   @default("https://play.google.com/store/apps/details?id=tech.rakna.app")
   iosStoreUrl         String   @default("https://apps.apple.com/app/rakna/id0000000000")
   maintenanceMode     Boolean  @default(false)
